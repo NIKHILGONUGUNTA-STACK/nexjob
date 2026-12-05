@@ -41,6 +41,10 @@ management:
 
 app:
   environment: ${ENVIRONMENT:development}
+  jwt:
+    secret: ${JWT_SECRET:bmV4am9iLXN1cGVyLXNlY3JldC1qd3QtdG9rZW4ta2V5LTIwMjYtcHJvZHVjdGlvbi1ncmFkZQ==}
+    access-expiration-minutes: ${JWT_EXPIRATION_MINUTES:15}
+    refresh-expiration-days: ${JWT_REFRESH_EXPIRATION_DAYS:7}
 
 python:
   service:
