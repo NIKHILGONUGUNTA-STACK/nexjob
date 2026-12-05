@@ -1,0 +1,89 @@
+"""NexJob Intelligence & Ingestion Service
+Autonomous background ingestion connectors, resume parsing, and agentic LLM orchestration.
+"""
+import os
+import time
+from typing import Dict, Any
+from fastapi import FastAPI, Request, HTTPException, status
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from dotenv import load_dotenv
+
+load_dotenv()
+
+INTERNAL_API_SECRET = os.getenv("INTERNAL_API_SECRET", "nexjob-internal-service-shared-secret-key-2026")
+ENVIRONMENT = os.getenv("ENVIRONMENT", "development")
+
+app = FastAPI(
+    title="NexJob Intelligence & Ingestion Service",
+    description="Cognition and autonomous background ingestion tier for NexJob (System A)",
+    version="0.1.0",
+)
+
+# CORS configuration
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# ADR-011: Middleware enforcing internal secret authentication on /internal/* routes
+@app.middleware("http")
+async def verify_internal_secret(request: Request, call_next):
+    if request.url.path.startswith("/internal"):
+        client_secret = request.headers.get("X-Internal-Secret")
+        if not client_secret or client_secret != INTERNAL_API_SECRET:
+            return JSONResponse(
+                status_code=status.HTTP_403_FORBIDDEN,
+                content={"error": "FORBIDDEN", "message": "Missing or invalid X-Internal-Secret header."},
+            )
+    return await call_next(request)
+
+
+@app.get("/health", tags=["Health"])
+async def public_health() -> Dict[str, Any]:
+    """Public container health check probe."""
+    return {
+        "status": "UP",
+        "service": "nexjob-intelligence",
+        "version": "0.1.0",
+        "timestamp": time.time(),
+        "environment": ENVIRONMENT,
+    }
+
+
+@app.get("/internal/health", tags=["Internal"])
+async def internal_health() -> Dict[str, Any]:
+    """Internal privileged health check invoked by Spring Boot core."""
+    return {
+        "status": "UP",
+        "service": "nexjob-intelligence",
+        "system": "NexJob Intelligence (System A Ingestion Engine)",
+        "version": "0.1.0",
+        "timestamp": time.time(),
+        "authenticated": True,
+        "capabilities": [
+            "ats_connectors",
+            "document_extraction",
+            "gemini_runtime",
+            "deduplication_engine"
+        ],
+    }
+
+
+@app.get("/internal/ingestion/status", tags=["Internal"])
+async def ingestion_status() -> Dict[str, Any]:
+    """Baseline operational telemetry for System A ingestion workers."""
+    return {
+        "status": "IDLE",
+        "active_sources_registered": 0,
+        "last_sync_timestamp": None,
+        "system": "System A: Centralized Job Intelligence Ingestion Engine",
+    }
+
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)

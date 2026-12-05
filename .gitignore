@@ -1,0 +1,82 @@
+# NexJob Master Monorepo .gitignore
+
+# Environment files
+.env
+.env.local
+.env.*.local
+*.local
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE & Editor Files
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Java / Spring Boot Build Artifacts
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+hs_err_pid*
+replay_pid*
+
+# Node / React Frontend Artifacts
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Python Intelligence & Worker Artifacts
+intelligence/__pycache__/
+intelligence/*/__pycache__/
+intelligence/*/*/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+intelligence/env/
+intelligence/venv/
+intelligence/.venv/
+intelligence/build/
+intelligence/develop-eggs/
+intelligence/dist/
+intelligence/downloads/
+intelligence/eggs/
+intelligence/.eggs/
+intelligence/parts/
+intelligence/var/
+intelligence/sdist/
+intelligence/*.egg-info/
+intelligence/.installed.cfg
+intelligence/*.egg
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+
+# Docker & Local Infrastructure Data
+infrastructure/data/
+minio-data/
+postgres-data/
+
+# Log Files
+*.log
+logs/
