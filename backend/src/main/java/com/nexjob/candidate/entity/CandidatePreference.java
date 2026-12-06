@@ -1,6 +1,8 @@
 package com.nexjob.candidate.entity;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
@@ -32,7 +34,8 @@ public class CandidatePreference {
     @Column(name = "minimum_compensation", precision = 14, scale = 2)
     private BigDecimal minimumCompensation;
 
-    @Column(name = "compensation_currency", length = 3)
+    @JdbcTypeCode(SqlTypes.CHAR)
+    @Column(name = "compensation_currency", length = 3, columnDefinition = "CHAR(3)")
     private String compensationCurrency = "USD";
 
     @Column(name = "open_to_relocation", nullable = false)

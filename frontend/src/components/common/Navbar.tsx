@@ -1,5 +1,5 @@
-import { Link, useNavigate } from "react-router-dom";
-import { Layers, LogOut, User } from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Sparkles, LogOut, User, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useAuthStore } from "@/stores/auth-store";
@@ -8,6 +8,7 @@ import { apiFetch } from "@/lib/api-client";
 export function Navbar() {
   const { isAuthenticated, user, refreshToken, clearAuth } = useAuthStore();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const handleLogout = async () => {
     try {
@@ -24,44 +25,69 @@ export function Navbar() {
   };
 
   return (
-    <header className="border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-14 max-w-screen-2xl items-center justify-between">
-        <div className="flex items-center gap-6">
-          <Link to="/" className="flex items-center gap-2 font-bold text-xl tracking-tight text-primary">
-            <Layers className="h-6 w-6 text-primary" />
-            <span>NexJob</span>
+    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+      <div className="container flex h-16 max-w-6xl items-center justify-between">
+        <div className="flex items-center gap-8">
+          <Link to="/" className="flex items-center gap-2.5 group">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
+              <Sparkles className="h-4 w-4" />
+            </div>
+            <span className="font-heading text-xl font-bold tracking-tight text-slate-900">
+              NexJob
+            </span>
           </Link>
-          <nav className="hidden md:flex items-center gap-4 text-sm font-medium">
-            <Link to="/" className="text-muted-foreground hover:text-foreground transition-colors">
-              Workbench
+
+          <nav className="hidden md:flex items-center gap-1">
+            <Link
+              to="/"
+              className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
+                location.pathname === "/"
+                  ? "bg-slate-100 text-slate-900"
+                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+              }`}
+            >
+              Overview
             </Link>
             {isAuthenticated && (
-              <Link to="/profile" className="text-muted-foreground hover:text-foreground transition-colors">
-                Candidate Profile
+              <Link
+                to="/profile"
+                className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
+                  location.pathname === "/profile"
+                    ? "bg-slate-100 text-slate-900"
+                    : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+                }`}
+              >
+                Career Profile
               </Link>
             )}
           </nav>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           {isAuthenticated && user ? (
             <>
-              <Badge variant="secondary" className="hidden sm:inline-flex gap-1.5 py-1">
-                <User className="h-3.5 w-3.5" />
+              <Badge
+                variant="secondary"
+                className="hidden sm:inline-flex gap-1.5 py-1.5 px-3 bg-slate-100 text-slate-700 border border-slate-200 font-medium"
+              >
+                <User className="h-3.5 w-3.5 text-primary" />
                 {user.firstName} {user.lastName}
               </Badge>
-              <Button variant="outline" size="sm" onClick={handleLogout}>
+              <Button variant="outline" size="sm" onClick={handleLogout} className="text-slate-700">
                 <LogOut className="h-4 w-4 mr-1.5" />
-                Logout
+                Sign out
               </Button>
             </>
           ) : (
             <>
-              <Button variant="ghost" size="sm" asChild>
-                <Link to="/login">Sign In</Link>
+              <Button variant="ghost" size="sm" asChild className="text-slate-600 hover:text-slate-900">
+                <Link to="/login">Sign in</Link>
               </Button>
-              <Button size="sm" asChild>
-                <Link to="/register">Create Account</Link>
+              <Button size="sm" asChild className="shadow-sm">
+                <Link to="/register">
+                  Get started
+                  <ArrowRight className="h-3.5 w-3.5 ml-1.5" />
+                </Link>
               </Button>
             </>
           )}

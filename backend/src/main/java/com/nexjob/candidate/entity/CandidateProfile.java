@@ -2,6 +2,8 @@ package com.nexjob.candidate.entity;
 
 import com.nexjob.auth.entity.User;
 import jakarta.persistence.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import java.time.Instant;
 import java.util.UUID;
 
@@ -26,7 +28,8 @@ public class CandidateProfile {
     @Column(name = "current_location", length = 255)
     private String currentLocation;
 
-    @Column(name = "country_code", length = 2)
+    @JdbcTypeCode(SqlTypes.CHAR)
+    @Column(name = "country_code", length = 2, columnDefinition = "CHAR(2)")
     private String countryCode;
 
     @Column(name = "career_stage", length = 50)
