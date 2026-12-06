@@ -65,7 +65,7 @@ export function JobFeedCard({
 
   return (
     <Card
-      className={`bg-white border-[#E2DFD7] hover:border-primary/40 transition-colors shadow-[0_1px_2px_rgba(39,36,29,0.04)] flex ${
+      className={`bg-white border-[#E2DFD7] rounded-2xl hover:border-primary/40 transition-colors shadow-[0_1px_2px_rgba(39,36,29,0.03)] flex ${
         layout === "list" ? "flex-col sm:flex-row sm:items-center justify-between" : "flex-col justify-between"
       }`}
     >
