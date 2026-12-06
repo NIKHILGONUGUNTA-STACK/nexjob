@@ -1,139 +1,265 @@
-import { useEffect, useState } from "react";
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import { useMemo, useState } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { LayoutGrid, List, SearchX } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Navbar } from "@/components/common/Navbar";
 import { AuthGuard } from "@/components/common/AuthGuard";
+import { EmptyState } from "@/components/common/EmptyState";
+import { JobSearchBand } from "@/components/jobs/JobSearchBand";
+import { FeedFilterSidebar, type FilterState } from "@/components/jobs/FeedFilterSidebar";
+import { JobFeedCard, type JobCardItem } from "@/components/jobs/JobFeedCard";
 import { LoginPage } from "@/routes/LoginPage";
 import { RegisterPage } from "@/routes/RegisterPage";
 import { ProfilePage } from "@/routes/ProfilePage";
-import { useAuthStore } from "@/stores/auth-store";
-import { Radar, ShieldCheck, Sparkles, ArrowRight } from "lucide-react";
 
 const queryClient = new QueryClient();
 
-function HomePage() {
-  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
-  const [apiHealthy, setApiHealthy] = useState<boolean | null>(null);
+const PREVIEW_JOBS: JobCardItem[] = [
+  {
+    id: "preview-1",
+    companyName: "Stripe",
+    title: "Backend Software Engineer (Java 21)",
+    description:
+      "Build resilient payment ledger services and distributed APIs serving millions of global businesses.",
+    location: "Remote · Global",
+    workArrangement: "REMOTE",
+    employmentType: "FULL_TIME",
+    seniorityLevel: "MID_LEVEL",
+    compensationLabel: "$145k – $185k/yr",
+    postedAgo: "2h ago",
+    matchScore: 91,
+    eligibilityStatus: "ELIGIBLE",
+  },
+  {
+    id: "preview-2",
+    companyName: "Razorpay",
+    title: "Software Engineering Intern (2026)",
+    description:
+      "Work alongside platform engineers on high-throughput checkout APIs, observability, and React dashboards.",
+    location: "Bengaluru · Hybrid",
+    workArrangement: "HYBRID",
+    employmentType: "INTERNSHIP",
+    seniorityLevel: "ENTRY_LEVEL",
+    compensationLabel: "₹65k/mo stipend",
+    postedAgo: "4h ago",
+    matchScore: 88,
+    eligibilityStatus: "ELIGIBLE",
+  },
+  {
+    id: "preview-3",
+    companyName: "Linear",
+    title: "Senior Fullstack Engineer",
+    description:
+      "Craft ultra-fast, keyboard-first product experiences with TypeScript, React, and real-time sync engines.",
+    location: "Remote",
+    workArrangement: "REMOTE",
+    employmentType: "FULL_TIME",
+    seniorityLevel: "SENIOR",
+    compensationLabel: "$170k – $210k/yr",
+    postedAgo: "1d ago",
+  },
+  {
+    id: "preview-4",
+    companyName: "Google",
+    title: "Associate Cloud Engineer",
+    description:
+      "Design scalable cloud-native infrastructure, Kubernetes workloads, and automated CI/CD pipelines.",
+    location: "Hyderabad · On-site",
+    workArrangement: "ON_SITE",
+    employmentType: "FULL_TIME",
+    seniorityLevel: "ENTRY_LEVEL",
+    compensationLabel: "₹18L – ₹24L/yr",
+    postedAgo: "1d ago",
+    matchScore: 84,
+  },
+  {
+    id: "preview-5",
+    companyName: "Figma",
+    title: "AI Systems Engineer",
+    description:
+      "Build structured extraction pipelines, vector retrieval, and human-in-the-loop creative assistants.",
+    location: "San Francisco · Hybrid",
+    workArrangement: "HYBRID",
+    employmentType: "FULL_TIME",
+    seniorityLevel: "MID_LEVEL",
+    compensationLabel: "$160k – $200k/yr",
+    postedAgo: "2d ago",
+  },
+  {
+    id: "preview-6",
+    companyName: "Postman",
+    title: "Frontend Platform Engineer (React)",
+    description:
+      "Architect accessible design system primitives and high-density developer workspace components.",
+    location: "Bengaluru · Remote",
+    workArrangement: "REMOTE",
+    employmentType: "CONTRACT",
+    seniorityLevel: "MID_LEVEL",
+    compensationLabel: "$65 – $85/hr",
+    postedAgo: "3d ago",
+  },
+];
 
-  useEffect(() => {
-    const apiBase = import.meta.env.VITE_API_BASE_URL || "http://localhost:8085/api/v1";
-    fetch(`${apiBase}/health`)
-      .then((res) => setApiHealthy(res.ok))
-      .catch(() => setApiHealthy(false));
-  }, []);
+function MarketplaceHomePage() {
+  const [query, setQuery] = useState("");
+  const [location, setLocation] = useState("");
+  const [sortBy, setSortBy] = useState("latest");
+  const [layout, setLayout] = useState<"grid" | "list">("grid");
+  const [savedIds, setSavedIds] = useState<string[]>([]);
+  const [filters, setFilters] = useState<FilterState>({
+    employmentTypes: [],
+    seniorityLevels: [],
+    workArrangements: [],
+  });
+
+  const toggleFilter = (group: keyof FilterState, value: string) => {
+    setFilters((prev) => {
+      const current = prev[group];
+      const next = current.includes(value)
+        ? current.filter((v) => v !== value)
+        : [...current, value];
+      return { ...prev, [group]: next };
+    });
+  };
+
+  const resetFilters = () => {
+    setQuery("");
+    setLocation("");
+    setFilters({ employmentTypes: [], seniorityLevels: [], workArrangements: [] });
+  };
+
+  const toggleSave = (id: string) => {
+    setSavedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const filteredJobs = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const loc = location.trim().toLowerCase();
+    return PREVIEW_JOBS.filter((job) => {
+      if (q && !`${job.title} ${job.companyName} ${job.description}`.toLowerCase().includes(q)) {
+        return false;
+      }
+      if (loc && !job.location.toLowerCase().includes(loc)) {
+        return false;
+      }
+      if (filters.employmentTypes.length > 0 && !filters.employmentTypes.includes(job.employmentType)) {
+        return false;
+      }
+      if (filters.seniorityLevels.length > 0 && !filters.seniorityLevels.includes(job.seniorityLevel)) {
+        return false;
+      }
+      if (filters.workArrangements.length > 0 && !filters.workArrangements.includes(job.workArrangement)) {
+        return false;
+      }
+      return true;
+    }).map((job) => ({ ...job, saved: savedIds.includes(job.id) }));
+  }, [query, location, filters, savedIds]);
 
   return (
     <main className="flex-1">
-      {/* Clean Editorial Hero */}
-      <section className="container max-w-5xl pt-16 pb-14 text-center space-y-6">
-        <Badge
-          variant="secondary"
-          className="bg-white border border-slate-200 text-slate-700 font-medium px-3 py-1 shadow-xs"
-        >
-          <span className="h-1.5 w-1.5 rounded-full bg-primary mr-2" />
-          Agentic Job Intelligence &amp; Career OS
-        </Badge>
+      <JobSearchBand
+        query={query}
+        location={location}
+        sortBy={sortBy}
+        onQueryChange={setQuery}
+        onLocationChange={setLocation}
+        onSortChange={setSortBy}
+      />
 
-        <h1 className="text-4xl sm:text-5xl font-heading font-bold tracking-tight text-slate-900 max-w-3xl mx-auto leading-[1.12]">
-          Stop chasing job boards. Let verified opportunities come to you.
-        </h1>
+      <section className="container max-w-6xl py-8">
+        <div className="flex flex-col lg:flex-row gap-6 items-start">
+          <FeedFilterSidebar
+            filters={filters}
+            employmentOptions={[
+              { value: "FULL_TIME", label: "Full Time", count: 4 },
+              { value: "INTERNSHIP", label: "Internship", count: 1 },
+              { value: "CONTRACT", label: "Contract", count: 1 },
+            ]}
+            experienceOptions={[
+              { value: "ENTRY_LEVEL", label: "Entry Level", count: 2 },
+              { value: "MID_LEVEL", label: "Mid Level", count: 3 },
+              { value: "SENIOR", label: "Senior", count: 1 },
+            ]}
+            workModeOptions={[
+              { value: "REMOTE", label: "Remote", count: 3 },
+              { value: "HYBRID", label: "Hybrid", count: 2 },
+              { value: "ON_SITE", label: "On Site", count: 1 },
+            ]}
+            onToggleFilter={toggleFilter}
+            onReset={resetFilters}
+          />
 
-        <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-          NexJob continuously curates roles in the background, checks your eligibility with deterministic precision, and prepares applications with a human-in-the-loop Career Agent.
-        </p>
-
-        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-          {isAuthenticated ? (
-            <Button asChild size="lg" className="h-11 px-6 shadow-sm">
-              <Link to="/profile">
-                Open Career Profile
-                <ArrowRight className="h-4 w-4 ml-2" />
-              </Link>
-            </Button>
-          ) : (
-            <>
-              <Button asChild size="lg" className="h-11 px-6 shadow-sm">
-                <Link to="/register">
-                  Get started free
-                  <ArrowRight className="h-4 w-4 ml-2" />
-                </Link>
-              </Button>
-              <Button asChild variant="outline" size="lg" className="h-11 px-6 bg-white border-slate-200">
-                <Link to="/login">Sign in</Link>
-              </Button>
-            </>
-          )}
-        </div>
-      </section>
-
-      {/* Clean 3-Pillar Product Grid */}
-      <section className="container max-w-5xl pb-20">
-        <div className="grid gap-5 md:grid-cols-3">
-          <Card className="bg-white border-slate-200/90 shadow-[0_1px_3px_rgba(15,23,42,0.03)]">
-            <CardHeader className="pb-2">
-              <div className="h-9 w-9 rounded-lg bg-blue-50 text-primary flex items-center justify-center mb-2">
-                <Radar className="h-4 w-4" />
+          <div className="flex-1 w-full space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <h2 className="text-base font-heading font-semibold text-[#27241D]">
+                  {filteredJobs.length} {filteredJobs.length === 1 ? "Opportunity" : "Opportunities"} Found
+                </h2>
+                <Badge
+                  variant="outline"
+                  className="bg-[#FFF9EB] text-[#9B5A0E] border-[#FFE7B8] text-[11px] font-medium"
+                >
+                  UI Preview · Live Ingestion in Phases 3–5
+                </Badge>
               </div>
-              <CardTitle className="text-base font-semibold text-slate-900">
-                Background Discovery
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="text-sm text-slate-600 leading-relaxed">
-              Approved career portals and ATS feeds are indexed and deduplicated continuously—never scraped on demand.
-            </CardContent>
-          </Card>
 
-          <Card className="bg-white border-slate-200/90 shadow-[0_1px_3px_rgba(15,23,42,0.03)]">
-            <CardHeader className="pb-2">
-              <div className="h-9 w-9 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center mb-2">
-                <ShieldCheck className="h-4 w-4" />
+              <div className="flex items-center gap-1 rounded-lg border border-[#DAD6CD] bg-white p-0.5">
+                <Button
+                  type="button"
+                  variant={layout === "grid" ? "secondary" : "ghost"}
+                  size="icon"
+                  className="h-7 w-7"
+                  onClick={() => setLayout("grid")}
+                  aria-label="Grid view"
+                >
+                  <LayoutGrid className="h-3.5 w-3.5" />
+                </Button>
+                <Button
+                  type="button"
+                  variant={layout === "list" ? "secondary" : "ghost"}
+                  size="icon"
+                  className="h-7 w-7"
+                  onClick={() => setLayout("list")}
+                  aria-label="List view"
+                >
+                  <List className="h-3.5 w-3.5" />
+                </Button>
               </div>
-              <CardTitle className="text-base font-semibold text-slate-900">
-                Explainable Eligibility
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="text-sm text-slate-600 leading-relaxed">
-              Clear Eligible, Uncertain, or Ineligible breakdowns with exact skill gaps—no black-box scores.
-            </CardContent>
-          </Card>
+            </div>
 
-          <Card className="bg-white border-slate-200/90 shadow-[0_1px_3px_rgba(15,23,42,0.03)]">
-            <CardHeader className="pb-2">
-              <div className="h-9 w-9 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center mb-2">
-                <Sparkles className="h-4 w-4" />
+            {filteredJobs.length === 0 ? (
+              <EmptyState
+                icon={<SearchX className="h-5 w-5" />}
+                title="No matching roles"
+                description="Try clearing one of your active filters or broadening your location."
+                action={
+                  <Button variant="outline" size="sm" onClick={resetFilters}>
+                    Reset all filters
+                  </Button>
+                }
+              />
+            ) : (
+              <div
+                className={
+                  layout === "grid"
+                    ? "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"
+                    : "flex flex-col gap-3"
+                }
+              >
+                {filteredJobs.map((job) => (
+                  <JobFeedCard
+                    key={job.id}
+                    job={job}
+                    layout={layout}
+                    onToggleSave={toggleSave}
+                  />
+                ))}
               </div>
-              <CardTitle className="text-base font-semibold text-slate-900">
-                Human-Approved Copilot
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="text-sm text-slate-600 leading-relaxed">
-              Draft tailored resumes and cover letters with AI, while you review and approve every single change.
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Subtle Status Indicator */}
-        <div className="mt-10 flex items-center justify-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs text-slate-500">
-            <span
-              className={`h-2 w-2 rounded-full ${
-                apiHealthy === true
-                  ? "bg-emerald-500"
-                  : apiHealthy === false
-                  ? "bg-rose-500"
-                  : "bg-slate-300"
-              }`}
-            />
-            <span>
-              {apiHealthy === true
-                ? "Platform services online"
-                : apiHealthy === false
-                ? "Backend offline"
-                : "Checking platform status..."}
-            </span>
+            )}
           </div>
         </div>
       </section>
@@ -148,14 +274,14 @@ export default function App() {
         <div className="min-h-screen bg-background text-foreground flex flex-col">
           <Navbar />
           <Routes>
-            <Route path="/" element={<HomePage />} />
+            <Route path="/" element={<MarketplaceHomePage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route element={<AuthGuard />}>
               <Route path="/profile" element={<ProfilePage />} />
             </Route>
           </Routes>
-          <footer className="border-t border-slate-200 bg-white py-5 text-center text-xs text-slate-500">
+          <footer className="border-t border-[#E2DFD7] bg-white py-5 text-center text-xs text-[#6F6B63]">
             NexJob · Agentic Job Intelligence &amp; Personal Career OS
           </footer>
         </div>
