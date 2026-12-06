@@ -3,20 +3,22 @@ import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { Sparkles, ArrowRight, CheckCircle2 } from "lucide-react";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Sparkles } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
+import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
 import { apiFetch, ApiError } from "@/lib/api-client";
 import { useAuthStore } from "@/stores/auth-store";
 import type { AuthResponse } from "@/types/api";
 
 const registerSchema = z.object({
-  firstName: z.string().min(1, "First name is required").max(100),
-  lastName: z.string().min(1, "Last name is required").max(100),
-  email: z.string().email("Please enter a valid email address"),
-  password: z.string().min(8, "Password must be at least 8 characters").max(128),
+  firstName: z.string().min(1, "Required").max(100),
+  lastName: z.string().min(1, "Required").max(100),
+  email: z.string().email("Enter a valid email address"),
+  password: z.string().min(8, "Min. 8 characters").max(128),
 });
 
 type RegisterFormValues = z.infer<typeof registerSchema>;
@@ -45,53 +47,54 @@ export function RegisterPage() {
       setAuth(response);
       navigate("/profile");
     } catch (err) {
-      if (err instanceof ApiError) {
-        setServerError(err.detail);
-      } else {
-        setServerError("Unable to reach registration server");
-      }
+      setServerError(err instanceof ApiError ? err.detail : "Unable to reach registration server");
     }
   };
 
   return (
-    <div className="flex-1 flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md space-y-6">
+    <div className="flex-1 flex items-center justify-center px-4 py-14">
+      <div className="w-full max-w-[400px] space-y-6">
         <div className="text-center space-y-2">
-          <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+          <Link to="/" className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
             <Sparkles className="h-5 w-5" />
-          </div>
+          </Link>
           <h1 className="text-2xl font-heading font-bold tracking-tight text-slate-900">
-            Create your NexJob account
+            Create your account
           </h1>
-          <p className="text-sm text-slate-600">
-            Step 1 of 3 — Set up your private career workspace in 30 seconds
+          <p className="text-sm text-slate-500">
+            Start your private career workspace in seconds.
           </p>
         </div>
 
-        <Card className="border-slate-200 shadow-[0_1px_3px_rgba(15,23,42,0.06)] bg-white">
-          <CardHeader className="pb-4">
-            <CardTitle className="text-lg">Candidate registration</CardTitle>
-            <CardDescription>
-              Your profile data is strictly private and isolated to your account.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
+        <Card className="border-slate-200/90 bg-white shadow-[0_2px_8px_rgba(15,23,42,0.04)]">
+          <CardContent className="pt-6 space-y-5">
+            {serverError && (
+              <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs leading-relaxed">
+                {serverError}
+              </div>
+            )}
+
+            <GoogleSignInButton label="Continue with Google" onError={setServerError} />
+
+            <div className="relative flex items-center py-1">
+              <Separator className="flex-1 bg-slate-200" />
+              <span className="px-3 text-xs uppercase tracking-wider text-slate-400 font-medium">
+                or
+              </span>
+              <Separator className="flex-1 bg-slate-200" />
+            </div>
+
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-                {serverError && (
-                  <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-sm">
-                    {serverError}
-                  </div>
-                )}
                 <div className="grid grid-cols-2 gap-3">
                   <FormField
                     control={form.control}
                     name="firstName"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-slate-700">First name</FormLabel>
+                        <FormLabel className="text-xs font-medium text-slate-700">First name</FormLabel>
                         <FormControl>
-                          <Input placeholder="Nikhil" className="bg-white" {...field} />
+                          <Input placeholder="Nikhil" className="h-10 bg-white border-slate-200" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -102,9 +105,9 @@ export function RegisterPage() {
                     name="lastName"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-slate-700">Last name</FormLabel>
+                        <FormLabel className="text-xs font-medium text-slate-700">Last name</FormLabel>
                         <FormControl>
-                          <Input placeholder="Gonugunta" className="bg-white" {...field} />
+                          <Input placeholder="Gonugunta" className="h-10 bg-white border-slate-200" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -116,9 +119,9 @@ export function RegisterPage() {
                   name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-slate-700">Email address</FormLabel>
+                      <FormLabel className="text-xs font-medium text-slate-700">Email</FormLabel>
                       <FormControl>
-                        <Input type="email" placeholder="you@example.com" className="bg-white" {...field} />
+                        <Input type="email" placeholder="name@company.com" className="h-10 bg-white border-slate-200" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -129,40 +132,28 @@ export function RegisterPage() {
                   name="password"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-slate-700">Password</FormLabel>
+                      <FormLabel className="text-xs font-medium text-slate-700">Password</FormLabel>
                       <FormControl>
-                        <Input type="password" placeholder="Min. 8 characters" className="bg-white" {...field} />
+                        <Input type="password" placeholder="Min. 8 characters" className="h-10 bg-white border-slate-200" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
-
-                <div className="rounded-lg bg-slate-50 border border-slate-200/80 p-3 space-y-1.5 text-xs text-slate-600">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-                    <span>Works for students, freshers, experienced &amp; career switchers</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-                    <span>Human-in-the-loop review before any AI profile changes</span>
-                  </div>
-                </div>
-
-                <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
-                  {form.formState.isSubmitting ? "Creating workspace..." : "Continue to profile setup"}
-                  {!form.formState.isSubmitting && <ArrowRight className="h-4 w-4 ml-1.5" />}
+                <Button type="submit" className="w-full h-10 font-medium" disabled={form.formState.isSubmitting}>
+                  {form.formState.isSubmitting ? "Creating account..." : "Create account"}
                 </Button>
               </form>
             </Form>
           </CardContent>
-          <CardFooter className="justify-center border-t border-slate-100 py-4 text-sm text-slate-600">
-            Already have an account?{" "}
-            <Link to="/login" className="ml-1 font-medium text-primary hover:underline">
-              Sign in
-            </Link>
-          </CardFooter>
         </Card>
+
+        <p className="text-center text-sm text-slate-500">
+          Already have an account?{" "}
+          <Link to="/login" className="font-medium text-slate-900 hover:text-primary underline underline-offset-4">
+            Sign in
+          </Link>
+        </p>
       </div>
     </div>
   );

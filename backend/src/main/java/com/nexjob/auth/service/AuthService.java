@@ -7,6 +7,7 @@ import com.nexjob.auth.entity.User;
 import com.nexjob.auth.repository.RefreshTokenRepository;
 import com.nexjob.auth.repository.RoleRepository;
 import com.nexjob.auth.repository.UserRepository;
+import com.nexjob.auth.security.GoogleTokenVerifierService;
 import com.nexjob.auth.security.JwtService;
 import com.nexjob.candidate.entity.CandidatePreference;
 import com.nexjob.candidate.entity.CandidateProfile;
@@ -36,6 +37,7 @@ public class AuthService {
     private final CandidatePreferenceRepository candidatePreferenceRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
+    private final GoogleTokenVerifierService googleTokenVerifier;
     private final AuthenticationManager authenticationManager;
 
     public AuthService(
@@ -46,6 +48,7 @@ public class AuthService {
             CandidatePreferenceRepository candidatePreferenceRepository,
             PasswordEncoder passwordEncoder,
             JwtService jwtService,
+            GoogleTokenVerifierService googleTokenVerifier,
             AuthenticationManager authenticationManager) {
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
@@ -54,6 +57,7 @@ public class AuthService {
         this.candidatePreferenceRepository = candidatePreferenceRepository;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
+        this.googleTokenVerifier = googleTokenVerifier;
         this.authenticationManager = authenticationManager;
     }
 
@@ -90,12 +94,55 @@ public class AuthService {
     @Transactional
     public AuthResponse login(LoginRequest request) {
         String normalizedEmail = request.email().trim().toLowerCase();
+        User existing = userRepository.findByEmailIgnoreCase(normalizedEmail)
+                .orElseThrow(() -> new UnauthorizedException("Invalid credentials"));
+
+        if (existing.getPasswordHash() == null) {
+            throw new UnauthorizedException("This account uses Google Sign-In. Please continue with Google.");
+        }
+
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(normalizedEmail, request.password())
         );
 
-        User user = userRepository.findByEmailIgnoreCase(normalizedEmail)
-                .orElseThrow(() -> new UnauthorizedException("Invalid credentials"));
+        return issueTokens(existing);
+    }
+
+    @Transactional
+    public AuthResponse authenticateWithGoogle(GoogleAuthRequest request) {
+        GoogleTokenVerifierService.GoogleUserPayload googleUser = googleTokenVerifier.verifyIdToken(request.idToken());
+
+        User user = userRepository.findByEmailIgnoreCase(googleUser.email())
+                .orElseGet(() -> {
+                    Role candidateRole = roleRepository.findByName("ROLE_CANDIDATE")
+                            .orElseGet(() -> roleRepository.save(new Role("ROLE_CANDIDATE")));
+
+                    User newUser = new User();
+                    newUser.setEmail(googleUser.email());
+                    newUser.setFirstName(googleUser.firstName());
+                    newUser.setLastName(googleUser.lastName());
+                    newUser.setAuthProvider("GOOGLE");
+                    newUser.setProviderSubjectId(googleUser.subjectId());
+                    newUser.setEmailVerified(true);
+                    newUser.setRoles(Set.of(candidateRole));
+                    User saved = userRepository.save(newUser);
+
+                    CandidateProfile profile = new CandidateProfile();
+                    profile.setUser(saved);
+                    CandidateProfile savedProfile = candidateProfileRepository.save(profile);
+
+                    CandidatePreference preference = new CandidatePreference();
+                    preference.setCandidateProfile(savedProfile);
+                    candidatePreferenceRepository.save(preference);
+
+                    return saved;
+                });
+
+        if (user.getProviderSubjectId() == null) {
+            user.setProviderSubjectId(googleUser.subjectId());
+            user.setEmailVerified(true);
+            userRepository.save(user);
+        }
 
         return issueTokens(user);
     }
