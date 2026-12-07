@@ -17,6 +17,7 @@ export function SourcesPage() {
   const [companySearch, setCompanySearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("ALL");
   const [priorityFilter, setPriorityFilter] = useState("ALL");
+  const [visibleCount, setVisibleCount] = useState(60);
   const [syncMessage, setSyncMessage] = useState<string | null>(null);
   const [syncError, setSyncError] = useState<string | null>(null);
 
@@ -221,45 +222,59 @@ export function SourcesPage() {
           {loadingCompanies ? (
             <p className="text-sm text-[#6F6B63]">Loading company directory...</p>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-              {companies.map((co) => (
-                <Card key={co.id} className="bg-white border-[#E2DFD7] rounded-2xl shadow-none">
-                  <CardContent className="p-4 flex items-start justify-between gap-3">
-                    <div className="flex items-start gap-3 min-w-0">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E2DFD7] bg-[#FAF8F4] overflow-hidden">
-                        {co.logoUrl ? (
-                          <img src={co.logoUrl} alt={co.name} className="h-6 w-6 object-contain" />
-                        ) : (
-                          <span className="text-xs font-bold">{co.name.slice(0, 2).toUpperCase()}</span>
-                        )}
-                      </div>
-                      <div className="min-w-0 space-y-1">
-                        <div className="flex items-center gap-1.5">
-                          <span className="font-heading font-semibold text-sm text-[#27241D] truncate">
-                            {co.name}
-                          </span>
-                          <Badge variant="outline" className="text-[10px] font-mono bg-[#EEF6FF] text-[#1D4ED8] border-[#BFDBFE]">
-                            {co.priority}
-                          </Badge>
+            <div className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                {companies.slice(0, visibleCount).map((co) => (
+                  <Card key={co.id} className="bg-white border-[#E2DFD7] rounded-2xl shadow-none">
+                    <CardContent className="p-4 flex items-start justify-between gap-3">
+                      <div className="flex items-start gap-3 min-w-0">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E2DFD7] bg-[#FAF8F4] overflow-hidden">
+                          {co.logoUrl ? (
+                            <img src={co.logoUrl} alt={co.name} className="h-6 w-6 object-contain" />
+                          ) : (
+                            <span className="text-xs font-bold">{co.name.slice(0, 2).toUpperCase()}</span>
+                          )}
                         </div>
-                        <p className="text-[11px] text-[#6F6B63] truncate">
-                          {co.companyType.replace(/_/g, " ")} · {co.companyStage.replace(/_/g, " ")}
-                        </p>
-                        {co.hiringCities && (
-                          <p className="text-[11px] text-[#89867E] truncate">{co.hiringCities}</p>
-                        )}
+                        <div className="min-w-0 space-y-1">
+                          <div className="flex items-center gap-1.5">
+                            <span className="font-heading font-semibold text-sm text-[#27241D] truncate">
+                              {co.name}
+                            </span>
+                            <Badge variant="outline" className="text-[10px] font-mono bg-[#EEF6FF] text-[#1D4ED8] border-[#BFDBFE]">
+                              {co.priority}
+                            </Badge>
+                          </div>
+                          <p className="text-[11px] text-[#6F6B63] truncate">
+                            {co.companyType.replace(/_/g, " ")} · {co.companyStage.replace(/_/g, " ")}
+                          </p>
+                          {co.hiringCities && (
+                            <p className="text-[11px] text-[#89867E] truncate">{co.hiringCities}</p>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                    {co.careersUrl && (
-                      <Button asChild variant="ghost" size="icon" className="h-8 w-8 shrink-0 rounded-lg text-[#6F6B63]">
-                        <a href={co.careersUrl} target="_blank" rel="noopener noreferrer" aria-label={`${co.name} careers`}>
-                          <ExternalLink className="h-3.5 w-3.5" />
-                        </a>
-                      </Button>
-                    )}
-                  </CardContent>
-                </Card>
-              ))}
+                      {co.careersUrl && (
+                        <Button asChild variant="ghost" size="icon" className="h-8 w-8 shrink-0 rounded-lg text-[#6F6B63]">
+                          <a href={co.careersUrl} target="_blank" rel="noopener noreferrer" aria-label={`${co.name} careers`}>
+                            <ExternalLink className="h-3.5 w-3.5" />
+                          </a>
+                        </Button>
+                      )}
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+              {visibleCount < companies.length && (
+                <div className="flex justify-center pt-2">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => setVisibleCount((c) => c + 60)}
+                    className="rounded-full bg-white border-[#DAD6CD] px-6"
+                  >
+                    Show more ({companies.length - visibleCount} remaining)
+                  </Button>
+                </div>
+              )}
             </div>
           )}
         </TabsContent>

@@ -8,7 +8,6 @@ import { Navbar } from "@/components/common/Navbar";
 import { AuthGuard } from "@/components/common/AuthGuard";
 import { EmptyState } from "@/components/common/EmptyState";
 import { JobSearchBand } from "@/components/jobs/JobSearchBand";
-import { FeedFilterSidebar, type FilterState } from "@/components/jobs/FeedFilterSidebar";
 import { JobFeedCard } from "@/components/jobs/JobFeedCard";
 import { JobDetailPanel } from "@/components/jobs/JobDetailPanel";
 import { JobCardSkeleton } from "@/components/jobs/JobCardSkeleton";
@@ -23,47 +22,32 @@ const queryClient = new QueryClient();
 
 function MarketplaceHomePage() {
   const [query, setQuery] = useState("");
-  const [location, setLocation] = useState("");
-  const [sortBy, setSortBy] = useState("latest");
+  const [jobType, setJobType] = useState<"ALL" | "INTERNSHIP" | "FULL_TIME">("ALL");
+  const [company, setCompany] = useState("ALL");
+  const [city, setCity] = useState("ALL");
+  const [mode, setMode] = useState("ALL");
+  const [sortBy, setSortBy] = useState("newest");
   const [layout, setLayout] = useState<"grid" | "list">("grid");
   const [savedIds, setSavedIds] = useState<string[]>([]);
   const [selectedJob, setSelectedJob] = useState<HarvestedJobListing | null>(null);
-  const [filters, setFilters] = useState<FilterState>({
-    employmentTypes: [],
-    seniorityLevels: [],
-    workArrangements: [],
-    postedWithin: [],
-  });
 
   const { data: jobs = [], isLoading } = useQuery({
-    queryKey: ["harvested-jobs", query, location],
+    queryKey: ["harvested-jobs", query],
     queryFn: () => {
       const params = new URLSearchParams();
       if (query.trim()) params.set("q", query.trim());
-      if (location.trim()) params.set("location", location.trim());
       return apiFetch<HarvestedJobListing[]>(`/sources/jobs?${params.toString()}`);
     },
   });
 
-  const toggleFilter = (group: keyof FilterState, value: string) => {
-    setFilters((prev) => {
-      const current = prev[group];
-      const next = current.includes(value)
-        ? current.filter((v) => v !== value)
-        : [...current, value];
-      return { ...prev, [group]: next };
-    });
-  };
-
   const resetFilters = () => {
     setQuery("");
-    setLocation("");
-    setFilters({
-      employmentTypes: [],
-      seniorityLevels: [],
-      workArrangements: [],
-      postedWithin: [],
-    });
+    setJobType("ALL");
+    setCompany("ALL");
+    setCity("ALL");
+    setMode("ALL");
+    setSortBy("newest");
+    setSelectedJob(null);
   };
 
   const toggleSave = (id: string) => {
@@ -72,74 +56,90 @@ function MarketplaceHomePage() {
     );
   };
 
+  const companyOptions = useMemo(() => {
+    const set = new Set<string>();
+    jobs.forEach((j) => {
+      if (j.companyName) set.add(j.companyName);
+    });
+    return Array.from(set).sort((a, b) => a.localeCompare(b));
+  }, [jobs]);
+
+  const cityOptions = useMemo(() => {
+    const set = new Set<string>();
+    jobs.forEach((j) => {
+      if (j.location && j.location.trim()) set.add(j.location.trim());
+    });
+    return Array.from(set).sort((a, b) => a.localeCompare(b));
+  }, [jobs]);
+
+  const internshipCount = useMemo(
+    () => jobs.filter((j) => j.employmentType === "INTERNSHIP").length,
+    [jobs]
+  );
+
+  const fullTimeCount = useMemo(
+    () => jobs.filter((j) => j.employmentType === "FULL_TIME").length,
+    [jobs]
+  );
+
   const filteredJobs = useMemo(() => {
-    return jobs.filter((job) => {
-      if (filters.employmentTypes.length > 0 && !filters.employmentTypes.includes(job.employmentType)) {
-        return false;
-      }
-      if (filters.workArrangements.length > 0 && !filters.workArrangements.includes(job.workArrangement)) {
-        return false;
-      }
+    const list = jobs.filter((job) => {
+      if (jobType !== "ALL" && job.employmentType !== jobType) return false;
+      if (company !== "ALL" && job.companyName !== company) return false;
+      if (city !== "ALL" && job.location !== city) return false;
+      if (mode !== "ALL" && job.workArrangement !== mode) return false;
       return true;
     });
-  }, [jobs, filters]);
 
-  const countBy = (predicate: (j: HarvestedJobListing) => boolean) =>
-    jobs.filter(predicate).length;
+    if (sortBy === "company") {
+      return [...list].sort((a, b) => a.companyName.localeCompare(b.companyName));
+    }
+    if (sortBy === "title") {
+      return [...list].sort((a, b) => a.title.localeCompare(b.title));
+    }
+    return list;
+  }, [jobs, jobType, company, city, mode, sortBy]);
 
   return (
     <main className="flex-1">
       <JobSearchBand
         query={query}
-        location={location}
+        jobType={jobType}
+        company={company}
+        city={city}
+        mode={mode}
         sortBy={sortBy}
+        internshipCount={internshipCount}
+        fullTimeCount={fullTimeCount}
+        totalCount={jobs.length}
+        companyOptions={companyOptions}
+        cityOptions={cityOptions}
         onQueryChange={(v) => {
           setQuery(v);
           setSelectedJob(null);
         }}
-        onLocationChange={(v) => {
-          setLocation(v);
+        onJobTypeChange={(v) => {
+          setJobType(v);
+          setSelectedJob(null);
+        }}
+        onCompanyChange={(v) => {
+          setCompany(v);
+          setSelectedJob(null);
+        }}
+        onCityChange={(v) => {
+          setCity(v);
+          setSelectedJob(null);
+        }}
+        onModeChange={(v) => {
+          setMode(v);
           setSelectedJob(null);
         }}
         onSortChange={setSortBy}
+        onResetFilters={resetFilters}
       />
 
       <section className="container max-w-6xl py-8">
-        <div className="flex flex-col lg:flex-row gap-6 items-start">
-          <FeedFilterSidebar
-            filters={filters}
-            employmentOptions={[
-              { value: "FULL_TIME", label: "Full Time", count: countBy((j) => j.employmentType === "FULL_TIME") },
-              { value: "PART_TIME", label: "Part Time", count: countBy((j) => j.employmentType === "PART_TIME") },
-              { value: "INTERNSHIP", label: "Internship", count: countBy((j) => j.employmentType === "INTERNSHIP") },
-              { value: "CONTRACT", label: "Contract", count: countBy((j) => j.employmentType === "CONTRACT") },
-            ]}
-            experienceOptions={[
-              { value: "ENTRY_LEVEL", label: "Entry Level", count: 0 },
-              { value: "MID_LEVEL", label: "Mid Level", count: 0 },
-              { value: "SENIOR", label: "Senior Level", count: 0 },
-            ]}
-            workModeOptions={[
-              { value: "REMOTE", label: "Remote", count: countBy((j) => j.workArrangement === "REMOTE") },
-              { value: "HYBRID", label: "Hybrid", count: countBy((j) => j.workArrangement === "HYBRID") },
-              { value: "ON_SITE", label: "On Site", count: countBy((j) => j.workArrangement === "ON_SITE") },
-            ]}
-            postedOptions={[
-              { value: "24H", label: "Last 24 hours", count: jobs.length },
-              { value: "7D", label: "Last 7 days", count: jobs.length },
-              { value: "30D", label: "Last 30 days", count: jobs.length },
-            ]}
-            onToggleFilter={(g, v) => {
-              toggleFilter(g, v);
-              setSelectedJob(null);
-            }}
-            onReset={() => {
-              resetFilters();
-              setSelectedJob(null);
-            }}
-          />
-
-          <div className="flex-1 w-full space-y-5">
+        <div className="w-full space-y-5">
             {selectedJob ? (
               /* Full-Space Expanded Job Detail View */
               <JobDetailPanel
@@ -252,7 +252,6 @@ function MarketplaceHomePage() {
                 )}
               </>
             )}
-          </div>
         </div>
       </section>
     </main>

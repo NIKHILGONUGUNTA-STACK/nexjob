@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Search, MapPin, Sparkles, User, LogOut, ArrowRight } from "lucide-react";
+import { Search, Sparkles, User, LogOut, ArrowRight, RotateCcw } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -15,26 +15,56 @@ import { apiFetch } from "@/lib/api-client";
 
 interface JobSearchBandProps {
   query: string;
-  location: string;
+  jobType: "ALL" | "INTERNSHIP" | "FULL_TIME";
+  company: string;
+  city: string;
+  mode: string;
   sortBy: string;
+  internshipCount: number;
+  fullTimeCount: number;
+  totalCount: number;
+  companyOptions: string[];
+  cityOptions: string[];
   onQueryChange: (value: string) => void;
-  onLocationChange: (value: string) => void;
+  onJobTypeChange: (value: "ALL" | "INTERNSHIP" | "FULL_TIME") => void;
+  onCompanyChange: (value: string) => void;
+  onCityChange: (value: string) => void;
+  onModeChange: (value: string) => void;
   onSortChange: (value: string) => void;
-  onSearch?: () => void;
+  onResetFilters: () => void;
 }
 
 export function JobSearchBand({
   query,
-  location,
+  jobType,
+  company,
+  city,
+  mode,
   sortBy,
+  internshipCount,
+  fullTimeCount,
+  totalCount,
+  companyOptions,
+  cityOptions,
   onQueryChange,
-  onLocationChange,
+  onJobTypeChange,
+  onCompanyChange,
+  onCityChange,
+  onModeChange,
   onSortChange,
-  onSearch,
+  onResetFilters,
 }: JobSearchBandProps) {
   const { isAuthenticated, user, refreshToken, clearAuth } = useAuthStore();
   const navigate = useNavigate();
   const routeLocation = useLocation();
+
+  const hasActiveFilter =
+    query.trim() !== "" ||
+    jobType !== "ALL" ||
+    company !== "ALL" ||
+    city !== "ALL" ||
+    mode !== "ALL" ||
+    sortBy !== "newest";
 
   const handleLogout = async () => {
     try {
@@ -52,10 +82,10 @@ export function JobSearchBand({
 
   return (
     <header className="bg-gradient-to-b from-[#D8E8FF] via-[#EDF2FF] to-[#FAF8F4] border-b border-[#E2DFD7]/80">
-      <div className="container max-w-6xl pt-5 pb-9 space-y-8">
-        {/* Integrated Top Navigation (No separate white header bar) */}
-        <div className="flex items-center justify-between gap-4">
-          <div className="flex items-center gap-8">
+      <div className="container max-w-6xl pt-5 pb-7 space-y-6">
+        {/* Integrated Top Navigation */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-4 sm:gap-8">
             <Link to="/" className="flex items-center gap-2.5">
               <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
                 <Sparkles className="h-4 w-4" />
@@ -65,10 +95,10 @@ export function JobSearchBand({
               </span>
             </Link>
 
-            <nav className="hidden md:flex items-center gap-1">
+            <nav className="flex items-center gap-1">
               <Link
                 to="/"
-                className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors ${
+                className={`px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors ${
                   routeLocation.pathname === "/"
                     ? "bg-white/90 text-[#27241D] shadow-xs"
                     : "text-[#56524B] hover:text-[#27241D] hover:bg-white/60"
@@ -78,7 +108,7 @@ export function JobSearchBand({
               </Link>
               <Link
                 to="/sources"
-                className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors ${
+                className={`px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors ${
                   routeLocation.pathname === "/sources"
                     ? "bg-white/90 text-[#27241D] shadow-xs"
                     : "text-[#56524B] hover:text-[#27241D] hover:bg-white/60"
@@ -89,19 +119,19 @@ export function JobSearchBand({
               {isAuthenticated && (
                 <Link
                   to="/profile"
-                  className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors ${
+                  className={`px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors ${
                     routeLocation.pathname === "/profile"
                       ? "bg-white/90 text-[#27241D] shadow-xs"
                       : "text-[#56524B] hover:text-[#27241D] hover:bg-white/60"
                   }`}
                 >
-                  Career Profile
+                  Profile
                 </Link>
               )}
             </nav>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             {isAuthenticated && user ? (
               <>
                 <Badge
@@ -117,8 +147,8 @@ export function JobSearchBand({
                   onClick={handleLogout}
                   className="rounded-full bg-white/90 border-[#DAD6CD] text-[#27241D] hover:bg-white"
                 >
-                  <LogOut className="h-3.5 w-3.5 mr-1.5" />
-                  Sign out
+                  <LogOut className="h-3.5 w-3.5 sm:mr-1.5" />
+                  <span className="hidden sm:inline">Sign out</span>
                 </Button>
               </>
             ) : (
@@ -142,57 +172,161 @@ export function JobSearchBand({
           </div>
         </div>
 
-        {/* Hero Title & Inline Search Bar */}
+        {/* Hero Title */}
         <div className="space-y-4">
           <h1 className="text-2xl sm:text-3xl font-heading font-bold tracking-tight text-[#27241D]">
             Find Your Next Career Opportunity
           </h1>
 
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              onSearch?.();
-            }}
-            className="grid grid-cols-1 md:grid-cols-12 gap-2.5 p-2 rounded-2xl border border-[#DAD6CD]/90 bg-white/95 shadow-[0_4px_20px_rgba(39,36,29,0.05)]"
-          >
-            <div className="md:col-span-5 relative">
-              <Search className="h-4 w-4 text-[#89867E] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          {/* Row 1: Segmented Job-Type Toggle + Rounded-Full Search Bar */}
+          <div className="flex flex-col md:flex-row items-stretch md:items-center gap-3">
+            <div className="inline-flex items-center rounded-full border border-[#DAD6CD] bg-white/80 p-1 shadow-xs self-start overflow-x-auto max-w-full">
+              <button
+                type="button"
+                onClick={() => onJobTypeChange("ALL")}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all whitespace-nowrap ${
+                  jobType === "ALL"
+                    ? "bg-[#27241D] text-white shadow-xs"
+                    : "text-[#56524B] hover:text-[#27241D]"
+                }`}
+              >
+                <span>All</span>
+                <span
+                  className={`px-1.5 py-0.5 rounded-full text-[11px] font-mono ${
+                    jobType === "ALL"
+                      ? "bg-white/20 text-white"
+                      : "bg-[#EFECE6] text-[#56524B]"
+                  }`}
+                >
+                  {totalCount}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onJobTypeChange("INTERNSHIP")}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all whitespace-nowrap ${
+                  jobType === "INTERNSHIP"
+                    ? "bg-[#27241D] text-white shadow-xs"
+                    : "text-[#56524B] hover:text-[#27241D]"
+                }`}
+              >
+                <span>Internships</span>
+                <span
+                  className={`px-1.5 py-0.5 rounded-full text-[11px] font-mono ${
+                    jobType === "INTERNSHIP"
+                      ? "bg-white/20 text-white"
+                      : "bg-[#EFECE6] text-[#56524B]"
+                  }`}
+                >
+                  {internshipCount}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onJobTypeChange("FULL_TIME")}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all whitespace-nowrap relative ${
+                  jobType === "FULL_TIME"
+                    ? "bg-[#27241D] text-white shadow-xs"
+                    : "text-[#56524B] hover:text-[#27241D]"
+                }`}
+              >
+                <span>Full-time</span>
+                <span
+                  className={`px-1.5 py-0.5 rounded-full text-[11px] font-mono ${
+                    jobType === "FULL_TIME"
+                      ? "bg-white/20 text-white"
+                      : "bg-[#EFECE6] text-[#56524B]"
+                  }`}
+                >
+                  {fullTimeCount}
+                </span>
+                <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="relative flex-1">
+              <Search className="h-4 w-4 text-[#89867E] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
               <Input
                 value={query}
                 onChange={(e) => onQueryChange(e.target.value)}
-                placeholder="Role, skill, or company..."
-                className="pl-10 h-11 rounded-xl bg-[#FAF8F4]/60 border-transparent focus:bg-white focus:border-[#DAD6CD]"
+                placeholder="company, role, skill, city..."
+                className="pl-11 pr-4 h-11 rounded-full bg-white/95 border-[#DAD6CD] text-sm text-[#27241D] placeholder:text-[#89867E] shadow-xs focus-visible:ring-primary/30"
               />
             </div>
+          </div>
 
-            <div className="md:col-span-3 relative">
-              <MapPin className="h-4 w-4 text-[#89867E] absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <Input
-                value={location}
-                onChange={(e) => onLocationChange(e.target.value)}
-                placeholder="Location or Remote"
-                className="pl-10 h-11 rounded-xl bg-[#FAF8F4]/60 border-transparent focus:bg-white focus:border-[#DAD6CD]"
-              />
-            </div>
+          {/* Row 2: Clean Pill Dropdown Filters Directly Below Search Bar */}
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Select value={company} onValueChange={onCompanyChange}>
+              <SelectTrigger className="w-auto min-w-[140px] h-9 rounded-full bg-white/95 border-[#DAD6CD] px-3.5 text-xs sm:text-sm font-medium text-[#27241D] shadow-xs">
+                <span className="text-[#89867E] mr-1.5 font-normal">Company</span>
+                <SelectValue placeholder="Any" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="ALL">Any</SelectItem>
+                {companyOptions.map((comp) => (
+                  <SelectItem key={comp} value={comp}>
+                    {comp}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
 
-            <div className="md:col-span-2">
-              <Select value={sortBy} onValueChange={onSortChange}>
-                <SelectTrigger className="h-11 rounded-xl bg-[#FAF8F4]/60 border-transparent focus:bg-white focus:border-[#DAD6CD]">
-                  <SelectValue placeholder="Sort by" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="latest">Sort: Latest</SelectItem>
-                  <SelectItem value="match">Sort: Best Match</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
+            <Select value={city} onValueChange={onCityChange}>
+              <SelectTrigger className="w-auto min-w-[130px] h-9 rounded-full bg-white/95 border-[#DAD6CD] px-3.5 text-xs sm:text-sm font-medium text-[#27241D] shadow-xs">
+                <span className="text-[#89867E] mr-1.5 font-normal">City</span>
+                <SelectValue placeholder="Any" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="ALL">Any</SelectItem>
+                {cityOptions.map((c) => (
+                  <SelectItem key={c} value={c}>
+                    {c}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
 
-            <div className="md:col-span-2">
-              <Button type="submit" className="w-full h-11 rounded-xl font-medium shadow-xs">
-                Search Jobs
+            <Select value={mode} onValueChange={onModeChange}>
+              <SelectTrigger className="w-auto min-w-[130px] h-9 rounded-full bg-white/95 border-[#DAD6CD] px-3.5 text-xs sm:text-sm font-medium text-[#27241D] shadow-xs">
+                <span className="text-[#89867E] mr-1.5 font-normal">Mode</span>
+                <SelectValue placeholder="Any" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="ALL">Any</SelectItem>
+                <SelectItem value="REMOTE">Remote</SelectItem>
+                <SelectItem value="HYBRID">Hybrid</SelectItem>
+                <SelectItem value="ON_SITE">On-site</SelectItem>
+              </SelectContent>
+            </Select>
+
+            <Select value={sortBy} onValueChange={onSortChange}>
+              <SelectTrigger className="w-auto min-w-[140px] h-9 rounded-full bg-white/95 border-[#DAD6CD] px-3.5 text-xs sm:text-sm font-medium text-[#27241D] shadow-xs">
+                <span className="text-[#89867E] mr-1.5 font-normal">Sort</span>
+                <SelectValue placeholder="Newest" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="newest">Newest</SelectItem>
+                <SelectItem value="company">Company A–Z</SelectItem>
+                <SelectItem value="title">Title A–Z</SelectItem>
+              </SelectContent>
+            </Select>
+
+            {hasActiveFilter && (
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={onResetFilters}
+                className="h-9 rounded-full px-3 text-xs text-[#6F6B63] hover:text-[#27241D] hover:bg-white/70"
+              >
+                <RotateCcw className="h-3.5 w-3.5 mr-1" />
+                Reset
               </Button>
-            </div>
-          </form>
+            )}
+          </div>
         </div>
       </div>
     </header>
