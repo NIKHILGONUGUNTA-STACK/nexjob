@@ -76,6 +76,16 @@ export function JobSearchBand({
               >
                 Find Jobs
               </Link>
+              <Link
+                to="/sources"
+                className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors ${
+                  routeLocation.pathname === "/sources"
+                    ? "bg-white/90 text-[#27241D] shadow-xs"
+                    : "text-[#56524B] hover:text-[#27241D] hover:bg-white/60"
+                }`}
+              >
+                Sources
+              </Link>
               {isAuthenticated && (
                 <Link
                   to="/profile"

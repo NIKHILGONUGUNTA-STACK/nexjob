@@ -3,11 +3,15 @@ Autonomous background ingestion connectors, resume parsing, and agentic LLM orch
 """
 import os
 import time
-from typing import Dict, Any
+from typing import Dict, Any, List, Optional
 from fastapi import FastAPI, Request, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from pydantic import BaseModel
 from dotenv import load_dotenv
+
+from ingestion.base import HarvestedJob
+from ingestion.connectors import CONNECTOR_REGISTRY
 
 load_dotenv()
 
@@ -17,10 +21,9 @@ ENVIRONMENT = os.getenv("ENVIRONMENT", "development")
 app = FastAPI(
     title="NexJob Intelligence & Ingestion Service",
     description="Cognition and autonomous background ingestion tier for NexJob (System A)",
-    version="0.1.0",
+    version="0.2.0",
 )
 
-# CORS configuration
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -29,7 +32,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# ADR-011: Middleware enforcing internal secret authentication on /internal/* routes
+
 @app.middleware("http")
 async def verify_internal_secret(request: Request, call_next):
     if request.url.path.startswith("/internal"):
@@ -42,13 +45,28 @@ async def verify_internal_secret(request: Request, call_next):
     return await call_next(request)
 
 
+class SyncSourceRequest(BaseModel):
+    job_source_id: str
+    source_type: str
+    ats_company_slug: Optional[str] = None
+    api_endpoint: Optional[str] = None
+    board_url: Optional[str] = None
+
+
+class SyncSourceResponse(BaseModel):
+    job_source_id: str
+    status: str
+    jobs_fetched: int
+    jobs: List[HarvestedJob]
+
+
 @app.get("/health", tags=["Health"])
 async def public_health() -> Dict[str, Any]:
     """Public container health check probe."""
     return {
         "status": "UP",
         "service": "nexjob-intelligence",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "timestamp": time.time(),
         "environment": ENVIRONMENT,
     }
@@ -61,27 +79,52 @@ async def internal_health() -> Dict[str, Any]:
         "status": "UP",
         "service": "nexjob-intelligence",
         "system": "NexJob Intelligence (System A Ingestion Engine)",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "timestamp": time.time(),
         "authenticated": True,
         "capabilities": [
-            "ats_connectors",
+            "ats_greenhouse",
+            "ats_lever",
+            "ats_ashby",
             "document_extraction",
             "gemini_runtime",
-            "deduplication_engine"
         ],
     }
 
 
-@app.get("/internal/ingestion/status", tags=["Internal"])
-async def ingestion_status() -> Dict[str, Any]:
-    """Baseline operational telemetry for System A ingestion workers."""
-    return {
-        "status": "IDLE",
-        "active_sources_registered": 0,
-        "last_sync_timestamp": None,
-        "system": "System A: Centralized Job Intelligence Ingestion Engine",
-    }
+@app.post("/internal/ingestion/sync", response_model=SyncSourceResponse, tags=["Internal"])
+async def sync_source(payload: SyncSourceRequest) -> SyncSourceResponse:
+    """Harvest active jobs from an authorized ATS or feed connector."""
+    connector = CONNECTOR_REGISTRY.get(payload.source_type)
+    if connector is None:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Unsupported source_type: {payload.source_type}",
+        )
+
+    if not payload.ats_company_slug and not payload.api_endpoint:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Either ats_company_slug or api_endpoint must be provided",
+        )
+
+    try:
+        jobs = await connector.fetch_jobs(
+            slug=payload.ats_company_slug or "",
+            api_endpoint=payload.api_endpoint,
+            board_url=payload.board_url,
+        )
+        return SyncSourceResponse(
+            job_source_id=payload.job_source_id,
+            status="SUCCESS",
+            jobs_fetched=len(jobs),
+            jobs=jobs,
+        )
+    except Exception as exc:
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail=f"Connector failed for {payload.source_type}: {str(exc)}",
+        )
 
 
 if __name__ == "__main__":

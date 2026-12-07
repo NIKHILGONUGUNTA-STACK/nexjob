@@ -77,3 +77,69 @@ export interface CandidateProfile {
   skills: SkillItem[];
   updatedAt: string;
 }
+
+export interface CompanyRegistryItem {
+  id: string;
+  name: string;
+  slug: string;
+  websiteUrl: string | null;
+  careersUrl: string | null;
+  logoUrl: string | null;
+  industry: string | null;
+  category: string;
+  companyType: string;
+  companyStage: string;
+  headquarters: string | null;
+  hiringCities: string | null;
+  priority: string;
+  active: boolean;
+}
+
+export interface JobSourceItem {
+  id: string;
+  companyId: string | null;
+  companyName: string;
+  companyLogoUrl: string | null;
+  name: string;
+  sourceType: string;
+  atsProvider: string | null;
+  atsCompanySlug: string | null;
+  boardUrl: string | null;
+  enabled: boolean;
+  syncIntervalMinutes: number;
+  syncStatus: string;
+  lastSyncedAt: string | null;
+  lastSuccessfulSyncAt: string | null;
+  consecutiveFailureCount: number;
+  lastErrorMessage: string | null;
+  activeJobCount: number;
+}
+
+export interface SyncResult {
+  jobSourceId: string;
+  sourceName: string;
+  status: string;
+  fetchedCount: number;
+  insertedCount: number;
+  updatedCount: number;
+  expiredCount: number;
+  errorMessage: string | null;
+}
+
+export interface HarvestedJobListing {
+  id: string;
+  companyName: string;
+  companyLogoUrl: string | null;
+  companyCategory: string;
+  title: string;
+  location: string;
+  workArrangement: string;
+  employmentType: string;
+  experienceLabel: string;
+  salaryLabel: string;
+  skills: string[];
+  descriptionRaw: string;
+  externalUrl: string;
+  firstSeenAt: string;
+  lastSeenAt: string;
+}

@@ -48,6 +48,16 @@ export function Navbar() {
             >
               Find Jobs
             </Link>
+            <Link
+              to="/sources"
+              className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
+                location.pathname === "/sources"
+                  ? "bg-[#EFEBE2]/80 text-[#27241D]"
+                  : "text-[#6F6B63] hover:text-[#27241D] hover:bg-[#FAF8F4]"
+              }`}
+            >
+              Sources
+            </Link>
             {isAuthenticated && (
               <Link
                 to="/profile"
