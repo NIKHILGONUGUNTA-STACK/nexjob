@@ -57,6 +57,53 @@ public class PythonIntelligenceClient {
         String board_url
     ) {}
 
+    public record PythonNormalizeItem(
+        String raw_job_record_id,
+        String company_slug,
+        String company_name,
+        String title,
+        String location,
+        String work_arrangement,
+        String employment_type,
+        String experience_label,
+        String salary_label,
+        String skills_csv,
+        String description_raw
+    ) {}
+
+    public record PythonNormalizedRequirement(
+        String requirement_type,
+        String requirement_text
+    ) {}
+
+    public record PythonNormalizedJob(
+        String raw_job_record_id,
+        String canonical_key,
+        String normalized_title,
+        String normalized_city,
+        String work_arrangement,
+        String employment_type,
+        String seniority_level,
+        String experience_label,
+        String salary_label,
+        String description_clean,
+        List<String> skills,
+        List<PythonNormalizedRequirement> requirements,
+        String enrichment_source
+    ) {}
+
+    public record PythonNormalizeFailure(
+        String raw_job_record_id,
+        String error_message
+    ) {}
+
+    public record PythonNormalizeBatchRequest(List<PythonNormalizeItem> items) {}
+
+    public record PythonNormalizeBatchResponse(
+        List<PythonNormalizedJob> normalized,
+        List<PythonNormalizeFailure> failures
+    ) {}
+
     @SuppressWarnings("unchecked")
     public Map<String, Object> checkInternalHealth() {
         String targetUrl = pythonServiceUrl + "/internal/health";
@@ -91,6 +138,24 @@ public class PythonIntelligenceClient {
                 HttpMethod.POST,
                 entity,
                 PythonSyncResponse.class
+        );
+        return response.getBody();
+    }
+
+    public PythonNormalizeBatchResponse normalizeBatch(List<PythonNormalizeItem> items) {
+        String targetUrl = pythonServiceUrl + "/internal/ingestion/normalize";
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.set("X-Internal-Secret", internalApiSecret);
+
+        HttpEntity<PythonNormalizeBatchRequest> entity = new HttpEntity<>(
+                new PythonNormalizeBatchRequest(items), headers
+        );
+        ResponseEntity<PythonNormalizeBatchResponse> response = restTemplate.exchange(
+                targetUrl,
+                HttpMethod.POST,
+                entity,
+                PythonNormalizeBatchResponse.class
         );
         return response.getBody();
     }

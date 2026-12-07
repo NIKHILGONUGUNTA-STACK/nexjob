@@ -12,6 +12,11 @@ from dotenv import load_dotenv
 
 from ingestion.base import HarvestedJob
 from ingestion.connectors import CONNECTOR_REGISTRY
+from ingestion.normalizer import (
+    RawNormalizeItem,
+    NormalizedJobResult,
+    normalize_job_record,
+)
 
 load_dotenv()
 
@@ -125,6 +130,36 @@ async def sync_source(payload: SyncSourceRequest) -> SyncSourceResponse:
             status_code=status.HTTP_502_BAD_GATEWAY,
             detail=f"Connector failed for {payload.source_type}: {str(exc)}",
         )
+
+
+class NormalizeBatchRequest(BaseModel):
+    items: List[RawNormalizeItem]
+
+
+class NormalizeFailure(BaseModel):
+    raw_job_record_id: str
+    error_message: str
+
+
+class NormalizeBatchResponse(BaseModel):
+    normalized: List[NormalizedJobResult]
+    failures: List[NormalizeFailure]
+
+
+@app.post("/internal/ingestion/normalize", response_model=NormalizeBatchResponse, tags=["Internal"])
+async def normalize_batch(payload: NormalizeBatchRequest) -> NormalizeBatchResponse:
+    """Normalize and extract structured metadata from raw harvested job records."""
+    normalized: List[NormalizedJobResult] = []
+    failures: List[NormalizeFailure] = []
+    for item in payload.items:
+        try:
+            normalized.append(normalize_job_record(item))
+        except Exception as exc:
+            failures.append(NormalizeFailure(
+                raw_job_record_id=item.raw_job_record_id,
+                error_message=str(exc),
+            ))
+    return NormalizeBatchResponse(normalized=normalized, failures=failures)
 
 
 if __name__ == "__main__":

@@ -12,4 +12,5 @@ public interface RawJobRecordRepository extends JpaRepository<RawJobRecord, UUID
     List<RawJobRecord> findByJobSourceIdAndActiveAtSourceTrue(UUID jobSourceId);
     List<RawJobRecord> findTop200ByActiveAtSourceTrueOrderByLastSeenAtDesc();
     long countByJobSourceIdAndActiveAtSourceTrue(UUID jobSourceId);
+    List<RawJobRecord> findTop100ByProcessingStatusInAndActiveAtSourceTrueOrderByLastSeenAtDesc(List<String> statuses);
 }

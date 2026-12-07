@@ -49,7 +49,7 @@ public class SecurityConfig {
                     "/api/v1/auth/google",
                     "/api/v1/auth/refresh"
                 ).permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/v1/sources/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/v1/sources/**", "/api/v1/jobs/**").permitAll()
                 .anyRequest().authenticated()
             )
             .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
