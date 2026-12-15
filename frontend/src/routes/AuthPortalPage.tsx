@@ -95,21 +95,21 @@ export function AuthPortalPage() {
   };
 
   return (
-    <main className="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-screen">
-      {/* Left Column: Top-anchored steady form so header, tabs, and Google button never jump */}
-      <section className="lg:col-span-6 bg-white flex flex-col px-6 py-5 sm:px-10 sm:py-6">
+    <main className="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-screen lg:h-screen lg:overflow-hidden">
+      {/* Left Column: Top-anchored steady form fitting in a single viewport */}
+      <section className="lg:col-span-6 bg-white flex flex-col px-6 py-4 sm:px-10 sm:py-5">
         <div className="flex items-center justify-between">
           <Link to="/" className="inline-flex items-center gap-2">
-            <img src="/nexjob-brand-logo.png" alt="NexJob" className="h-10 w-auto object-contain" />
+            <img src="/nexjob-brand-logo.png" alt="NexJob" className="h-9 w-auto object-contain" />
           </Link>
           <Link to="/" className="text-xs font-medium text-[#56524B] hover:text-[#27241D]">
             Browse Jobs →
           </Link>
         </div>
 
-        <div className="w-full max-w-[400px] mx-auto pt-8 pb-6 space-y-4">
-          <div className="space-y-1 min-h-[62px]">
-            <h1 className="font-heading text-2xl sm:text-[28px] font-bold tracking-tight text-[#1A1B23]">
+        <div className="w-full max-w-[400px] mx-auto pt-4 pb-2 space-y-3.5">
+          <div className="space-y-1 min-h-[56px]">
+            <h1 className="font-heading text-2xl sm:text-[26px] font-bold tracking-tight text-[#1A1B23]">
               {isSignup ? "Create your account" : "Welcome back"}
             </h1>
             <p className="text-xs sm:text-sm text-[#434655]">
@@ -164,7 +164,7 @@ export function AuthPortalPage() {
 
           {!isSignup ? (
             <Form {...loginForm} key="login-form">
-              <form onSubmit={loginForm.handleSubmit(onLoginSubmit)} className="space-y-3.5">
+              <form onSubmit={loginForm.handleSubmit(onLoginSubmit)} className="space-y-3">
                 <FormField
                   control={loginForm.control}
                   name="email"
@@ -234,7 +234,7 @@ export function AuthPortalPage() {
             </Form>
           ) : (
             <Form {...registerForm} key="register-form">
-              <form onSubmit={registerForm.handleSubmit(onRegisterSubmit)} className="space-y-3.5">
+              <form onSubmit={registerForm.handleSubmit(onRegisterSubmit)} className="space-y-3">
                 <div className="grid grid-cols-2 gap-3">
                   <FormField
                     control={registerForm.control}
@@ -332,14 +332,6 @@ export function AuthPortalPage() {
             </Form>
           )}
         </div>
-
-        <footer className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-[#E2DFD7] text-xs text-[#6F6B63]">
-          <span>NexJob Career Platform</span>
-          <div className="flex items-center gap-4">
-            <Link to="/sources" className="hover:text-[#1A1B23]">Sources</Link>
-            <Link to="/" className="hover:text-[#1A1B23]">Jobs</Link>
-          </div>
-        </footer>
       </section>
 
       {/* Right Column: Persistent Dotted-Grid Showcase Panel (never unmounts on tab switch) */}
