@@ -11,8 +11,7 @@ import { JobSearchBand } from "@/components/jobs/JobSearchBand";
 import { JobFeedCard } from "@/components/jobs/JobFeedCard";
 import { JobDetailPanel } from "@/components/jobs/JobDetailPanel";
 import { JobCardSkeleton } from "@/components/jobs/JobCardSkeleton";
-import { LoginPage } from "@/routes/LoginPage";
-import { RegisterPage } from "@/routes/RegisterPage";
+import { AuthPortalPage } from "@/routes/AuthPortalPage";
 import { ProfilePage } from "@/routes/ProfilePage";
 import { SourcesPage } from "@/routes/SourcesPage";
 import { apiFetch } from "@/lib/api-client";
@@ -319,8 +318,8 @@ export default function App() {
         <div className="min-h-screen bg-background text-foreground flex flex-col">
           <Routes>
             <Route path="/" element={<MarketplaceHomePage />} />
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/register" element={<RegisterPage />} />
+            <Route path="/login" element={<AuthPortalPage />} />
+            <Route path="/register" element={<AuthPortalPage />} />
             <Route element={<StandardLayout />}>
               <Route path="/sources" element={<SourcesPage />} />
               <Route element={<AuthGuard />}>
