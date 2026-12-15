@@ -58,7 +58,7 @@ export function RegisterPage() {
       <section className="lg:col-span-6 bg-white flex flex-col justify-between px-6 py-8 sm:px-12 sm:py-10">
         <div className="flex items-center justify-between">
           <Link to="/" className="inline-flex items-center gap-2">
-            <img src="/nexjob-logo.jpg" alt="NexJob" className="h-9 w-auto object-contain rounded-lg" />
+            <img src="/nexjob-brand-logo.png" alt="NexJob" className="h-10 w-auto object-contain" />
           </Link>
           <Link to="/" className="text-xs font-medium text-[#56524B] hover:text-[#27241D]">
             Browse Jobs →
