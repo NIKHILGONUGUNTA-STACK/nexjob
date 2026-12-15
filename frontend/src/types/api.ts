@@ -143,3 +143,43 @@ export interface HarvestedJobListing {
   firstSeenAt: string;
   lastSeenAt: string;
 }
+
+export interface CanonicalJobListing {
+  id: string;
+  companyName: string;
+  companyLogoUrl: string | null;
+  companyCategory: string;
+  title: string;
+  location: string;
+  workArrangement: string;
+  employmentType: string;
+  seniorityLevel: string;
+  experienceLabel: string;
+  salaryLabel: string;
+  skills: string[];
+  requirements: string[];
+  descriptionClean: string;
+  applyUrl: string;
+  listingStatus: string;
+  enrichmentSource: string;
+  sourceCount: number;
+  lastSeenAt: string;
+}
+
+export interface PagedJobsResponse {
+  items: CanonicalJobListing[];
+  page: number;
+  size: number;
+  totalElements: number;
+  totalPages: number;
+  hasNext: boolean;
+  hasPrevious: boolean;
+}
+
+export interface JobFacetsResponse {
+  totalActive: number;
+  internshipCount: number;
+  fullTimeCount: number;
+  companies: string[];
+  cities: string[];
+}

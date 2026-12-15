@@ -1,11 +1,12 @@
 package com.nexjob.job.controller;
 
 import com.nexjob.job.dto.CanonicalJobDto;
+import com.nexjob.job.dto.JobFacetsDto;
+import com.nexjob.job.dto.PagedJobsDto;
 import com.nexjob.job.service.JobNormalizationService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -20,10 +21,23 @@ public class JobCatalogueController {
     }
 
     @GetMapping
-    public ResponseEntity<List<CanonicalJobDto>> listCanonicalJobs(
+    public ResponseEntity<PagedJobsDto> searchJobs(
             @RequestParam(required = false) String q,
-            @RequestParam(required = false) String location) {
-        return ResponseEntity.ok(normalizationService.listCanonicalJobs(q, location));
+            @RequestParam(required = false) String employmentType,
+            @RequestParam(required = false) String workArrangement,
+            @RequestParam(required = false) String company,
+            @RequestParam(required = false) String location,
+            @RequestParam(defaultValue = "newest") String sortBy,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "24") int size) {
+        return ResponseEntity.ok(normalizationService.searchActiveJobs(
+                q, employmentType, workArrangement, company, location, sortBy, page, size
+        ));
+    }
+
+    @GetMapping("/facets")
+    public ResponseEntity<JobFacetsDto> getFacets() {
+        return ResponseEntity.ok(normalizationService.getFacets());
     }
 
     @GetMapping("/stats")

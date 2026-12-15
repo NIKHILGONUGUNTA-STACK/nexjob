@@ -3,14 +3,14 @@ import { Bookmark, ExternalLink, MapPin, Briefcase, Banknote } from "lucide-reac
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import type { HarvestedJobListing } from "@/types/api";
+import type { CanonicalJobListing } from "@/types/api";
 
 interface JobFeedCardProps {
-  job: HarvestedJobListing;
+  job: CanonicalJobListing;
   layout?: "grid" | "list";
   saved?: boolean;
   onToggleSave?: (jobId: string) => void;
-  onSelect?: (job: HarvestedJobListing) => void;
+  onSelect?: (job: CanonicalJobListing) => void;
 }
 
 const TYPE_LABELS: Record<string, string> = {
@@ -137,7 +137,7 @@ export function JobFeedCard({
 
           {/* Short JD Excerpt */}
           <p className="text-xs text-[#6F6B63] line-clamp-2 leading-relaxed">
-            {job.descriptionRaw || "Click card to view full job description."}
+            {job.descriptionClean || "Click card to view full job description."}
           </p>
 
           {/* Location & Salary */}
@@ -169,7 +169,7 @@ export function JobFeedCard({
           className="h-8 rounded-xl px-3.5 text-xs font-medium"
           onClick={(e) => e.stopPropagation()}
         >
-          <a href={job.externalUrl} target="_blank" rel="noopener noreferrer">
+          <a href={job.applyUrl} target="_blank" rel="noopener noreferrer">
             Apply
             <ExternalLink className="h-3 w-3 ml-1.5" />
           </a>

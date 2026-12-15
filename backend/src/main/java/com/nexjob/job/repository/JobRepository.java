@@ -1,7 +1,11 @@
 package com.nexjob.job.repository;
 
 import com.nexjob.job.entity.Job;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 import java.util.Optional;
@@ -11,4 +15,47 @@ public interface JobRepository extends JpaRepository<Job, UUID> {
     Optional<Job> findByCanonicalKey(String canonicalKey);
     List<Job> findTop200ByListingStatusOrderByLastSeenAtDesc(String listingStatus);
     long countByListingStatus(String listingStatus);
+    long countByListingStatusAndEmploymentType(String listingStatus, String employmentType);
+
+    @Query(
+        value = """
+            SELECT * FROM jobs j
+            WHERE j.listing_status = 'ACTIVE'
+              AND (:employmentType IS NULL OR j.employment_type = :employmentType)
+              AND (:workArrangement IS NULL OR j.work_arrangement = :workArrangement)
+              AND (:companyName IS NULL OR j.company_name = :companyName)
+              AND (:location IS NULL OR j.location ILIKE '%' || :location || '%')
+              AND (:q IS NULL OR j.search_tsv @@ plainto_tsquery('english', :q)
+                   OR j.title ILIKE '%' || :q || '%'
+                   OR j.company_name ILIKE '%' || :q || '%'
+                   OR j.location ILIKE '%' || :q || '%')
+            """,
+        countQuery = """
+            SELECT count(*) FROM jobs j
+            WHERE j.listing_status = 'ACTIVE'
+              AND (:employmentType IS NULL OR j.employment_type = :employmentType)
+              AND (:workArrangement IS NULL OR j.work_arrangement = :workArrangement)
+              AND (:companyName IS NULL OR j.company_name = :companyName)
+              AND (:location IS NULL OR j.location ILIKE '%' || :location || '%')
+              AND (:q IS NULL OR j.search_tsv @@ plainto_tsquery('english', :q)
+                   OR j.title ILIKE '%' || :q || '%'
+                   OR j.company_name ILIKE '%' || :q || '%'
+                   OR j.location ILIKE '%' || :q || '%')
+            """,
+        nativeQuery = true
+    )
+    Page<Job> searchActiveJobs(
+        @Param("q") String q,
+        @Param("employmentType") String employmentType,
+        @Param("workArrangement") String workArrangement,
+        @Param("companyName") String companyName,
+        @Param("location") String location,
+        Pageable pageable
+    );
+
+    @Query(value = "SELECT DISTINCT company_name FROM jobs WHERE listing_status = 'ACTIVE' ORDER BY company_name ASC", nativeQuery = true)
+    List<String> findDistinctActiveCompanyNames();
+
+    @Query(value = "SELECT DISTINCT location FROM jobs WHERE listing_status = 'ACTIVE' AND location IS NOT NULL AND location <> '' ORDER BY location ASC LIMIT 150", nativeQuery = true)
+    List<String> findDistinctActiveLocations();
 }

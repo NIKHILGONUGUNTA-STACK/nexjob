@@ -3,10 +3,10 @@ import { ArrowLeft, Bookmark, ExternalLink, MapPin, Briefcase, Banknote, Clock }
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import type { HarvestedJobListing } from "@/types/api";
+import type { CanonicalJobListing } from "@/types/api";
 
 interface JobDetailPanelProps {
-  job: HarvestedJobListing;
+  job: CanonicalJobListing;
   saved?: boolean;
   onBack: () => void;
   onToggleSave?: (jobId: string) => void;
@@ -52,7 +52,7 @@ export function JobDetailPanel({ job, saved = false, onBack, onToggleSave }: Job
             {saved ? "Saved" : "Save"}
           </Button>
           <Button asChild size="sm" className="rounded-xl px-4 font-medium shadow-xs">
-            <a href={job.externalUrl} target="_blank" rel="noopener noreferrer">
+            <a href={job.applyUrl} target="_blank" rel="noopener noreferrer">
               Apply on Career Page
               <ExternalLink className="h-3.5 w-3.5 ml-1.5" />
             </a>
@@ -121,6 +121,20 @@ export function JobDetailPanel({ job, saved = false, onBack, onToggleSave }: Job
           </div>
         )}
 
+        {/* Extracted Requirements */}
+        {job.requirements && job.requirements.length > 0 && (
+          <div className="space-y-2">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#6F6B63]">
+              Normalized Requirements &amp; Eligibility
+            </h3>
+            <ul className="space-y-1.5 text-sm text-[#3D3A33] list-disc pl-5">
+              {job.requirements.map((req, idx) => (
+                <li key={idx}>{req}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         <Separator className="bg-[#EFEBE2]" />
 
         {/* Complete Job Description */}
@@ -129,7 +143,7 @@ export function JobDetailPanel({ job, saved = false, onBack, onToggleSave }: Job
             Complete Job Description
           </h3>
           <div className="text-sm text-[#3D3A33] leading-7 whitespace-pre-line">
-            {job.descriptionRaw || "Full description is available on the official company career page."}
+            {job.descriptionClean || "Full description is available on the official company career page."}
           </div>
         </div>
 
@@ -144,7 +158,7 @@ export function JobDetailPanel({ job, saved = false, onBack, onToggleSave }: Job
             </span>
           </div>
           <Button asChild size="lg" className="rounded-xl px-6 font-medium">
-            <a href={job.externalUrl} target="_blank" rel="noopener noreferrer">
+            <a href={job.applyUrl} target="_blank" rel="noopener noreferrer">
               Apply on {job.companyName} Careers
               <ExternalLink className="h-4 w-4 ml-2" />
             </a>

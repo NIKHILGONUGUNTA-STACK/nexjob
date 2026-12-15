@@ -71,29 +71,103 @@ public class CandidateProfile {
         this.updatedAt = Instant.now();
     }
 
-    public UUID getId() { return id; }
-    public User getUser() { return user; }
-    public void setUser(User user) { this.user = user; }
-    public String getHeadline() { return headline; }
-    public void setHeadline(String headline) { this.headline = headline; }
-    public String getBio() { return bio; }
-    public void setBio(String bio) { this.bio = bio; }
-    public String getCurrentLocation() { return currentLocation; }
-    public void setCurrentLocation(String currentLocation) { this.currentLocation = currentLocation; }
-    public String getCountryCode() { return countryCode; }
-    public void setCountryCode(String countryCode) { this.countryCode = countryCode; }
-    public String getCareerStage() { return careerStage; }
-    public void setCareerStage(String careerStage) { this.careerStage = careerStage; }
-    public int getTotalExperienceMonths() { return totalExperienceMonths; }
-    public void setTotalExperienceMonths(int totalExperienceMonths) { this.totalExperienceMonths = totalExperienceMonths; }
-    public String getHighestEducationLevel() { return highestEducationLevel; }
-    public void setHighestEducationLevel(String highestEducationLevel) { this.highestEducationLevel = highestEducationLevel; }
-    public String getWorkAuthorizationStatus() { return workAuthorizationStatus; }
-    public void setWorkAuthorizationStatus(String workAuthorizationStatus) { this.workAuthorizationStatus = workAuthorizationStatus; }
-    public Boolean getRequiresVisaSponsorship() { return requiresVisaSponsorship; }
-    public void setRequiresVisaSponsorship(Boolean requiresVisaSponsorship) { this.requiresVisaSponsorship = requiresVisaSponsorship; }
-    public int getProfileCompletenessPercentage() { return profileCompletenessPercentage; }
-    public void setProfileCompletenessPercentage(int profileCompletenessPercentage) { this.profileCompletenessPercentage = profileCompletenessPercentage; }
-    public Instant getCreatedAt() { return createdAt; }
-    public Instant getUpdatedAt() { return updatedAt; }
+    public UUID getId() {
+        return id;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
+    public String getHeadline() {
+        return headline;
+    }
+
+    public void setHeadline(String headline) {
+        this.headline = headline;
+    }
+
+    public String getBio() {
+        return bio;
+    }
+
+    public void setBio(String bio) {
+        this.bio = bio;
+    }
+
+    public String getCurrentLocation() {
+        return currentLocation;
+    }
+
+    public void setCurrentLocation(String currentLocation) {
+        this.currentLocation = currentLocation;
+    }
+
+    public String getCountryCode() {
+        return countryCode;
+    }
+
+    public void setCountryCode(String countryCode) {
+        this.countryCode = countryCode;
+    }
+
+    public String getCareerStage() {
+        return careerStage;
+    }
+
+    public void setCareerStage(String careerStage) {
+        this.careerStage = careerStage;
+    }
+
+    public int getTotalExperienceMonths() {
+        return totalExperienceMonths;
+    }
+
+    public void setTotalExperienceMonths(int totalExperienceMonths) {
+        this.totalExperienceMonths = totalExperienceMonths;
+    }
+
+    public String getHighestEducationLevel() {
+        return highestEducationLevel;
+    }
+
+    public void setHighestEducationLevel(String highestEducationLevel) {
+        this.highestEducationLevel = highestEducationLevel;
+    }
+
+    public String getWorkAuthorizationStatus() {
+        return workAuthorizationStatus;
+    }
+
+    public void setWorkAuthorizationStatus(String workAuthorizationStatus) {
+        this.workAuthorizationStatus = workAuthorizationStatus;
+    }
+
+    public Boolean getRequiresVisaSponsorship() {
+        return requiresVisaSponsorship;
+    }
+
+    public void setRequiresVisaSponsorship(Boolean requiresVisaSponsorship) {
+        this.requiresVisaSponsorship = requiresVisaSponsorship;
+    }
+
+    public int getProfileCompletenessPercentage() {
+        return profileCompletenessPercentage;
+    }
+
+    public void setProfileCompletenessPercentage(int profileCompletenessPercentage) {
+        this.profileCompletenessPercentage = profileCompletenessPercentage;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
+
+    public Instant getUpdatedAt() {
+        return updatedAt;
+    }
 }

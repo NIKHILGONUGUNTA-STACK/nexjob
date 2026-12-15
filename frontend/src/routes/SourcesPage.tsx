@@ -140,13 +140,12 @@ export function SourcesPage() {
                           </Badge>
                           <Badge
                             variant="outline"
-                            className={`text-[10px] font-mono ${
-                              src.syncStatus === "HEALTHY"
-                                ? "bg-[#F4FBF2] text-[#214B21] border-[#D2EAC9]"
-                                : src.syncStatus === "DEGRADED"
+                            className={`text-[10px] font-mono ${src.syncStatus === "HEALTHY"
+                              ? "bg-[#F4FBF2] text-[#214B21] border-[#D2EAC9]"
+                              : src.syncStatus === "DEGRADED"
                                 ? "bg-rose-50 text-rose-700 border-rose-200"
                                 : "bg-white text-[#6F6B63] border-[#DAD6CD]"
-                            }`}
+                              }`}
                           >
                             {src.syncStatus}
                           </Badge>

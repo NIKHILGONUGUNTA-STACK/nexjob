@@ -1,7 +1,7 @@
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route, Outlet, Link } from "react-router-dom";
 import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
-import { LayoutGrid, List, Database, SearchX } from "lucide-react";
+import { LayoutGrid, List, Database, SearchX, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Navbar } from "@/components/common/Navbar";
@@ -16,37 +16,66 @@ import { RegisterPage } from "@/routes/RegisterPage";
 import { ProfilePage } from "@/routes/ProfilePage";
 import { SourcesPage } from "@/routes/SourcesPage";
 import { apiFetch } from "@/lib/api-client";
-import type { HarvestedJobListing } from "@/types/api";
+import type { CanonicalJobListing, JobFacetsResponse, PagedJobsResponse } from "@/types/api";
 
 const queryClient = new QueryClient();
 
 function MarketplaceHomePage() {
   const [query, setQuery] = useState("");
+  const [debouncedQuery, setDebouncedQuery] = useState("");
   const [jobType, setJobType] = useState<"ALL" | "INTERNSHIP" | "FULL_TIME">("ALL");
   const [company, setCompany] = useState("ALL");
   const [city, setCity] = useState("ALL");
   const [mode, setMode] = useState("ALL");
   const [sortBy, setSortBy] = useState("newest");
+  const [page, setPage] = useState(0);
   const [layout, setLayout] = useState<"grid" | "list">("grid");
   const [savedIds, setSavedIds] = useState<string[]>([]);
-  const [selectedJob, setSelectedJob] = useState<HarvestedJobListing | null>(null);
+  const [selectedJob, setSelectedJob] = useState<CanonicalJobListing | null>(null);
 
-  const { data: jobs = [], isLoading } = useQuery({
-    queryKey: ["harvested-jobs", query],
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedQuery(query);
+      setPage(0);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [query]);
+
+  const { data: facets } = useQuery({
+    queryKey: ["job-facets"],
+    queryFn: () => apiFetch<JobFacetsResponse>("/jobs/facets"),
+    staleTime: 60000,
+  });
+
+  const { data: pagedJobs, isLoading } = useQuery({
+    queryKey: ["canonical-jobs", debouncedQuery, jobType, company, city, mode, sortBy, page],
     queryFn: () => {
       const params = new URLSearchParams();
-      if (query.trim()) params.set("q", query.trim());
-      return apiFetch<HarvestedJobListing[]>(`/sources/jobs?${params.toString()}`);
+      if (debouncedQuery.trim()) params.set("q", debouncedQuery.trim());
+      if (jobType !== "ALL") params.set("employmentType", jobType);
+      if (company !== "ALL") params.set("company", company);
+      if (city !== "ALL") params.set("location", city);
+      if (mode !== "ALL") params.set("workArrangement", mode);
+      params.set("sortBy", sortBy);
+      params.set("page", String(page));
+      params.set("size", "24");
+      return apiFetch<PagedJobsResponse>(`/jobs?${params.toString()}`);
     },
   });
 
+  const jobs = pagedJobs?.items ?? [];
+  const totalElements = pagedJobs?.totalElements ?? 0;
+  const totalPages = pagedJobs?.totalPages ?? 0;
+
   const resetFilters = () => {
     setQuery("");
+    setDebouncedQuery("");
     setJobType("ALL");
     setCompany("ALL");
     setCity("ALL");
     setMode("ALL");
     setSortBy("newest");
+    setPage(0);
     setSelectedJob(null);
   };
 
@@ -55,50 +84,6 @@ function MarketplaceHomePage() {
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
     );
   };
-
-  const companyOptions = useMemo(() => {
-    const set = new Set<string>();
-    jobs.forEach((j) => {
-      if (j.companyName) set.add(j.companyName);
-    });
-    return Array.from(set).sort((a, b) => a.localeCompare(b));
-  }, [jobs]);
-
-  const cityOptions = useMemo(() => {
-    const set = new Set<string>();
-    jobs.forEach((j) => {
-      if (j.location && j.location.trim()) set.add(j.location.trim());
-    });
-    return Array.from(set).sort((a, b) => a.localeCompare(b));
-  }, [jobs]);
-
-  const internshipCount = useMemo(
-    () => jobs.filter((j) => j.employmentType === "INTERNSHIP").length,
-    [jobs]
-  );
-
-  const fullTimeCount = useMemo(
-    () => jobs.filter((j) => j.employmentType === "FULL_TIME").length,
-    [jobs]
-  );
-
-  const filteredJobs = useMemo(() => {
-    const list = jobs.filter((job) => {
-      if (jobType !== "ALL" && job.employmentType !== jobType) return false;
-      if (company !== "ALL" && job.companyName !== company) return false;
-      if (city !== "ALL" && job.location !== city) return false;
-      if (mode !== "ALL" && job.workArrangement !== mode) return false;
-      return true;
-    });
-
-    if (sortBy === "company") {
-      return [...list].sort((a, b) => a.companyName.localeCompare(b.companyName));
-    }
-    if (sortBy === "title") {
-      return [...list].sort((a, b) => a.title.localeCompare(b.title));
-    }
-    return list;
-  }, [jobs, jobType, company, city, mode, sortBy]);
 
   return (
     <main className="flex-1">
@@ -109,32 +94,39 @@ function MarketplaceHomePage() {
         city={city}
         mode={mode}
         sortBy={sortBy}
-        internshipCount={internshipCount}
-        fullTimeCount={fullTimeCount}
-        totalCount={jobs.length}
-        companyOptions={companyOptions}
-        cityOptions={cityOptions}
+        internshipCount={facets?.internshipCount ?? 0}
+        fullTimeCount={facets?.fullTimeCount ?? 0}
+        totalCount={facets?.totalActive ?? totalElements}
+        companyOptions={facets?.companies ?? []}
+        cityOptions={facets?.cities ?? []}
         onQueryChange={(v) => {
           setQuery(v);
           setSelectedJob(null);
         }}
         onJobTypeChange={(v) => {
           setJobType(v);
+          setPage(0);
           setSelectedJob(null);
         }}
         onCompanyChange={(v) => {
           setCompany(v);
+          setPage(0);
           setSelectedJob(null);
         }}
         onCityChange={(v) => {
           setCity(v);
+          setPage(0);
           setSelectedJob(null);
         }}
         onModeChange={(v) => {
           setMode(v);
+          setPage(0);
           setSelectedJob(null);
         }}
-        onSortChange={setSortBy}
+        onSortChange={(v) => {
+          setSortBy(v);
+          setPage(0);
+        }}
         onResetFilters={resetFilters}
       />
 
@@ -155,7 +147,7 @@ function MarketplaceHomePage() {
                     <h2 className="text-base font-heading font-semibold text-[#27241D]">
                       {isLoading
                         ? "Loading Central Job Catalogue..."
-                        : `${filteredJobs.length} ${filteredJobs.length === 1 ? "Job" : "Jobs"} Found`}
+                        : `${totalElements} ${totalElements === 1 ? "Job" : "Jobs"} Found`}
                     </h2>
                     <Badge
                       variant="outline"
@@ -201,7 +193,7 @@ function MarketplaceHomePage() {
                       <JobCardSkeleton key={idx} />
                     ))}
                   </div>
-                ) : filteredJobs.length === 0 && jobs.length === 0 ? (
+                ) : jobs.length === 0 && (facets?.totalActive ?? 0) === 0 ? (
                   <div className="space-y-4">
                     <EmptyState
                       icon={<Database className="h-5 w-5" />}
@@ -219,7 +211,7 @@ function MarketplaceHomePage() {
                       ))}
                     </div>
                   </div>
-                ) : filteredJobs.length === 0 ? (
+                ) : jobs.length === 0 ? (
                   <EmptyState
                     icon={<SearchX className="h-5 w-5" />}
                     title="No matching roles"
@@ -231,23 +223,61 @@ function MarketplaceHomePage() {
                     }
                   />
                 ) : (
-                  <div
-                    className={
-                      layout === "grid"
-                        ? "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"
-                        : "flex flex-col gap-3"
-                    }
-                  >
-                    {filteredJobs.map((job) => (
-                      <JobFeedCard
-                        key={job.id}
-                        job={job}
-                        layout={layout}
-                        saved={savedIds.includes(job.id)}
-                        onToggleSave={toggleSave}
-                        onSelect={setSelectedJob}
-                      />
-                    ))}
+                  <div className="space-y-6">
+                    <div
+                      className={
+                        layout === "grid"
+                          ? "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"
+                          : "flex flex-col gap-3"
+                      }
+                    >
+                      {jobs.map((job) => (
+                        <JobFeedCard
+                          key={job.id}
+                          job={job}
+                          layout={layout}
+                          saved={savedIds.includes(job.id)}
+                          onToggleSave={toggleSave}
+                          onSelect={setSelectedJob}
+                        />
+                      ))}
+                    </div>
+
+                    {totalPages > 1 && (
+                      <div className="flex items-center justify-between pt-2 border-t border-[#E2DFD7]">
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          disabled={!pagedJobs?.hasPrevious}
+                          onClick={() => {
+                            setPage((p) => Math.max(0, p - 1));
+                            window.scrollTo({ top: 0, behavior: "smooth" });
+                          }}
+                          className="rounded-full bg-white border-[#DAD6CD]"
+                        >
+                          <ChevronLeft className="h-4 w-4 mr-1" />
+                          Previous
+                        </Button>
+                        <span className="text-xs font-mono text-[#6F6B63]">
+                          Page {page + 1} of {totalPages}
+                        </span>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          disabled={!pagedJobs?.hasNext}
+                          onClick={() => {
+                            setPage((p) => p + 1);
+                            window.scrollTo({ top: 0, behavior: "smooth" });
+                          }}
+                          className="rounded-full bg-white border-[#DAD6CD]"
+                        >
+                          Next
+                          <ChevronRight className="h-4 w-4 ml-1" />
+                        </Button>
+                      </div>
+                    )}
                   </div>
                 )}
               </>

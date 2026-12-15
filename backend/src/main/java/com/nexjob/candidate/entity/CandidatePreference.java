@@ -59,21 +59,71 @@ public class CandidatePreference {
         this.updatedAt = Instant.now();
     }
 
-    public UUID getId() { return id; }
-    public CandidateProfile getCandidateProfile() { return candidateProfile; }
-    public void setCandidateProfile(CandidateProfile candidateProfile) { this.candidateProfile = candidateProfile; }
-    public String getPreferredJobTitles() { return preferredJobTitles; }
-    public void setPreferredJobTitles(String preferredJobTitles) { this.preferredJobTitles = preferredJobTitles; }
-    public String getPreferredLocations() { return preferredLocations; }
-    public void setPreferredLocations(String preferredLocations) { this.preferredLocations = preferredLocations; }
-    public String getPreferredWorkArrangements() { return preferredWorkArrangements; }
-    public void setPreferredWorkArrangements(String preferredWorkArrangements) { this.preferredWorkArrangements = preferredWorkArrangements; }
-    public String getPreferredEmploymentTypes() { return preferredEmploymentTypes; }
-    public void setPreferredEmploymentTypes(String preferredEmploymentTypes) { this.preferredEmploymentTypes = preferredEmploymentTypes; }
-    public BigDecimal getMinimumCompensation() { return minimumCompensation; }
-    public void setMinimumCompensation(BigDecimal minimumCompensation) { this.minimumCompensation = minimumCompensation; }
-    public String getCompensationCurrency() { return compensationCurrency; }
-    public void setCompensationCurrency(String compensationCurrency) { this.compensationCurrency = compensationCurrency; }
-    public boolean isOpenToRelocation() { return openToRelocation; }
-    public void setOpenToRelocation(boolean openToRelocation) { this.openToRelocation = openToRelocation; }
+    public UUID getId() {
+        return id;
+    }
+
+    public CandidateProfile getCandidateProfile() {
+        return candidateProfile;
+    }
+
+    public void setCandidateProfile(CandidateProfile candidateProfile) {
+        this.candidateProfile = candidateProfile;
+    }
+
+    public String getPreferredJobTitles() {
+        return preferredJobTitles;
+    }
+
+    public void setPreferredJobTitles(String preferredJobTitles) {
+        this.preferredJobTitles = preferredJobTitles;
+    }
+
+    public String getPreferredLocations() {
+        return preferredLocations;
+    }
+
+    public void setPreferredLocations(String preferredLocations) {
+        this.preferredLocations = preferredLocations;
+    }
+
+    public String getPreferredWorkArrangements() {
+        return preferredWorkArrangements;
+    }
+
+    public void setPreferredWorkArrangements(String preferredWorkArrangements) {
+        this.preferredWorkArrangements = preferredWorkArrangements;
+    }
+
+    public String getPreferredEmploymentTypes() {
+        return preferredEmploymentTypes;
+    }
+
+    public void setPreferredEmploymentTypes(String preferredEmploymentTypes) {
+        this.preferredEmploymentTypes = preferredEmploymentTypes;
+    }
+
+    public BigDecimal getMinimumCompensation() {
+        return minimumCompensation;
+    }
+
+    public void setMinimumCompensation(BigDecimal minimumCompensation) {
+        this.minimumCompensation = minimumCompensation;
+    }
+
+    public String getCompensationCurrency() {
+        return compensationCurrency;
+    }
+
+    public void setCompensationCurrency(String compensationCurrency) {
+        this.compensationCurrency = compensationCurrency;
+    }
+
+    public boolean isOpenToRelocation() {
+        return openToRelocation;
+    }
+
+    public void setOpenToRelocation(boolean openToRelocation) {
+        this.openToRelocation = openToRelocation;
+    }
 }

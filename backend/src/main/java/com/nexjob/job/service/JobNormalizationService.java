@@ -4,6 +4,11 @@ import com.nexjob.client.PythonIntelligenceClient;
 import com.nexjob.client.PythonIntelligenceClient.*;
 import com.nexjob.common.exception.ResourceNotFoundException;
 import com.nexjob.job.dto.CanonicalJobDto;
+import com.nexjob.job.dto.JobFacetsDto;
+import com.nexjob.job.dto.PagedJobsDto;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import com.nexjob.job.entity.*;
 import com.nexjob.job.repository.*;
 import com.nexjob.source.entity.Company;
@@ -51,7 +56,8 @@ public class JobNormalizationService {
 
     /**
      * Background normalization & deduplication sweep running every 60 seconds
-     * (starts 12 seconds after boot so existing HARVESTED raw records normalize immediately).
+     * (starts 12 seconds after boot so existing HARVESTED raw records normalize
+     * immediately).
      */
     @Scheduled(fixedDelay = 60000, initialDelay = 12000)
     public void scheduledNormalizeSweep() {
@@ -69,8 +75,7 @@ public class JobNormalizationService {
     public int normalizePendingBatch() {
         List<RawJobRecord> pending = rawJobRecordRepository
                 .findTop100ByProcessingStatusInAndActiveAtSourceTrueOrderByLastSeenAtDesc(
-                        List.of("HARVESTED", "UPDATED")
-                );
+                        List.of("HARVESTED", "UPDATED"));
         if (pending.isEmpty()) {
             return 0;
         }
@@ -83,7 +88,8 @@ public class JobNormalizationService {
             JobSource src = raw.getJobSource();
             Company co = src != null ? src.getCompany() : null;
             String companyName = co != null ? co.getName() : (src != null ? src.getName() : "Unknown");
-            String companySlug = co != null ? co.getSlug() : companyName.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "-");
+            String companySlug = co != null ? co.getSlug()
+                    : companyName.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "-");
 
             payloadItems.add(new PythonNormalizeItem(
                     raw.getId().toString(),
@@ -96,8 +102,7 @@ public class JobNormalizationService {
                     raw.getExperienceLabel(),
                     raw.getSalaryLabel(),
                     raw.getSkillsCsv(),
-                    raw.getDescriptionRaw()
-            ));
+                    raw.getDescriptionRaw()));
         }
 
         PythonNormalizeBatchResponse response;
@@ -117,7 +122,8 @@ public class JobNormalizationService {
         if (response != null && response.normalized() != null) {
             for (PythonNormalizedJob norm : response.normalized()) {
                 RawJobRecord raw = byId.get(norm.raw_job_record_id());
-                if (raw == null) continue;
+                if (raw == null)
+                    continue;
                 try {
                     upsertCanonicalJob(raw, norm, now);
                     raw.setProcessingStatus("NORMALIZED");
@@ -161,7 +167,8 @@ public class JobNormalizationService {
                 contentChanged = true;
             }
         } else {
-            // Tier 2: Deduplicate by canonical_key (company_slug + normalized_title + normalized_city)
+            // Tier 2: Deduplicate by canonical_key (company_slug + normalized_title +
+            // normalized_city)
             Optional<Job> existingCanonical = jobRepository.findByCanonicalKey(norm.canonical_key());
             boolean isNewJob = existingCanonical.isEmpty();
 
@@ -221,7 +228,8 @@ public class JobNormalizationService {
             jobSkillRepository.deleteByJobId(job.getId());
             if (norm.skills() != null) {
                 for (String s : norm.skills()) {
-                    if (s == null || s.isBlank()) continue;
+                    if (s == null || s.isBlank())
+                        continue;
                     JobSkill js = new JobSkill();
                     js.setJob(job);
                     js.setSkillName(s.trim());
@@ -271,26 +279,102 @@ public class JobNormalizationService {
     }
 
     @Transactional(readOnly = true)
-    public List<CanonicalJobDto> listCanonicalJobs(String q, String location) {
-        String queryLower = q != null ? q.trim().toLowerCase(Locale.ROOT) : "";
-        String locLower = location != null ? location.trim().toLowerCase(Locale.ROOT) : "";
+    public PagedJobsDto searchActiveJobs(
+            String q,
+            String employmentType,
+            String workArrangement,
+            String companyName,
+            String location,
+            String sortBy,
+            int page,
+            int size) {
+        int safePage = Math.max(0, page);
+        int safeSize = Math.min(Math.max(1, size), 50);
 
-        return jobRepository.findTop200ByListingStatusOrderByLastSeenAtDesc("ACTIVE")
-                .stream()
-                .filter(job -> {
-                    if (!queryLower.isEmpty()) {
-                        String hay = (job.getTitle() + " " + job.getCompanyName() + " " +
-                                (job.getDescriptionClean() != null ? job.getDescriptionClean() : "")).toLowerCase(Locale.ROOT);
-                        if (!hay.contains(queryLower)) return false;
-                    }
-                    if (!locLower.isEmpty()) {
-                        String loc = job.getLocation() != null ? job.getLocation().toLowerCase(Locale.ROOT) : "";
-                        if (!loc.contains(locLower)) return false;
-                    }
-                    return true;
-                })
-                .map(this::toDto)
+        Sort sort = switch (sortBy != null ? sortBy : "newest") {
+            case "company" -> Sort.by(Sort.Order.asc("company_name"), Sort.Order.desc("last_seen_at"));
+            case "title" -> Sort.by(Sort.Order.asc("title"), Sort.Order.desc("last_seen_at"));
+            default -> Sort.by(Sort.Order.desc("last_seen_at"));
+        };
+
+        Page<Job> result = jobRepository.searchActiveJobs(
+                blankToNull(q),
+                blankToNull(employmentType),
+                blankToNull(workArrangement),
+                blankToNull(companyName),
+                blankToNull(location),
+                PageRequest.of(safePage, safeSize, sort));
+
+        List<Job> pageJobs = result.getContent();
+        if (pageJobs.isEmpty()) {
+            return new PagedJobsDto(List.of(), safePage, safeSize, result.getTotalElements(), result.getTotalPages(),
+                    result.hasNext(), result.hasPrevious());
+        }
+
+        List<UUID> jobIds = pageJobs.stream().map(Job::getId).toList();
+        Map<UUID, List<String>> skillsByJob = new HashMap<>();
+        for (JobSkill js : jobSkillRepository.findByJobIdIn(jobIds)) {
+            skillsByJob.computeIfAbsent(js.getJob().getId(), k -> new ArrayList<>()).add(js.getSkillName());
+        }
+
+        Map<UUID, List<String>> reqsByJob = new HashMap<>();
+        for (JobRequirement jr : jobRequirementRepository.findByJobIdIn(jobIds)) {
+            reqsByJob.computeIfAbsent(jr.getJob().getId(), k -> new ArrayList<>()).add(jr.getRequirementText());
+        }
+
+        List<CanonicalJobDto> items = pageJobs.stream()
+                .map(job -> toDtoWithBatch(
+                        job,
+                        skillsByJob.getOrDefault(job.getId(), List.of()),
+                        reqsByJob.getOrDefault(job.getId(), List.of())))
                 .toList();
+
+        return new PagedJobsDto(
+                items,
+                result.getNumber(),
+                result.getSize(),
+                result.getTotalElements(),
+                result.getTotalPages(),
+                result.hasNext(),
+                result.hasPrevious());
+    }
+
+    @Transactional(readOnly = true)
+    public JobFacetsDto getFacets() {
+        return new JobFacetsDto(
+                jobRepository.countByListingStatus("ACTIVE"),
+                jobRepository.countByListingStatusAndEmploymentType("ACTIVE", "INTERNSHIP"),
+                jobRepository.countByListingStatusAndEmploymentType("ACTIVE", "FULL_TIME"),
+                jobRepository.findDistinctActiveCompanyNames(),
+                jobRepository.findDistinctActiveLocations());
+    }
+
+    private static String blankToNull(String val) {
+        return (val == null || val.isBlank() || "ALL".equalsIgnoreCase(val.trim())) ? null : val.trim();
+    }
+
+    private CanonicalJobDto toDtoWithBatch(Job job, List<String> skills, List<String> reqs) {
+        Company co = job.getCompany();
+        return new CanonicalJobDto(
+                job.getId(),
+                job.getCompanyName(),
+                co != null ? co.getLogoUrl() : null,
+                co != null ? co.getCategory() : "GLOBAL_MNC",
+                job.getTitle(),
+                job.getLocation() != null ? job.getLocation() : "Not mentioned",
+                job.getWorkArrangement(),
+                job.getEmploymentType(),
+                job.getSeniorityLevel(),
+                job.getExperienceLabel(),
+                job.getSalaryLabel(),
+                skills,
+                reqs,
+                job.getDescriptionClean(),
+                job.getApplyUrl(),
+                job.getListingStatus(),
+                job.getEnrichmentSource(),
+                1L,
+                job.getLastSeenAt());
     }
 
     @Transactional(readOnly = true)
@@ -306,8 +390,7 @@ public class JobNormalizationService {
                 "activeCanonicalJobs", jobRepository.countByListingStatus("ACTIVE"),
                 "expiredCanonicalJobs", jobRepository.countByListingStatus("EXPIRED"),
                 "dlqPending", dlqRepository.countByStatus("PENDING_RETRY"),
-                "dlqExhausted", dlqRepository.countByStatus("EXHAUSTED")
-        );
+                "dlqExhausted", dlqRepository.countByStatus("EXHAUSTED"));
     }
 
     private CanonicalJobDto toDto(Job job) {
@@ -341,7 +424,6 @@ public class JobNormalizationService {
                 job.getListingStatus(),
                 job.getEnrichmentSource(),
                 Math.max(1, sourceCount),
-                job.getLastSeenAt()
-        );
+                job.getLastSeenAt());
     }
 }

@@ -8,5 +8,6 @@ import java.util.UUID;
 
 public interface JobRequirementRepository extends JpaRepository<JobRequirement, UUID> {
     List<JobRequirement> findByJobId(UUID jobId);
+    List<JobRequirement> findByJobIdIn(List<UUID> jobIds);
     void deleteByJobId(UUID jobId);
 }
