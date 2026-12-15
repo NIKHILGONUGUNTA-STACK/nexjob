@@ -163,10 +163,10 @@ def normalize_job_record(item: RawNormalizeItem) -> NormalizedJobResult:
     if item.skills_csv:
         skills = [s.strip() for s in item.skills_csv.split(",") if s.strip()]
     if not skills and clean_desc:
-        skills = extract_skills(clean_desc, clean_title)
+        skills = extract_skills(f"{clean_title}\n{clean_desc}")
 
-    work_arr = item.work_arrangement or infer_work_arrangement(item.location or "", clean_desc)
-    emp_type = item.employment_type or infer_employment_type(clean_title, clean_desc)
+    work_arr = infer_work_arrangement(item.location or "", clean_title, clean_desc)
+    emp_type = infer_employment_type(clean_title, clean_desc, exp_label)
     seniority = infer_seniority(clean_title, exp_label)
     requirements = extract_requirements(clean_desc, exp_label, skills)
 

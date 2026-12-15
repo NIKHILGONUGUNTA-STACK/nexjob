@@ -53,10 +53,10 @@ public class JobSourceSyncService {
     }
 
     /**
-     * Autonomous background scheduler running every 60 minutes (3,600,000 ms)
+     * Autonomous background scheduler running every 30 minutes (1,800,000 ms)
      * to sync enabled job sources concurrently and expire closed listings.
      */
-    @Scheduled(fixedDelayString = "${app.ingestion.poll-interval-ms:3600000}", initialDelay = 10000)
+    @Scheduled(fixedDelayString = "${app.ingestion.poll-interval-ms:1800000}", initialDelay = 10000)
     public void scheduledSourceSync() {
         List<JobSource> enabledSources = jobSourceRepository.findByEnabledTrue();
         Instant now = Instant.now();

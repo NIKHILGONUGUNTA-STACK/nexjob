@@ -9,11 +9,13 @@ from pydantic import BaseModel, Field
 
 
 KNOWN_SKILLS = [
-    "Java", "Spring Boot", "Python", "FastAPI", "Django", "React", "TypeScript",
-    "JavaScript", "Node.js", "PostgreSQL", "MySQL", "MongoDB", "Redis", "Kafka",
-    "Docker", "Kubernetes", "AWS", "GCP", "Azure", "Terraform", "Go", "Rust",
-    "C++", "GraphQL", "REST", "SQL", "PyTorch", "TensorFlow", "LLM", "RAG",
-    "LangChain", "Spark", "Snowflake", "Airflow", "CI/CD", "Git", "Linux",
+    "Java", "Spring Boot", "Spring", "Python", "FastAPI", "Django", "Flask", "React", "Next.js", "TypeScript",
+    "JavaScript", "Node.js", "PostgreSQL", "MySQL", "MongoDB", "Redis", "Kafka", "RabbitMQ",
+    "Docker", "Kubernetes", "AWS", "GCP", "Azure", "Terraform", "Ansible", "Jenkins", "Go", "Rust",
+    "C++", "C#", ".NET", "Scala", "Kotlin", "Swift", "Ruby", "GraphQL", "REST", "gRPC", "SQL",
+    "PyTorch", "TensorFlow", "LLM", "RAG", "LangChain", "Spark", "Snowflake", "Airflow", "CI/CD", "Git", "Linux",
+    "Verilog", "SystemVerilog", "VHDL", "RTL", "ASIC", "FPGA", "Embedded C", "RTOS", "ARM", "RISC-V",
+    "MATLAB", "Simulink", "PCB", "Microservices", "Elasticsearch", "Prometheus", "Grafana",
 ]
 
 
@@ -118,13 +120,39 @@ def infer_work_arrangement(location: str, title: str, text: str) -> str:
     return "ON_SITE"
 
 
-def infer_employment_type(title: str, text: str) -> str:
-    combined = f"{title} {text[:300]}".lower()
-    if "intern" in combined:
+_INTERN_TITLE_RE = re.compile(
+    r"\b(?:intern|internship|co-op|coop|apprentice|apprenticeship|student trainee|summer analyst)\b",
+    re.IGNORECASE,
+)
+_SENIOR_TITLE_RE = re.compile(
+    r"\b(?:senior|sr\.?|staff|principal|lead|manager|director|vp|vice president|head of|chief|architect|iii|iv|v)\b",
+    re.IGNORECASE,
+)
+_INTERN_DESC_RE = re.compile(
+    r"\b(?:this internship|internship program|as an intern|summer intern|winter intern|seeking an intern)\b",
+    re.IGNORECASE,
+)
+_MULTI_YEAR_EXP_RE = re.compile(r"\b([2-9]|\d{2,})\s*\+?\s*(?:years?|yrs?)\b", re.IGNORECASE)
+
+
+def infer_employment_type(title: str, text: str, experience_label: str = "") -> str:
+    title_str = title or ""
+    # Senior/managerial titles or 2+ years experience are never internships
+    if _SENIOR_TITLE_RE.search(title_str):
+        if re.search(r"\b(?:contract|contractor|freelance)\b", title_str, re.IGNORECASE):
+            return "CONTRACT"
+        return "FULL_TIME"
+
+    exp_check = f"{experience_label} {text[:600]}".strip()
+    has_multi_year_exp = bool(_MULTI_YEAR_EXP_RE.search(experience_label))
+
+    if _INTERN_TITLE_RE.search(title_str) and not has_multi_year_exp:
         return "INTERNSHIP"
-    if "contract" in combined or "contractor" in combined:
+    if not has_multi_year_exp and _INTERN_DESC_RE.search(text[:500] or ""):
+        return "INTERNSHIP"
+    if re.search(r"\b(?:contract|contractor|freelance)\b", f"{title_str} {text[:250]}", re.IGNORECASE):
         return "CONTRACT"
-    if "part-time" in combined or "part time" in combined:
+    if re.search(r"\b(?:part-time|part time)\b", f"{title_str} {text[:250]}", re.IGNORECASE):
         return "PART_TIME"
     return "FULL_TIME"
 

@@ -128,13 +128,37 @@ public class CompanyRegistrySeeder implements CommandLineRunner {
             newSources.add(source);
         }
 
-        // Register open public job boards & additional SmartRecruiters feeds
+        // Register open public job boards & additional verified ATS feeds
         List<SeedCompany> extraBoards = List.of(
                 new SeedCompany("Remotive Remote Board", "remotive-board", "remotive.com", "CLOUD_DEVOPS", "JOB_BOARD", "PUBLIC", "P1", "Global", "Remote", "BOARD_REMOTIVE", "remotive"),
                 new SeedCompany("Arbeitnow Tech Board", "arbeitnow-board", "arbeitnow.com", "CLOUD_DEVOPS", "JOB_BOARD", "PUBLIC", "P1", "Europe / Global", "Remote,Berlin,Global", "BOARD_ARBEITNOW", "arbeitnow"),
                 new SeedCompany("Himalayas Remote Board", "himalayas-board", "himalayas.app", "CLOUD_DEVOPS", "JOB_BOARD", "PUBLIC", "P1", "Global", "Remote", "BOARD_HIMALAYAS", "himalayas"),
                 new SeedCompany("Visa", "visa", "visa.com", "GLOBAL_MNC", "FINTECH", "PUBLIC", "P1", "Foster City, US", "Bengaluru,Remote", "ATS_SMARTRECRUITERS", "Visa"),
-                new SeedCompany("Bosch", "bosch", "bosch.com", "OTHER_GCC", "AUTOMOTIVE", "GLOBAL_MNC", "P1", "Stuttgart, DE", "Bengaluru,Coimbatore,Pune", "ATS_SMARTRECRUITERS", "BoschGroup")
+                new SeedCompany("Bosch", "bosch", "bosch.com", "OTHER_GCC", "AUTOMOTIVE", "GLOBAL_MNC", "P1", "Stuttgart, DE", "Bengaluru,Coimbatore,Pune", "ATS_SMARTRECRUITERS", "BoschGroup"),
+                new SeedCompany("Discord", "discord", "discord.com", "GLOBAL_MNC", "PRODUCT", "LATE_STAGE", "P1", "San Francisco, US", "San Francisco,Remote", "ATS_GREENHOUSE", "discord"),
+                new SeedCompany("Reddit", "reddit", "reddit.com", "GLOBAL_MNC", "PRODUCT", "PUBLIC", "P1", "San Francisco, US", "San Francisco,Remote", "ATS_GREENHOUSE", "reddit"),
+                new SeedCompany("Roblox", "roblox", "roblox.com", "GLOBAL_MNC", "GAMING", "PUBLIC", "P1", "San Mateo, US", "San Mateo,Remote", "ATS_GREENHOUSE", "roblox"),
+                new SeedCompany("Scale AI", "scale-ai", "scale.com", "AI_ML", "AI_INFRA", "LATE_STAGE", "P1", "San Francisco, US", "San Francisco,Remote", "ATS_GREENHOUSE", "scaleai"),
+                new SeedCompany("Waymo", "waymo", "waymo.com", "OTHER_GCC", "AUTOMOTIVE", "LATE_STAGE", "P1", "Mountain View, US", "Mountain View,Remote", "ATS_GREENHOUSE", "waymo"),
+                new SeedCompany("Rivian", "rivian", "rivian.com", "OTHER_GCC", "AUTOMOTIVE", "PUBLIC", "P1", "Irvine, US", "Palo Alto,Irvine,Remote", "ATS_GREENHOUSE", "rivian"),
+                new SeedCompany("Brex", "brex", "brex.com", "GLOBAL_MNC", "FINTECH", "LATE_STAGE", "P1", "San Francisco, US", "Remote,New York", "ATS_GREENHOUSE", "brex"),
+                new SeedCompany("Ramp", "ramp", "ramp.com", "GLOBAL_MNC", "FINTECH", "LATE_STAGE", "P1", "New York, US", "New York,Remote", "ATS_ASHBY", "ramp"),
+                new SeedCompany("Plaid", "plaid", "plaid.com", "GLOBAL_MNC", "FINTECH", "LATE_STAGE", "P1", "San Francisco, US", "San Francisco,New York,London", "ATS_ASHBY", "plaid"),
+                new SeedCompany("Coinbase", "coinbase", "coinbase.com", "GLOBAL_MNC", "FINTECH", "PUBLIC", "P1", "San Francisco, US", "Remote,Global", "ATS_GREENHOUSE", "coinbase"),
+                new SeedCompany("Robinhood", "robinhood", "robinhood.com", "GLOBAL_MNC", "FINTECH", "PUBLIC", "P1", "Menlo Park, US", "Menlo Park,New York", "ATS_GREENHOUSE", "robinhood"),
+                new SeedCompany("Affirm", "affirm", "affirm.com", "GLOBAL_MNC", "FINTECH", "PUBLIC", "P1", "San Francisco, US", "Remote,US", "ATS_GREENHOUSE", "affirm"),
+                new SeedCompany("Duolingo", "duolingo", "duolingo.com", "GLOBAL_MNC", "PRODUCT", "PUBLIC", "P1", "Pittsburgh, US", "Pittsburgh,New York", "ATS_GREENHOUSE", "duolingo"),
+                new SeedCompany("Airtable", "airtable", "airtable.com", "CLOUD_DEVOPS", "SAAS", "LATE_STAGE", "P1", "San Francisco, US", "San Francisco,Remote", "ATS_GREENHOUSE", "airtable"),
+                new SeedCompany("Asana", "asana", "asana.com", "CLOUD_DEVOPS", "SAAS", "PUBLIC", "P1", "San Francisco, US", "San Francisco,New York", "ATS_GREENHOUSE", "asana"),
+                new SeedCompany("Miro", "miro", "miro.com", "CLOUD_DEVOPS", "SAAS", "LATE_STAGE", "P1", "Amsterdam / SF", "Amsterdam,Remote", "ATS_GREENHOUSE", "miro"),
+                new SeedCompany("PostHog", "posthog", "posthog.com", "CLOUD_DEVOPS", "DEV_TOOLS", "GROWTH", "P2", "Remote", "Remote,Global", "ATS_ASHBY", "posthog"),
+                new SeedCompany("Temporal", "temporal", "temporal.io", "CLOUD_DEVOPS", "DEV_INFRA", "GROWTH", "P2", "Seattle, US", "Remote,Seattle", "ATS_GREENHOUSE", "temporaltechnologies"),
+                new SeedCompany("ClickHouse", "clickhouse", "clickhouse.com", "CLOUD_DEVOPS", "DATABASE", "GROWTH", "P2", "Amsterdam / SF", "Remote,Global", "ATS_GREENHOUSE", "clickhouse"),
+                new SeedCompany("Cockroach Labs", "cockroach-labs", "cockroachlabs.com", "CLOUD_DEVOPS", "DATABASE", "LATE_STAGE", "P1", "New York, US", "New York,Remote", "ATS_GREENHOUSE", "cockroachlabs"),
+                new SeedCompany("Samsara", "samsara", "samsara.com", "OTHER_GCC", "EMBEDDED_IOT", "PUBLIC", "P1", "San Francisco, US", "San Francisco,Remote,Bengaluru", "ATS_GREENHOUSE", "samsara"),
+                new SeedCompany("Applied Intuition", "applied-intuition", "appliedintuition.com", "OTHER_GCC", "AUTOMOTIVE", "LATE_STAGE", "P1", "Mountain View, US", "Mountain View,Remote", "ATS_GREENHOUSE", "appliedintuition"),
+                new SeedCompany("Anduril", "anduril", "anduril.com", "OTHER_GCC", "AEROSPACE_DEFENSE", "LATE_STAGE", "P1", "Costa Mesa, US", "Costa Mesa,US", "ATS_GREENHOUSE", "andurilindustries"),
+                new SeedCompany("Zscaler", "zscaler", "zscaler.com", "CLOUD_DEVOPS", "CYBERSECURITY", "PUBLIC", "P1", "San Jose, US", "Bengaluru,Hyderabad,Mohali", "ATS_GREENHOUSE", "zscaler")
         );
 
         for (SeedCompany eb : extraBoards) {
@@ -165,7 +189,7 @@ public class CompanyRegistrySeeder implements CommandLineRunner {
                 source.setSourceType(eb.atsType());
                 source.setAtsProvider(eb.atsType().replace("ATS_", "").replace("BOARD_", ""));
                 source.setAtsCompanySlug(eb.atsSlug());
-                source.setSyncIntervalMinutes(60);
+                source.setSyncIntervalMinutes(30);
                 source.setEnabled(true);
                 newSources.add(source);
                 existingSourceKeys.add(key);

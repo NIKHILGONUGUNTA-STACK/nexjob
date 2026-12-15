@@ -153,7 +153,7 @@ function MarketplaceHomePage() {
                       variant="outline"
                       className="rounded-full bg-white text-[#6F6B63] border-[#DAD6CD] text-[11px] font-medium"
                     >
-                      60-Min Autonomous Sync
+                      30-Min Autonomous Sync
                     </Badge>
                   </div>
 
