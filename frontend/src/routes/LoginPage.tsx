@@ -175,7 +175,7 @@ export function LoginPage() {
         </div>
 
         <footer className="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-[#E2DFD7] text-xs text-[#6F6B63]">
-          <span>NexJob Career Platform · JWT Secured</span>
+          <span>NexJob Career Platform</span>
           <div className="flex items-center gap-4">
             <Link to="/sources" className="hover:text-[#1A1B23]">Sources</Link>
             <Link to="/" className="hover:text-[#1A1B23]">Jobs</Link>

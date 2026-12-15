@@ -117,7 +117,7 @@ export function RegisterPage() {
                       <FormControl>
                         <div className="relative flex items-center">
                           <User className="h-4 w-4 text-[#6F6B63] absolute left-3 pointer-events-none" />
-                          <Input placeholder="Nikhil" className="h-10 pl-9 bg-white border-[#C4C5D7]" {...field} />
+                          <Input placeholder="First name" className="h-10 pl-9 bg-white border-[#C4C5D7]" {...field} />
                         </div>
                       </FormControl>
                       <FormMessage />
@@ -131,7 +131,7 @@ export function RegisterPage() {
                     <FormItem>
                       <FormLabel className="text-xs font-semibold text-[#1A1B23]">Last name</FormLabel>
                       <FormControl>
-                        <Input placeholder="Gonugunta" className="h-10 bg-white border-[#C4C5D7]" {...field} />
+                        <Input placeholder="Last name" className="h-10 bg-white border-[#C4C5D7]" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -205,7 +205,7 @@ export function RegisterPage() {
         </div>
 
         <footer className="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-[#E2DFD7] text-xs text-[#6F6B63]">
-          <span>NexJob Career Platform · JWT Secured</span>
+          <span>NexJob Career Platform</span>
           <div className="flex items-center gap-4">
             <Link to="/sources" className="hover:text-[#1A1B23]">Sources</Link>
             <Link to="/" className="hover:text-[#1A1B23]">Jobs</Link>
