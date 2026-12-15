@@ -87,7 +87,7 @@ export function JobSearchBand({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-4 sm:gap-8">
             <Link to="/" className="flex items-center gap-2">
-              <img src="/nexjob-logo.jpg" alt="NexJob" className="h-9 w-auto object-contain rounded-lg" />
+              <img src="/nexjob-brand-logo.png" alt="NexJob" className="h-11 sm:h-12 w-auto object-contain" />
             </Link>
 
             <nav className="flex items-center gap-1">

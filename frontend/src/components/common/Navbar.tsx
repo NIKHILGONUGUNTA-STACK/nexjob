@@ -29,7 +29,7 @@ export function Navbar() {
       <div className="container flex h-16 max-w-6xl items-center justify-between">
         <div className="flex items-center gap-8">
           <Link to="/" className="flex items-center gap-2">
-            <img src="/nexjob-logo.jpg" alt="NexJob" className="h-9 w-auto object-contain rounded-lg" />
+            <img src="/nexjob-brand-logo.png" alt="NexJob" className="h-10 sm:h-11 w-auto object-contain" />
           </Link>
 
           <nav className="hidden md:flex items-center gap-1">
