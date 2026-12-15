@@ -25,13 +25,14 @@ public class JobCatalogueController {
             @RequestParam(required = false) String q,
             @RequestParam(required = false) String employmentType,
             @RequestParam(required = false) String workArrangement,
+            @RequestParam(required = false) String hiringTrack,
             @RequestParam(required = false) String company,
             @RequestParam(required = false) String location,
             @RequestParam(defaultValue = "newest") String sortBy,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "24") int size) {
         return ResponseEntity.ok(normalizationService.searchActiveJobs(
-                q, employmentType, workArrangement, company, location, sortBy, page, size
+                q, employmentType, workArrangement, hiringTrack, company, location, sortBy, page, size
         ));
     }
 

@@ -114,6 +114,14 @@ export function JobFeedCard({
               <Briefcase className="h-3 w-3" />
               Exp: {experienceText}
             </Badge>
+            {job.hiringTrack && job.hiringTrack !== "REGULAR" && (
+              <Badge
+                variant="outline"
+                className="bg-[#FFFBEB] text-[#B45309] border-[#FDE68A] font-medium text-[11px]"
+              >
+                {job.hiringTrack === "HACKATHON" ? "Hackathon" : "Off-Campus"}
+              </Badge>
+            )}
           </div>
 
           {/* Skills Pills */}

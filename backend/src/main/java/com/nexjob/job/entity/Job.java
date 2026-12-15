@@ -68,6 +68,9 @@ public class Job {
     @Column(name = "enrichment_source", nullable = false, length = 30)
     private String enrichmentSource = "DETERMINISTIC";
 
+    @Column(name = "hiring_track", nullable = false, length = 30)
+    private String hiringTrack = "REGULAR";
+
     @Column(name = "first_seen_at", nullable = false, updatable = false)
     private Instant firstSeenAt;
 
@@ -133,6 +136,8 @@ public class Job {
     public void setListingStatus(String listingStatus) { this.listingStatus = listingStatus; }
     public String getEnrichmentSource() { return enrichmentSource; }
     public void setEnrichmentSource(String enrichmentSource) { this.enrichmentSource = enrichmentSource; }
+    public String getHiringTrack() { return hiringTrack; }
+    public void setHiringTrack(String hiringTrack) { this.hiringTrack = hiringTrack; }
     public Instant getFirstSeenAt() { return firstSeenAt; }
     public void setFirstSeenAt(Instant firstSeenAt) { this.firstSeenAt = firstSeenAt; }
     public Instant getLastSeenAt() { return lastSeenAt; }

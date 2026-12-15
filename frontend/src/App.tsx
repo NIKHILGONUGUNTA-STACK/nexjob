@@ -22,7 +22,7 @@ const queryClient = new QueryClient();
 function MarketplaceHomePage() {
   const [query, setQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
-  const [jobType, setJobType] = useState<"ALL" | "INTERNSHIP" | "FULL_TIME">("ALL");
+  const [jobType, setJobType] = useState<"ALL" | "INTERNSHIP" | "FULL_TIME" | "OFF_CAMPUS">("ALL");
   const [company, setCompany] = useState("ALL");
   const [city, setCity] = useState("ALL");
   const [mode, setMode] = useState("ALL");
@@ -51,7 +51,11 @@ function MarketplaceHomePage() {
     queryFn: () => {
       const params = new URLSearchParams();
       if (debouncedQuery.trim()) params.set("q", debouncedQuery.trim());
-      if (jobType !== "ALL") params.set("employmentType", jobType);
+      if (jobType === "OFF_CAMPUS") {
+        params.set("hiringTrack", "OFF_CAMPUS");
+      } else if (jobType !== "ALL") {
+        params.set("employmentType", jobType);
+      }
       if (company !== "ALL") params.set("company", company);
       if (city !== "ALL") params.set("location", city);
       if (mode !== "ALL") params.set("workArrangement", mode);
@@ -95,6 +99,7 @@ function MarketplaceHomePage() {
         sortBy={sortBy}
         internshipCount={facets?.internshipCount ?? 0}
         fullTimeCount={facets?.fullTimeCount ?? 0}
+        offCampusCount={facets?.offCampusCount ?? 0}
         totalCount={facets?.totalActive ?? totalElements}
         companyOptions={facets?.companies ?? []}
         cityOptions={facets?.cities ?? []}

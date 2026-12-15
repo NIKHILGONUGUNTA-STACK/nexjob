@@ -17,6 +17,9 @@ public interface JobRepository extends JpaRepository<Job, UUID> {
     long countByListingStatus(String listingStatus);
     long countByListingStatusAndEmploymentType(String listingStatus, String employmentType);
 
+    @Query(value = "SELECT count(*) FROM jobs WHERE listing_status = 'ACTIVE' AND hiring_track IN ('OFF_CAMPUS', 'HACKATHON')", nativeQuery = true)
+    long countActiveOffCampus();
+
     @Query(
         value = """
             SELECT * FROM (
@@ -26,6 +29,9 @@ public interface JobRepository extends JpaRepository<Job, UUID> {
                 WHERE j.listing_status = 'ACTIVE'
                   AND (:employmentType IS NULL OR j.employment_type = :employmentType)
                   AND (:workArrangement IS NULL OR j.work_arrangement = :workArrangement)
+                  AND (:hiringTrack IS NULL
+                       OR (:hiringTrack = 'OFF_CAMPUS' AND j.hiring_track IN ('OFF_CAMPUS', 'HACKATHON'))
+                       OR j.hiring_track = :hiringTrack)
                   AND (:companyName IS NULL OR j.company_name = :companyName)
                   AND (:location IS NULL OR j.location ILIKE '%' || :location || '%')
                   AND (:q IS NULL OR j.search_tsv @@ plainto_tsquery('english', :q)
@@ -40,6 +46,9 @@ public interface JobRepository extends JpaRepository<Job, UUID> {
             WHERE j.listing_status = 'ACTIVE'
               AND (:employmentType IS NULL OR j.employment_type = :employmentType)
               AND (:workArrangement IS NULL OR j.work_arrangement = :workArrangement)
+              AND (:hiringTrack IS NULL
+                   OR (:hiringTrack = 'OFF_CAMPUS' AND j.hiring_track IN ('OFF_CAMPUS', 'HACKATHON'))
+                   OR j.hiring_track = :hiringTrack)
               AND (:companyName IS NULL OR j.company_name = :companyName)
               AND (:location IS NULL OR j.location ILIKE '%' || :location || '%')
               AND (:q IS NULL OR j.search_tsv @@ plainto_tsquery('english', :q)
@@ -53,6 +62,7 @@ public interface JobRepository extends JpaRepository<Job, UUID> {
         @Param("q") String q,
         @Param("employmentType") String employmentType,
         @Param("workArrangement") String workArrangement,
+        @Param("hiringTrack") String hiringTrack,
         @Param("companyName") String companyName,
         @Param("location") String location,
         Pageable pageable
@@ -64,6 +74,9 @@ public interface JobRepository extends JpaRepository<Job, UUID> {
             WHERE j.listing_status = 'ACTIVE'
               AND (:employmentType IS NULL OR j.employment_type = :employmentType)
               AND (:workArrangement IS NULL OR j.work_arrangement = :workArrangement)
+              AND (:hiringTrack IS NULL
+                   OR (:hiringTrack = 'OFF_CAMPUS' AND j.hiring_track IN ('OFF_CAMPUS', 'HACKATHON'))
+                   OR j.hiring_track = :hiringTrack)
               AND (:companyName IS NULL OR j.company_name = :companyName)
               AND (:location IS NULL OR j.location ILIKE '%' || :location || '%')
               AND (:q IS NULL OR j.search_tsv @@ plainto_tsquery('english', :q)
@@ -76,6 +89,9 @@ public interface JobRepository extends JpaRepository<Job, UUID> {
             WHERE j.listing_status = 'ACTIVE'
               AND (:employmentType IS NULL OR j.employment_type = :employmentType)
               AND (:workArrangement IS NULL OR j.work_arrangement = :workArrangement)
+              AND (:hiringTrack IS NULL
+                   OR (:hiringTrack = 'OFF_CAMPUS' AND j.hiring_track IN ('OFF_CAMPUS', 'HACKATHON'))
+                   OR j.hiring_track = :hiringTrack)
               AND (:companyName IS NULL OR j.company_name = :companyName)
               AND (:location IS NULL OR j.location ILIKE '%' || :location || '%')
               AND (:q IS NULL OR j.search_tsv @@ plainto_tsquery('english', :q)
@@ -89,6 +105,7 @@ public interface JobRepository extends JpaRepository<Job, UUID> {
         @Param("q") String q,
         @Param("employmentType") String employmentType,
         @Param("workArrangement") String workArrangement,
+        @Param("hiringTrack") String hiringTrack,
         @Param("companyName") String companyName,
         @Param("location") String location,
         Pageable pageable

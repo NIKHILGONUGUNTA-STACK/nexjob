@@ -15,18 +15,19 @@ import { apiFetch } from "@/lib/api-client";
 
 interface JobSearchBandProps {
   query: string;
-  jobType: "ALL" | "INTERNSHIP" | "FULL_TIME";
+  jobType: "ALL" | "INTERNSHIP" | "FULL_TIME" | "OFF_CAMPUS";
   company: string;
   city: string;
   mode: string;
   sortBy: string;
   internshipCount: number;
   fullTimeCount: number;
+  offCampusCount: number;
   totalCount: number;
   companyOptions: string[];
   cityOptions: string[];
   onQueryChange: (value: string) => void;
-  onJobTypeChange: (value: "ALL" | "INTERNSHIP" | "FULL_TIME") => void;
+  onJobTypeChange: (value: "ALL" | "INTERNSHIP" | "FULL_TIME" | "OFF_CAMPUS") => void;
   onCompanyChange: (value: string) => void;
   onCityChange: (value: string) => void;
   onModeChange: (value: string) => void;
@@ -43,6 +44,7 @@ export function JobSearchBand({
   sortBy,
   internshipCount,
   fullTimeCount,
+  offCampusCount,
   totalCount,
   companyOptions,
   cityOptions,
@@ -238,6 +240,27 @@ export function JobSearchBand({
                   {fullTimeCount}
                 </span>
                 <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" aria-hidden="true" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onJobTypeChange("OFF_CAMPUS")}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all whitespace-nowrap ${
+                  jobType === "OFF_CAMPUS"
+                    ? "bg-[#27241D] text-white shadow-xs"
+                    : "text-[#56524B] hover:text-[#27241D]"
+                }`}
+              >
+                <span>Off-Campus</span>
+                <span
+                  className={`px-1.5 py-0.5 rounded-full text-[11px] font-mono ${
+                    jobType === "OFF_CAMPUS"
+                      ? "bg-white/20 text-white"
+                      : "bg-[#EFECE6] text-[#56524B]"
+                  }`}
+                >
+                  {offCampusCount}
+                </span>
               </button>
             </div>
 

@@ -283,6 +283,7 @@ public class JobNormalizationService {
             String q,
             String employmentType,
             String workArrangement,
+            String hiringTrack,
             String companyName,
             String location,
             String sortBy,
@@ -300,6 +301,7 @@ public class JobNormalizationService {
                     blankToNull(q),
                     blankToNull(employmentType),
                     blankToNull(workArrangement),
+                    blankToNull(hiringTrack),
                     blankToNull(companyName),
                     blankToNull(location),
                     PageRequest.of(safePage, safeSize, sort));
@@ -308,6 +310,7 @@ public class JobNormalizationService {
                     blankToNull(q),
                     blankToNull(employmentType),
                     blankToNull(workArrangement),
+                    blankToNull(hiringTrack),
                     blankToNull(companyName),
                     blankToNull(location),
                     PageRequest.of(safePage, safeSize));
@@ -353,6 +356,7 @@ public class JobNormalizationService {
                 jobRepository.countByListingStatus("ACTIVE"),
                 jobRepository.countByListingStatusAndEmploymentType("ACTIVE", "INTERNSHIP"),
                 jobRepository.countByListingStatusAndEmploymentType("ACTIVE", "FULL_TIME"),
+                jobRepository.countActiveOffCampus(),
                 jobRepository.findDistinctActiveCompanyNames(),
                 jobRepository.findDistinctActiveLocations());
     }
@@ -381,6 +385,7 @@ public class JobNormalizationService {
                 job.getApplyUrl(),
                 job.getListingStatus(),
                 job.getEnrichmentSource(),
+                job.getHiringTrack(),
                 1L,
                 job.getLastSeenAt());
     }
@@ -431,6 +436,7 @@ public class JobNormalizationService {
                 job.getApplyUrl(),
                 job.getListingStatus(),
                 job.getEnrichmentSource(),
+                job.getHiringTrack(),
                 Math.max(1, sourceCount),
                 job.getLastSeenAt());
     }

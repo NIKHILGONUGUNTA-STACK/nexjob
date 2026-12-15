@@ -162,6 +162,7 @@ export interface CanonicalJobListing {
   applyUrl: string;
   listingStatus: string;
   enrichmentSource: string;
+  hiringTrack: string;
   sourceCount: number;
   lastSeenAt: string;
 }
@@ -180,6 +181,7 @@ export interface JobFacetsResponse {
   totalActive: number;
   internshipCount: number;
   fullTimeCount: number;
+  offCampusCount: number;
   companies: string[];
   cities: string[];
 }
