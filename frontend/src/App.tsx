@@ -47,7 +47,7 @@ function MarketplaceHomePage() {
     staleTime: 60000,
   });
 
-  const { data: pagedJobs, isLoading } = useQuery({
+  const { data: pagedJobs, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["canonical-jobs", debouncedQuery, jobType, company, city, mode, sortBy, page],
     queryFn: () => {
       const params = new URLSearchParams();
@@ -193,6 +193,21 @@ function MarketplaceHomePage() {
                       <JobCardSkeleton key={idx} />
                     ))}
                   </div>
+                ) : isError ? (
+                  <EmptyState
+                    icon={<Database className="h-5 w-5 text-destructive" />}
+                    title="Unable to reach NexJob API"
+                    description={
+                      error instanceof Error
+                        ? error.message
+                        : "Please make sure the backend service is running on port 8085."
+                    }
+                    action={
+                      <Button variant="outline" size="sm" onClick={() => refetch()} className="rounded-xl">
+                        Retry Connection
+                      </Button>
+                    }
+                  />
                 ) : jobs.length === 0 && (facets?.totalActive ?? 0) === 0 ? (
                   <div className="space-y-4">
                     <EmptyState

@@ -128,6 +128,50 @@ public class CompanyRegistrySeeder implements CommandLineRunner {
             newSources.add(source);
         }
 
+        // Register open public job boards & additional SmartRecruiters feeds
+        List<SeedCompany> extraBoards = List.of(
+                new SeedCompany("Remotive Remote Board", "remotive-board", "remotive.com", "CLOUD_DEVOPS", "JOB_BOARD", "PUBLIC", "P1", "Global", "Remote", "BOARD_REMOTIVE", "remotive"),
+                new SeedCompany("Arbeitnow Tech Board", "arbeitnow-board", "arbeitnow.com", "CLOUD_DEVOPS", "JOB_BOARD", "PUBLIC", "P1", "Europe / Global", "Remote,Berlin,Global", "BOARD_ARBEITNOW", "arbeitnow"),
+                new SeedCompany("Himalayas Remote Board", "himalayas-board", "himalayas.app", "CLOUD_DEVOPS", "JOB_BOARD", "PUBLIC", "P1", "Global", "Remote", "BOARD_HIMALAYAS", "himalayas"),
+                new SeedCompany("Visa", "visa", "visa.com", "GLOBAL_MNC", "FINTECH", "PUBLIC", "P1", "Foster City, US", "Bengaluru,Remote", "ATS_SMARTRECRUITERS", "Visa"),
+                new SeedCompany("Bosch", "bosch", "bosch.com", "OTHER_GCC", "AUTOMOTIVE", "GLOBAL_MNC", "P1", "Stuttgart, DE", "Bengaluru,Coimbatore,Pune", "ATS_SMARTRECRUITERS", "BoschGroup")
+        );
+
+        for (SeedCompany eb : extraBoards) {
+            Company co = existingBySlug.get(eb.slug());
+            if (co == null) {
+                co = new Company();
+                co.setName(eb.name());
+                co.setSlug(eb.slug());
+                co.setWebsiteUrl("https://" + eb.domain());
+                co.setCareersUrl("https://" + eb.domain());
+                co.setLogoUrl("https://www.google.com/s2/favicons?domain=" + eb.domain() + "&sz=128");
+                co.setIndustry(eb.companyType());
+                co.setCategory(eb.category());
+                co.setCompanyType(eb.companyType());
+                co.setCompanyStage(eb.companyStage());
+                co.setPriority(eb.priority());
+                co.setHeadquarters(eb.headquarters());
+                co.setHiringCities(eb.hiringCities());
+                co.setHiringCountries("India,Global");
+                co = companyRepository.save(co);
+                existingBySlug.put(eb.slug(), co);
+            }
+            String key = eb.atsType() + ":" + eb.atsSlug().toLowerCase();
+            if (!existingSourceKeys.contains(key)) {
+                JobSource source = new JobSource();
+                source.setCompany(co);
+                source.setName(eb.name());
+                source.setSourceType(eb.atsType());
+                source.setAtsProvider(eb.atsType().replace("ATS_", "").replace("BOARD_", ""));
+                source.setAtsCompanySlug(eb.atsSlug());
+                source.setSyncIntervalMinutes(60);
+                source.setEnabled(true);
+                newSources.add(source);
+                existingSourceKeys.add(key);
+            }
+        }
+
         if (!newSources.isEmpty()) {
             jobSourceRepository.saveAll(newSources);
         }

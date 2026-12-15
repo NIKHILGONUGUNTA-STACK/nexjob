@@ -19,6 +19,47 @@ public interface JobRepository extends JpaRepository<Job, UUID> {
 
     @Query(
         value = """
+            SELECT * FROM (
+                SELECT j.*,
+                       row_number() OVER (PARTITION BY j.company_name ORDER BY j.last_seen_at DESC) AS company_rank
+                FROM jobs j
+                WHERE j.listing_status = 'ACTIVE'
+                  AND (:employmentType IS NULL OR j.employment_type = :employmentType)
+                  AND (:workArrangement IS NULL OR j.work_arrangement = :workArrangement)
+                  AND (:companyName IS NULL OR j.company_name = :companyName)
+                  AND (:location IS NULL OR j.location ILIKE '%' || :location || '%')
+                  AND (:q IS NULL OR j.search_tsv @@ plainto_tsquery('english', :q)
+                       OR j.title ILIKE '%' || :q || '%'
+                       OR j.company_name ILIKE '%' || :q || '%'
+                       OR j.location ILIKE '%' || :q || '%')
+            ) ranked
+            ORDER BY ranked.company_rank ASC, md5(ranked.id::text) ASC
+            """,
+        countQuery = """
+            SELECT count(*) FROM jobs j
+            WHERE j.listing_status = 'ACTIVE'
+              AND (:employmentType IS NULL OR j.employment_type = :employmentType)
+              AND (:workArrangement IS NULL OR j.work_arrangement = :workArrangement)
+              AND (:companyName IS NULL OR j.company_name = :companyName)
+              AND (:location IS NULL OR j.location ILIKE '%' || :location || '%')
+              AND (:q IS NULL OR j.search_tsv @@ plainto_tsquery('english', :q)
+                   OR j.title ILIKE '%' || :q || '%'
+                   OR j.company_name ILIKE '%' || :q || '%'
+                   OR j.location ILIKE '%' || :q || '%')
+            """,
+        nativeQuery = true
+    )
+    Page<Job> searchActiveJobsDiverse(
+        @Param("q") String q,
+        @Param("employmentType") String employmentType,
+        @Param("workArrangement") String workArrangement,
+        @Param("companyName") String companyName,
+        @Param("location") String location,
+        Pageable pageable
+    );
+
+    @Query(
+        value = """
             SELECT * FROM jobs j
             WHERE j.listing_status = 'ACTIVE'
               AND (:employmentType IS NULL OR j.employment_type = :employmentType)

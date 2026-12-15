@@ -1,7 +1,7 @@
 import { useAuthStore } from "@/stores/auth-store";
 import type { AuthResponse } from "@/types/api";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8080/api/v1";
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8085/api/v1";
 
 export class ApiError extends Error {
   status: number;

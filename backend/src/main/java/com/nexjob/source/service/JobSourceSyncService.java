@@ -15,6 +15,7 @@ import com.nexjob.source.repository.JobSourceRepository;
 import com.nexjob.source.repository.RawJobRecordRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,6 +23,9 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 @Service
 public class JobSourceSyncService {
@@ -32,39 +36,54 @@ public class JobSourceSyncService {
     private final JobSourceRepository jobSourceRepository;
     private final RawJobRecordRepository rawJobRecordRepository;
     private final PythonIntelligenceClient pythonClient;
+    private final ObjectProvider<JobSourceSyncService> selfProvider;
+    private final ExecutorService syncExecutor = Executors.newFixedThreadPool(6);
 
     public JobSourceSyncService(
             CompanyRepository companyRepository,
             JobSourceRepository jobSourceRepository,
             RawJobRecordRepository rawJobRecordRepository,
-            PythonIntelligenceClient pythonClient) {
+            PythonIntelligenceClient pythonClient,
+            ObjectProvider<JobSourceSyncService> selfProvider) {
         this.companyRepository = companyRepository;
         this.jobSourceRepository = jobSourceRepository;
         this.rawJobRecordRepository = rawJobRecordRepository;
         this.pythonClient = pythonClient;
+        this.selfProvider = selfProvider;
     }
 
     /**
      * Autonomous background scheduler running every 60 minutes (3,600,000 ms)
-     * to sync enabled job sources and expire closed listings.
+     * to sync enabled job sources concurrently and expire closed listings.
      */
-    @Scheduled(fixedDelayString = "${app.ingestion.poll-interval-ms:3600000}", initialDelay = 20000)
+    @Scheduled(fixedDelayString = "${app.ingestion.poll-interval-ms:3600000}", initialDelay = 10000)
     public void scheduledSourceSync() {
         List<JobSource> enabledSources = jobSourceRepository.findByEnabledTrue();
         Instant now = Instant.now();
-        log.info("Running scheduled 60-min ingestion check across {} enabled sources.", enabledSources.size());
+        List<JobSource> dueSources = enabledSources.stream()
+                .filter(s -> s.getLastSyncedAt() == null
+                        || s.getLastSyncedAt().plus(s.getSyncIntervalMinutes(), ChronoUnit.MINUTES).isBefore(now))
+                .toList();
 
-        for (JobSource source : enabledSources) {
-            boolean due = source.getLastSyncedAt() == null
-                    || source.getLastSyncedAt().plus(source.getSyncIntervalMinutes(), ChronoUnit.MINUTES).isBefore(now);
-            if (due) {
-                try {
-                    syncSource(source.getId());
-                } catch (Exception ex) {
-                    log.warn("Scheduled sync failed for source {}: {}", source.getName(), ex.getMessage());
-                }
-            }
+        log.info("Running scheduled 60-min ingestion check: {}/{} enabled sources due.",
+                dueSources.size(), enabledSources.size());
+        if (dueSources.isEmpty()) {
+            return;
         }
+
+        JobSourceSyncService proxy = selfProvider.getObject();
+        List<CompletableFuture<Void>> futures = dueSources.stream()
+                .map(source -> CompletableFuture.runAsync(() -> {
+                    try {
+                        proxy.syncSource(source.getId());
+                    } catch (Exception ex) {
+                        log.warn("Scheduled sync failed for source {}: {}", source.getName(), ex.getMessage());
+                    }
+                }, syncExecutor))
+                .toList();
+
+        CompletableFuture.allOf(futures.toArray(new CompletableFuture[0])).join();
+        log.info("Completed scheduled 60-min ingestion across {} due sources.", dueSources.size());
     }
 
     @Transactional

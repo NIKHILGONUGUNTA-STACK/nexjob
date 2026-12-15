@@ -291,19 +291,27 @@ public class JobNormalizationService {
         int safePage = Math.max(0, page);
         int safeSize = Math.min(Math.max(1, size), 50);
 
-        Sort sort = switch (sortBy != null ? sortBy : "newest") {
-            case "company" -> Sort.by(Sort.Order.asc("company_name"), Sort.Order.desc("last_seen_at"));
-            case "title" -> Sort.by(Sort.Order.asc("title"), Sort.Order.desc("last_seen_at"));
-            default -> Sort.by(Sort.Order.desc("last_seen_at"));
-        };
-
-        Page<Job> result = jobRepository.searchActiveJobs(
-                blankToNull(q),
-                blankToNull(employmentType),
-                blankToNull(workArrangement),
-                blankToNull(companyName),
-                blankToNull(location),
-                PageRequest.of(safePage, safeSize, sort));
+        Page<Job> result;
+        if ("company".equals(sortBy) || "title".equals(sortBy)) {
+            Sort sort = "company".equals(sortBy)
+                    ? Sort.by(Sort.Order.asc("company_name"), Sort.Order.desc("last_seen_at"))
+                    : Sort.by(Sort.Order.asc("title"), Sort.Order.desc("last_seen_at"));
+            result = jobRepository.searchActiveJobs(
+                    blankToNull(q),
+                    blankToNull(employmentType),
+                    blankToNull(workArrangement),
+                    blankToNull(companyName),
+                    blankToNull(location),
+                    PageRequest.of(safePage, safeSize, sort));
+        } else {
+            result = jobRepository.searchActiveJobsDiverse(
+                    blankToNull(q),
+                    blankToNull(employmentType),
+                    blankToNull(workArrangement),
+                    blankToNull(companyName),
+                    blankToNull(location),
+                    PageRequest.of(safePage, safeSize));
+        }
 
         List<Job> pageJobs = result.getContent();
         if (pageJobs.isEmpty()) {
