@@ -3,13 +3,13 @@ import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { Sparkles } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
+import { Eye, EyeOff, Lock, Mail } from "lucide-react";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
+import { AuthShowcasePanel } from "@/components/auth/AuthShowcasePanel";
 import { apiFetch, ApiError } from "@/lib/api-client";
 import { useAuthStore } from "@/stores/auth-store";
 import type { AuthResponse } from "@/types/api";
@@ -25,6 +25,7 @@ export function LoginPage() {
   const navigate = useNavigate();
   const setAuth = useAuthStore((state) => state.setAuth);
   const [serverError, setServerError] = useState<string | null>(null);
+  const [showPassword, setShowPassword] = useState(false);
 
   const form = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
@@ -50,91 +51,140 @@ export function LoginPage() {
   };
 
   return (
-    <div className="flex-1 flex items-center justify-center px-4 py-14">
-      <div className="w-full max-w-[380px] space-y-6">
-        <div className="text-center space-y-2">
-          <Link to="/" className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
-            <Sparkles className="h-5 w-5" />
+    <main className="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-[calc(100vh-4rem)]">
+      {/* Left Column: Clean Authentication Form */}
+      <section className="lg:col-span-6 bg-white flex flex-col justify-between px-6 py-8 sm:px-12 sm:py-10">
+        <div className="flex items-center justify-between">
+          <Link to="/" className="inline-flex items-center gap-2">
+            <img src="/nexjob-logo.jpg" alt="NexJob" className="h-9 w-auto object-contain rounded-lg" />
           </Link>
-          <h1 className="text-2xl font-heading font-bold tracking-tight text-slate-900">
-            Sign in to NexJob
-          </h1>
-          <p className="text-sm text-slate-500">
-            Welcome back. Enter your details to continue.
-          </p>
+          <Link to="/" className="text-xs font-medium text-[#56524B] hover:text-[#27241D]">
+            Browse Jobs →
+          </Link>
         </div>
 
-        <Card className="border-slate-200/90 bg-white shadow-[0_2px_8px_rgba(15,23,42,0.04)]">
-          <CardContent className="pt-6 space-y-5">
-            {serverError && (
-              <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs leading-relaxed">
-                {serverError}
-              </div>
-            )}
+        <div className="w-full max-w-md mx-auto py-8 space-y-6">
+          <div className="space-y-1.5">
+            <h1 className="font-heading text-3xl font-bold tracking-tight text-[#1A1B23]">
+              Welcome back
+            </h1>
+            <p className="text-sm text-[#434655]">
+              Sign in to access curated openings from company career pages and job boards.
+            </p>
+          </div>
 
-            <GoogleSignInButton onError={setServerError} />
+          {/* Segmented Mode Switcher */}
+          <div className="grid grid-cols-2 gap-1 rounded-xl bg-[#EDEDF9] p-1 border border-[#D8DBF0]">
+            <Link
+              to="/login"
+              className="text-center rounded-lg px-4 py-2 text-sm font-semibold bg-white text-[#1A1B23] shadow-xs"
+            >
+              Log in
+            </Link>
+            <Link
+              to="/register"
+              className="text-center rounded-lg px-4 py-2 text-sm font-semibold text-[#434655] hover:text-[#1A1B23] transition-colors"
+            >
+              Sign up
+            </Link>
+          </div>
 
-            <div className="relative flex items-center py-1">
-              <Separator className="flex-1 bg-slate-200" />
-              <span className="px-3 text-xs uppercase tracking-wider text-slate-400 font-medium">
-                or
-              </span>
-              <Separator className="flex-1 bg-slate-200" />
+          {serverError && (
+            <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs leading-relaxed">
+              {serverError}
             </div>
+          )}
 
-            <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-                <FormField
-                  control={form.control}
-                  name="email"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-xs font-medium text-slate-700">Email</FormLabel>
-                      <FormControl>
+          <GoogleSignInButton onError={setServerError} />
+
+          <div className="relative flex items-center py-0.5">
+            <Separator className="flex-1 bg-[#E2DFD7]" />
+            <span className="px-3 text-xs text-[#6F6B63]">or continue with email</span>
+            <Separator className="flex-1 bg-[#E2DFD7]" />
+          </div>
+
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-xs font-semibold text-[#1A1B23]">
+                      Email address
+                    </FormLabel>
+                    <FormControl>
+                      <div className="relative flex items-center">
+                        <Mail className="h-4 w-4 text-[#6F6B63] absolute left-3 pointer-events-none" />
                         <Input
                           type="email"
+                          autoComplete="email"
                           placeholder="name@company.com"
-                          className="h-10 bg-white border-slate-200"
+                          className="h-11 pl-10 bg-white border-[#C4C5D7] focus-visible:ring-[#1D4ED8]/30"
                           {...field}
                         />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="password"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-xs font-medium text-slate-700">Password</FormLabel>
-                      <FormControl>
-                        <Input
-                          type="password"
-                          placeholder="••••••••"
-                          className="h-10 bg-white border-slate-200"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <Button type="submit" className="w-full h-10 font-medium" disabled={form.formState.isSubmitting}>
-                  {form.formState.isSubmitting ? "Signing in..." : "Sign in"}
-                </Button>
-              </form>
-            </Form>
-          </CardContent>
-        </Card>
+                      </div>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
-        <p className="text-center text-sm text-slate-500">
-          Don&apos;t have an account?{" "}
-          <Link to="/register" className="font-medium text-slate-900 hover:text-primary underline underline-offset-4">
-            Sign up
-          </Link>
-        </p>
-      </div>
-    </div>
+              <FormField
+                control={form.control}
+                name="password"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-xs font-semibold text-[#1A1B23]">
+                      Password
+                    </FormLabel>
+                    <FormControl>
+                      <div className="relative flex items-center">
+                        <Lock className="h-4 w-4 text-[#6F6B63] absolute left-3 pointer-events-none" />
+                        <Input
+                          type={showPassword ? "text" : "password"}
+                          autoComplete="current-password"
+                          placeholder="Enter your password"
+                          className="h-11 pl-10 pr-10 bg-white border-[#C4C5D7] focus-visible:ring-[#1D4ED8]/30"
+                          {...field}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowPassword((prev) => !prev)}
+                          aria-label={showPassword ? "Hide password" : "Show password"}
+                          className="absolute right-2.5 p-1 rounded text-[#6F6B63] hover:text-[#1A1B23]"
+                        >
+                          {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                        </button>
+                      </div>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <Button
+                type="submit"
+                className="w-full h-11 rounded-xl bg-[#1D4ED8] hover:bg-[#0037B0] text-white font-semibold"
+                disabled={form.formState.isSubmitting}
+              >
+                {form.formState.isSubmitting ? "Signing in..." : "Log in to NexJob"}
+              </Button>
+            </form>
+          </Form>
+        </div>
+
+        <footer className="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-[#E2DFD7] text-xs text-[#6F6B63]">
+          <span>NexJob Career Platform · JWT Secured</span>
+          <div className="flex items-center gap-4">
+            <Link to="/sources" className="hover:text-[#1A1B23]">Sources</Link>
+            <Link to="/" className="hover:text-[#1A1B23]">Jobs</Link>
+          </div>
+        </footer>
+      </section>
+
+      {/* Right Column: Dotted-Grid Showcase Panel */}
+      <AuthShowcasePanel />
+    </main>
   );
 }

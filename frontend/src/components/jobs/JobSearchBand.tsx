@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Search, Sparkles, User, LogOut, ArrowRight, RotateCcw } from "lucide-react";
+import { Search, User, LogOut, ArrowRight, RotateCcw } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -86,13 +86,8 @@ export function JobSearchBand({
         {/* Integrated Top Navigation */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-4 sm:gap-8">
-            <Link to="/" className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
-                <Sparkles className="h-4 w-4" />
-              </div>
-              <span className="font-heading text-xl font-bold tracking-tight text-[#27241D]">
-                NexJob
-              </span>
+            <Link to="/" className="flex items-center gap-2">
+              <img src="/nexjob-logo.jpg" alt="NexJob" className="h-9 w-auto object-contain rounded-lg" />
             </Link>
 
             <nav className="flex items-center gap-1">

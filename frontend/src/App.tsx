@@ -319,10 +319,10 @@ export default function App() {
         <div className="min-h-screen bg-background text-foreground flex flex-col">
           <Routes>
             <Route path="/" element={<MarketplaceHomePage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
             <Route element={<StandardLayout />}>
               <Route path="/sources" element={<SourcesPage />} />
-              <Route path="/login" element={<LoginPage />} />
-              <Route path="/register" element={<RegisterPage />} />
               <Route element={<AuthGuard />}>
                 <Route path="/profile" element={<ProfilePage />} />
               </Route>

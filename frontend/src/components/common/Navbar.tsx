@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Sparkles, LogOut, User, ArrowRight } from "lucide-react";
+import { LogOut, User, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useAuthStore } from "@/stores/auth-store";
@@ -28,13 +28,8 @@ export function Navbar() {
     <header className="sticky top-0 z-40 border-b border-[#E2DFD7] bg-white/95 backdrop-blur-md">
       <div className="container flex h-16 max-w-6xl items-center justify-between">
         <div className="flex items-center gap-8">
-          <Link to="/" className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
-              <Sparkles className="h-4 w-4" />
-            </div>
-            <span className="font-heading text-xl font-bold tracking-tight text-[#27241D]">
-              NexJob
-            </span>
+          <Link to="/" className="flex items-center gap-2">
+            <img src="/nexjob-logo.jpg" alt="NexJob" className="h-9 w-auto object-contain rounded-lg" />
           </Link>
 
           <nav className="hidden md:flex items-center gap-1">
