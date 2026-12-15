@@ -151,7 +151,7 @@ export function AuthShowcasePanel() {
   return (
     <aside
       ref={panelRef}
-      className="relative overflow-hidden lg:col-span-6 bg-[#F3F2FE] lg:border-l border-[#C4C5D7] flex flex-col justify-center px-6 py-8 sm:px-12"
+      className="relative overflow-hidden lg:col-span-6 bg-[#F3F2FE] lg:border-l border-[#C4C5D7] flex flex-col justify-center px-6 py-6 sm:px-10"
     >
       {/* Interactive Mouse-Reactive Dot-Matrix Water Ripple Canvas */}
       <canvas
@@ -160,49 +160,49 @@ export function AuthShowcasePanel() {
         aria-hidden="true"
       />
 
-      <div className="relative w-full max-w-lg mx-auto flex flex-col gap-6">
+      <div className="relative w-full max-w-md mx-auto flex flex-col gap-4">
         {/* Top Live Status Eyebrow */}
         <div className="flex items-center justify-between gap-2">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#C4C5D7] bg-white px-3.5 py-1.5">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#C4C5D7] bg-white px-3 py-1">
             <span className="inline-block h-2 w-2 rounded-full bg-[#15803D]" aria-hidden="true" />
             <span className="text-xs font-semibold text-[#1A1B23]">{openCount}</span>
             <span className="text-[#C4C5D7]" aria-hidden="true">·</span>
-            <span className="font-mono text-xs text-[#434655] tabular-nums">Updated every 30m</span>
+            <span className="font-mono text-[11px] text-[#434655] tabular-nums">Updated every 30m</span>
           </div>
         </div>
 
         {/* Editorial Headline */}
-        <div className="flex flex-col gap-2">
-          <h2 className="font-heading text-3xl sm:text-[40px] sm:leading-[46px] font-normal tracking-tight text-[#1A1B23] text-balance">
+        <div className="flex flex-col gap-1.5">
+          <h2 className="font-heading text-2xl sm:text-3xl font-normal tracking-tight text-[#1A1B23] text-balance">
             Find your next role in one place
           </h2>
-          <p className="text-base text-[#434655] text-pretty max-w-prose">
+          <p className="text-sm text-[#434655] text-pretty max-w-prose">
             Curated internships and full-time openings from company career pages, startups, and global teams.
           </p>
         </div>
 
         {/* Seamless 2D Illustration (Exact Stitch Artwork, No Card / No Border) */}
-        <div className="w-full py-1 mix-blend-multiply">
+        <div className="w-full py-0.5 mix-blend-multiply">
           <img
             src="/auth-illustration.png"
             alt="Minimal 2D editorial illustration of curated career openings across engineering companies"
-            className="w-full h-auto block"
+            className="w-full max-h-[260px] object-contain mx-auto block"
           />
         </div>
 
         {/* Bottom Professional Coverage Details */}
-        <div className="border-t border-[#C4C5D7] pt-6 grid grid-cols-3 gap-4">
-          <div className="flex flex-col gap-1">
-            <span className="text-base font-semibold text-[#1A1B23]">Career Pages</span>
-            <span className="text-xs text-[#434655]">Startups &amp; MNCs</span>
+        <div className="border-t border-[#C4C5D7] pt-4 grid grid-cols-3 gap-3">
+          <div className="flex flex-col gap-0.5">
+            <span className="text-sm font-semibold text-[#1A1B23]">Career Pages</span>
+            <span className="text-[11px] text-[#434655]">Startups &amp; MNCs</span>
           </div>
-          <div className="flex flex-col gap-1">
-            <span className="text-base font-semibold text-[#1A1B23]">All Tracks</span>
-            <span className="text-xs text-[#434655]">Intern &amp; Full-time</span>
+          <div className="flex flex-col gap-0.5">
+            <span className="text-sm font-semibold text-[#1A1B23]">All Tracks</span>
+            <span className="text-[11px] text-[#434655]">Intern &amp; Full-time</span>
           </div>
-          <div className="flex flex-col gap-1">
-            <span className="text-base font-semibold text-[#1A1B23]">Direct Apply</span>
-            <span className="text-xs text-[#434655]">Verified sources</span>
+          <div className="flex flex-col gap-0.5">
+            <span className="text-sm font-semibold text-[#1A1B23]">Direct Apply</span>
+            <span className="text-[11px] text-[#434655]">Verified sources</span>
           </div>
         </div>
       </div>

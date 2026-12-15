@@ -51,24 +51,24 @@ export function LoginPage() {
   };
 
   return (
-    <main className="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-[calc(100vh-4rem)]">
+    <main className="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-screen">
       {/* Left Column: Clean Authentication Form */}
-      <section className="lg:col-span-6 bg-white flex flex-col justify-between px-6 py-8 sm:px-12 sm:py-10">
+      <section className="lg:col-span-6 bg-white flex flex-col justify-between px-6 py-5 sm:px-10 sm:py-6">
         <div className="flex items-center justify-between">
           <Link to="/" className="inline-flex items-center gap-2">
-            <img src="/nexjob-brand-logo.png" alt="NexJob" className="h-12 w-auto object-contain" />
+            <img src="/nexjob-brand-logo.png" alt="NexJob" className="h-10 w-auto object-contain" />
           </Link>
           <Link to="/" className="text-xs font-medium text-[#56524B] hover:text-[#27241D]">
             Browse Jobs →
           </Link>
         </div>
 
-        <div className="w-full max-w-md mx-auto py-8 space-y-6">
-          <div className="space-y-1.5">
-            <h1 className="font-heading text-3xl font-bold tracking-tight text-[#1A1B23]">
+        <div className="w-full max-w-[400px] mx-auto py-4 space-y-4">
+          <div className="space-y-1">
+            <h1 className="font-heading text-2xl sm:text-[28px] font-bold tracking-tight text-[#1A1B23]">
               Welcome back
             </h1>
-            <p className="text-sm text-[#434655]">
+            <p className="text-xs sm:text-sm text-[#434655]">
               Sign in to access curated openings from company career pages and job boards.
             </p>
           </div>
@@ -120,7 +120,7 @@ export function LoginPage() {
                           type="email"
                           autoComplete="email"
                           placeholder="name@company.com"
-                          className="h-11 pl-10 bg-white border-[#C4C5D7] focus-visible:ring-[#1D4ED8]/30"
+                          className="h-10 pl-10 bg-white border-[#C4C5D7] focus-visible:ring-[#1D4ED8]/30"
                           {...field}
                         />
                       </div>
@@ -145,7 +145,7 @@ export function LoginPage() {
                           type={showPassword ? "text" : "password"}
                           autoComplete="current-password"
                           placeholder="Enter your password"
-                          className="h-11 pl-10 pr-10 bg-white border-[#C4C5D7] focus-visible:ring-[#1D4ED8]/30"
+                          className="h-10 pl-10 pr-10 bg-white border-[#C4C5D7] focus-visible:ring-[#1D4ED8]/30"
                           {...field}
                         />
                         <button
@@ -165,7 +165,7 @@ export function LoginPage() {
 
               <Button
                 type="submit"
-                className="w-full h-11 rounded-xl bg-[#1D4ED8] hover:bg-[#0037B0] text-white font-semibold"
+                className="w-full h-10 rounded-xl bg-[#1D4ED8] hover:bg-[#0037B0] text-white font-semibold"
                 disabled={form.formState.isSubmitting}
               >
                 {form.formState.isSubmitting ? "Signing in..." : "Log in to NexJob"}

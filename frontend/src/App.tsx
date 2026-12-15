@@ -328,9 +328,6 @@ export default function App() {
               </Route>
             </Route>
           </Routes>
-          <footer className="border-t border-[#E2DFD7] bg-white py-5 text-center text-xs text-[#6F6B63]">
-            NexJob · Agentic Job Intelligence &amp; Personal Career OS
-          </footer>
         </div>
       </BrowserRouter>
     </QueryClientProvider>
