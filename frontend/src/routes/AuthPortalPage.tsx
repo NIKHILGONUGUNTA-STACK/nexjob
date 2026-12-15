@@ -180,7 +180,7 @@ export function AuthPortalPage() {
                             type="email"
                             autoComplete="email"
                             placeholder="name@company.com"
-                            className="h-10 pl-10 bg-white border-[#C4C5D7] focus-visible:ring-[#1D4ED8]/30"
+                            className="h-10 pl-10 bg-white border-[#C4C5D7] focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-[#1A1B23]"
                             {...field}
                           />
                         </div>
@@ -205,7 +205,7 @@ export function AuthPortalPage() {
                             type={showLoginPassword ? "text" : "password"}
                             autoComplete="current-password"
                             placeholder="Enter your password"
-                            className="h-10 pl-10 pr-10 bg-white border-[#C4C5D7] focus-visible:ring-[#1D4ED8]/30"
+                            className="h-10 pl-10 pr-10 bg-white border-[#C4C5D7] focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-[#1A1B23]"
                             {...field}
                           />
                           <button
@@ -245,7 +245,7 @@ export function AuthPortalPage() {
                         <FormControl>
                           <div className="relative flex items-center">
                             <User className="h-4 w-4 text-[#6F6B63] absolute left-3 pointer-events-none" />
-                            <Input placeholder="First name" className="h-10 pl-9 bg-white border-[#C4C5D7]" {...field} />
+                            <Input placeholder="First name" className="h-10 pl-9 bg-white border-[#C4C5D7] focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-[#1A1B23]" {...field} />
                           </div>
                         </FormControl>
                         <FormMessage />
@@ -259,7 +259,7 @@ export function AuthPortalPage() {
                       <FormItem>
                         <FormLabel className="text-xs font-semibold text-[#1A1B23]">Last name</FormLabel>
                         <FormControl>
-                          <Input placeholder="Last name" className="h-10 bg-white border-[#C4C5D7]" {...field} />
+                          <Input placeholder="Last name" className="h-10 bg-white border-[#C4C5D7] focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-[#1A1B23]" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -280,7 +280,7 @@ export function AuthPortalPage() {
                             type="email"
                             autoComplete="email"
                             placeholder="name@company.com"
-                            className="h-10 pl-10 bg-white border-[#C4C5D7]"
+                            className="h-10 pl-10 bg-white border-[#C4C5D7] focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-[#1A1B23]"
                             {...field}
                           />
                         </div>
@@ -303,7 +303,7 @@ export function AuthPortalPage() {
                             type={showSignupPassword ? "text" : "password"}
                             autoComplete="new-password"
                             placeholder="At least 8 characters"
-                            className="h-10 pl-10 pr-10 bg-white border-[#C4C5D7]"
+                            className="h-10 pl-10 pr-10 bg-white border-[#C4C5D7] focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-[#1A1B23]"
                             {...field}
                           />
                           <button
