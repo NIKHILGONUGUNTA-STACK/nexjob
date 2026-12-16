@@ -562,7 +562,7 @@ class LinkedInGuestConnector(BaseConnector):
                 ext_url = html_lib.unescape(link_match.group(1)).split("?")[0] if link_match else f"https://www.linkedin.com/jobs/view/{ext_id}/"
                 clean_desc = f"{title} at {company} ({location_name})"
 
-                # Fetch detail card for full job description
+                # Fetch detail card for full job description and direct company applyUrl
                 try:
                     rate_limiter.wait_if_needed("www.linkedin.com")
                     d_resp = await client.get(f"https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/{ext_id}")
@@ -570,6 +570,16 @@ class LinkedInGuestConnector(BaseConnector):
                         desc_match = re.search(r"show-more-less-html__markup[^>]*>(.*?)</div>", d_resp.text, flags=re.DOTALL)
                         if desc_match:
                             clean_desc = strip_html(desc_match.group(1))
+                        apply_code = re.search(r'<code id="applyUrl"[^>]*><!--"(.*?)"--></code>', d_resp.text)
+                        if apply_code:
+                            from urllib.parse import parse_qs, unquote, urlparse as _urlparse
+                            raw_apply = html_lib.unescape(apply_code.group(1)).strip()
+                            parsed_apply = _urlparse(raw_apply)
+                            qs_url = parse_qs(parsed_apply.query).get("url")
+                            if qs_url:
+                                ext_url = unquote(qs_url[0])
+                            elif raw_apply.startswith("http"):
+                                ext_url = raw_apply
                 except Exception:
                     pass
 
@@ -701,6 +711,210 @@ PAGE LINKS:
         return results
 
 
+class CareersAtTechConnector(BaseConnector):
+    """Fetches verified India internships and fresher roles with direct company apply links."""
+
+    async def fetch_jobs(
+        self,
+        slug: str,
+        api_endpoint: Optional[str] = None,
+        board_url: Optional[str] = None,
+    ) -> List[HarvestedJob]:
+        import asyncio
+        import re
+        from ai.link_verifier import verify_apply_url
+
+        list_url = api_endpoint or board_url or "https://careersat.tech/jobs/type/internship"
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml",
+        }
+        rate_limiter.wait_if_needed("careersat.tech")
+
+        async with httpx.AsyncClient(timeout=15.0, headers=headers, follow_redirects=True) as client:
+            resp = await client.get(list_url)
+            resp.raise_for_status()
+            m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', resp.text, flags=re.DOTALL)
+            if not m:
+                return []
+            pp = json.loads(m.group(1)).get("props", {}).get("pageProps", {})
+            cards = pp.get("cards") or pp.get("jobs") or []
+            if not cards:
+                return []
+
+            sem = asyncio.Semaphore(5)
+
+            async def fetch_detail(card: Dict) -> Optional[HarvestedJob]:
+                job_slug = (card.get("slug") or "").strip()
+                if not job_slug:
+                    return None
+                async with sem:
+                    try:
+                        d_resp = await client.get(f"https://careersat.tech/jobs/{job_slug}")
+                        if d_resp.status_code != 200:
+                            return None
+                        dm = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', d_resp.text, flags=re.DOTALL)
+                        if not dm:
+                            return None
+                        job = json.loads(dm.group(1)).get("props", {}).get("pageProps", {}).get("job") or {}
+                        if job.get("isExpired"):
+                            return None
+
+                        title = (job.get("title") or card.get("title") or "").strip()
+                        company_obj = job.get("company") or {}
+                        company = (job.get("companyName") or company_obj.get("companyName") or "").strip()
+                        apply_url = (job.get("applyLink") or "").strip()
+                        if not title or not apply_url:
+                            return None
+
+                        if not await verify_apply_url(client, apply_url):
+                            return None
+
+                        locs = job.get("jobLocation") or []
+                        if isinstance(locs, list) and locs:
+                            loc_parts = [
+                                ", ".join(filter(None, [l.get("city"), l.get("state"), l.get("country")]))
+                                if isinstance(l, dict) else str(l)
+                                for l in locs[:3]
+                            ]
+                            location_name = "; ".join(filter(None, loc_parts)) or "India"
+                        else:
+                            location_name = "India"
+
+                        emp_raw = " ".join(job.get("employmentType") or [])
+                        is_intern = "INTERN" in emp_raw.upper() or "intern" in title.lower() or "internship" in list_url
+                        emp_type = "INTERNSHIP" if is_intern else infer_employment_type(title, emp_raw)
+
+                        exp_obj = job.get("experience") or {}
+                        if isinstance(exp_obj, dict) and (exp_obj.get("min") is not None or exp_obj.get("max") is not None):
+                            exp_label = f"{exp_obj.get('min', 0)}-{exp_obj.get('max', 1)} yrs"
+                        else:
+                            exp_label = "Not mentioned"
+
+                        sal_obj = job.get("baseSalary") or {}
+                        sal_label = "Not mentioned"
+                        if isinstance(sal_obj, dict) and sal_obj.get("minValue"):
+                            curr = sal_obj.get("currency") or "INR"
+                            sal_label = f"{curr} {sal_obj.get('minValue')}" + (f"-{sal_obj.get('maxValue')}" if sal_obj.get("maxValue") else "")
+
+                        raw_skills = list(job.get("requiredSkills") or []) + list(job.get("preferredSkills") or [])
+                        clean_desc = strip_html(job.get("jobDescription") or f"{title} at {company} ({location_name})")
+                        skills = [str(s).strip() for s in raw_skills[:8] if s] or extract_skills(f"{title}\n{clean_desc}")
+                        full_title = (f"{title} — {company}" if company else title)[:240]
+                        raw_wm = job.get("workMode") or ""
+                        work_modes = (" ".join(raw_wm) if isinstance(raw_wm, list) else str(raw_wm)).upper()
+                        work_arr = "REMOTE" if "REMOTE" in work_modes else ("HYBRID" if "HYBRID" in work_modes else infer_work_arrangement(location_name, title, clean_desc))
+
+                        return HarvestedJob(
+                            external_job_id=str(job.get("_id") or job_slug)[:200],
+                            external_url=apply_url,
+                            title=full_title,
+                            location=location_name[:240],
+                            work_arrangement=work_arr,
+                            employment_type=emp_type,
+                            experience_label=exp_label[:240],
+                            salary_label=sal_label[:240],
+                            skills=skills,
+                            description_raw=clean_desc,
+                            raw_payload_json=json.dumps({"slug": job_slug, "company": company, "applyLink": apply_url}, ensure_ascii=False),
+                            content_hash=compute_sha256(f"{full_title}|{location_name}|{apply_url}"),
+                        )
+                    except Exception:
+                        return None
+
+            fetched = await asyncio.gather(*(fetch_detail(c) for c in cards[:35]))
+            return [item for item in fetched if item is not None]
+
+
+class UnstopInternshipsConnector(BaseConnector):
+    """Fetches live India tech internships from Unstop's public opportunities API."""
+
+    async def fetch_jobs(
+        self,
+        slug: str,
+        api_endpoint: Optional[str] = None,
+        board_url: Optional[str] = None,
+    ) -> List[HarvestedJob]:
+        from urllib.parse import quote_plus
+
+        search_term = slug.replace("-", " ").strip() or "software"
+        url = api_endpoint or (
+            f"https://unstop.com/api/public/opportunity/search-result"
+            f"?opportunity=internships&per_page=30&page=1&searchTerm={quote_plus(search_term)}"
+        )
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+            "Accept": "application/json",
+        }
+        rate_limiter.wait_if_needed("unstop.com")
+
+        async with httpx.AsyncClient(timeout=20.0, headers=headers, follow_redirects=True) as client:
+            resp = await client.get(url)
+            resp.raise_for_status()
+            payload = resp.json()
+
+        items = (payload.get("data") or {}).get("data") or []
+        results: List[HarvestedJob] = []
+        for item in items:
+            if item.get("status") != "LIVE" or not item.get("regn_open", True):
+                continue
+            ext_id = str(item.get("id") or "")
+            title = (item.get("title") or "").strip()
+            pub_url = (item.get("public_url") or "").strip().lstrip("/")
+            if not ext_id or not title or not pub_url:
+                continue
+
+            ext_url = f"https://unstop.com/{pub_url}"
+            org = item.get("organisation") or {}
+            company = (org.get("name") or "").strip()
+            full_title = f"{title} — {company}" if company else title
+
+            jd = item.get("jobDetail") or {}
+            locs = item.get("locations") or jd.get("locations") or []
+            if isinstance(locs, list) and locs:
+                loc_parts = []
+                for l in locs[:3]:
+                    if isinstance(l, dict):
+                        part = ", ".join(filter(None, [l.get("city"), l.get("state"), l.get("country")]))
+                        if part:
+                            loc_parts.append(part)
+                    elif l:
+                        loc_parts.append(str(l))
+                location_name = ("; ".join(loc_parts) or "India")[:240]
+            elif jd.get("type") == "wfh" or item.get("region") == "online":
+                location_name = "India (Remote / WFH)"
+            else:
+                location_name = "India"
+
+            sal_label = "Not mentioned"
+            min_s, max_s = jd.get("min_salary"), jd.get("max_salary")
+            if min_s or max_s:
+                sal_label = f"₹{min_s or max_s}/month" if not (min_s and max_s and min_s != max_s) else f"₹{min_s}-₹{max_s}/month"
+
+            req_skills = [s.get("skill_name") or s.get("name") for s in (item.get("required_skills") or []) if isinstance(s, dict)]
+            clean_desc = strip_html(item.get("details")) or f"{title} at {company}. Apply directly on Unstop."
+            skills = [s for s in req_skills if s][:8] or extract_skills(f"{title}\n{clean_desc}")
+            work_arr = "REMOTE" if (jd.get("type") == "wfh" or item.get("region") == "online") else infer_work_arrangement(location_name, title, clean_desc)
+
+            results.append(
+                HarvestedJob(
+                    external_job_id=ext_id[:200],
+                    external_url=ext_url,
+                    title=full_title[:240],
+                    location=location_name[:240],
+                    work_arrangement=work_arr,
+                    employment_type="INTERNSHIP",
+                    experience_label="0-1 yrs / Student",
+                    salary_label=sal_label[:240],
+                    skills=skills,
+                    description_raw=clean_desc,
+                    raw_payload_json=json.dumps({"id": ext_id, "company": company, "url": ext_url}, ensure_ascii=False),
+                    content_hash=compute_sha256(f"{full_title}|{location_name}|{ext_url}"),
+                )
+            )
+        return results
+
+
 CONNECTOR_REGISTRY: Dict[str, BaseConnector] = {
     "ATS_GREENHOUSE": GreenhouseConnector(),
     "ATS_LEVER": LeverConnector(),
@@ -712,5 +926,7 @@ CONNECTOR_REGISTRY: Dict[str, BaseConnector] = {
     "BOARD_ARBEITNOW": ArbeitnowConnector(),
     "BOARD_HIMALAYAS": HimalayasConnector(),
     "BOARD_LINKEDIN_GUEST": LinkedInGuestConnector(),
+    "BOARD_CAREERSAT_TECH": CareersAtTechConnector(),
+    "BOARD_UNSTOP": UnstopInternshipsConnector(),
     "AGENT_CAREER_PAGE": CareerPageAgentConnector(),
 }

@@ -252,7 +252,25 @@ public class CompanyRegistrySeeder implements CommandLineRunner {
                 new ExtraEndpointSource("Zerodha", "zerodha", "zerodha.com", "PRODUCT_BASED", "AGENT_CAREER_PAGE", "zerodha-careers",
                         "https://zerodha.com/careers/", "https://zerodha.com/careers/"),
                 new ExtraEndpointSource("Razorpay", "razorpay", "razorpay.com", "PRODUCT_BASED", "AGENT_CAREER_PAGE", "razorpay-jobs",
-                        "https://razorpay.com/jobs/", "https://razorpay.com/jobs/")
+                        "https://razorpay.com/jobs/", "https://razorpay.com/jobs/"),
+
+                // Verified India Internships & Early-Career Boards (Direct Company Apply Links)
+                new ExtraEndpointSource("CareersAt.Tech India", "careersat-tech", "careersat.tech", "PRODUCT_BASED", "BOARD_CAREERSAT_TECH", "internships",
+                        "https://careersat.tech/jobs/type/internship", "https://careersat.tech/jobs/type/internship"),
+                new ExtraEndpointSource("CareersAt.Tech India", "careersat-tech", "careersat.tech", "PRODUCT_BASED", "BOARD_CAREERSAT_TECH", "batch-2027",
+                        "https://careersat.tech/jobs/batch/2027", "https://careersat.tech/jobs/batch/2027"),
+                new ExtraEndpointSource("CareersAt.Tech India", "careersat-tech", "careersat.tech", "PRODUCT_BASED", "BOARD_CAREERSAT_TECH", "latest-roles",
+                        "https://careersat.tech/jobs", "https://careersat.tech/jobs"),
+
+                // Unstop Live Tech Internships
+                new ExtraEndpointSource("Unstop Internships", "unstop", "unstop.com", "STARTUP", "BOARD_UNSTOP", "software",
+                        "https://unstop.com/internships", null),
+                new ExtraEndpointSource("Unstop Internships", "unstop", "unstop.com", "STARTUP", "BOARD_UNSTOP", "developer",
+                        "https://unstop.com/internships", null),
+                new ExtraEndpointSource("Unstop Internships", "unstop", "unstop.com", "AI_ML", "BOARD_UNSTOP", "ai",
+                        "https://unstop.com/internships", null),
+                new ExtraEndpointSource("Unstop Internships", "unstop", "unstop.com", "AI_ML", "BOARD_UNSTOP", "data",
+                        "https://unstop.com/internships", null)
         );
 
         for (ExtraEndpointSource item : extras) {
