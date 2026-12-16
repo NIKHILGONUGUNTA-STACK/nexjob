@@ -71,6 +71,12 @@ public class Job {
     @Column(name = "hiring_track", nullable = false, length = 30)
     private String hiringTrack = "REGULAR";
 
+    @Column(name = "program_status", length = 30)
+    private String programStatus;
+
+    @Column(name = "tentative_window", length = 120)
+    private String tentativeWindow;
+
     @Column(name = "first_seen_at", nullable = false, updatable = false)
     private Instant firstSeenAt;
 
@@ -138,6 +144,10 @@ public class Job {
     public void setEnrichmentSource(String enrichmentSource) { this.enrichmentSource = enrichmentSource; }
     public String getHiringTrack() { return hiringTrack; }
     public void setHiringTrack(String hiringTrack) { this.hiringTrack = hiringTrack; }
+    public String getProgramStatus() { return programStatus; }
+    public void setProgramStatus(String programStatus) { this.programStatus = programStatus; }
+    public String getTentativeWindow() { return tentativeWindow; }
+    public void setTentativeWindow(String tentativeWindow) { this.tentativeWindow = tentativeWindow; }
     public Instant getFirstSeenAt() { return firstSeenAt; }
     public void setFirstSeenAt(Instant firstSeenAt) { this.firstSeenAt = firstSeenAt; }
     public Instant getLastSeenAt() { return lastSeenAt; }

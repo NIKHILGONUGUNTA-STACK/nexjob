@@ -1,1 +1,1 @@
-"""NexJob AI & Gemini Structured Extraction Package"""
+"""NexJob AI & Agentic Orchestration Package (Google GenAI SDK)."""

@@ -353,12 +353,12 @@ public class JobNormalizationService {
     @Transactional(readOnly = true)
     public JobFacetsDto getFacets() {
         return new JobFacetsDto(
-                jobRepository.countByListingStatus("ACTIVE"),
-                jobRepository.countByListingStatusAndEmploymentType("ACTIVE", "INTERNSHIP"),
-                jobRepository.countByListingStatusAndEmploymentType("ACTIVE", "FULL_TIME"),
+                jobRepository.countActiveIndia(),
+                jobRepository.countActiveIndiaByEmploymentType("INTERNSHIP"),
+                jobRepository.countActiveIndiaByEmploymentType("FULL_TIME"),
                 jobRepository.countActiveOffCampus(),
-                jobRepository.findDistinctActiveCompanyNames(),
-                jobRepository.findDistinctActiveLocations());
+                jobRepository.findDistinctActiveIndiaCompanyNames(),
+                jobRepository.findDistinctActiveIndiaLocations());
     }
 
     private static String blankToNull(String val) {
@@ -386,6 +386,8 @@ public class JobNormalizationService {
                 job.getListingStatus(),
                 job.getEnrichmentSource(),
                 job.getHiringTrack(),
+                job.getProgramStatus(),
+                job.getTentativeWindow(),
                 1L,
                 job.getLastSeenAt());
     }
@@ -437,6 +439,8 @@ public class JobNormalizationService {
                 job.getListingStatus(),
                 job.getEnrichmentSource(),
                 job.getHiringTrack(),
+                job.getProgramStatus(),
+                job.getTentativeWindow(),
                 Math.max(1, sourceCount),
                 job.getLastSeenAt());
     }

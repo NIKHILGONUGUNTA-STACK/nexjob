@@ -104,6 +104,24 @@ public class PythonIntelligenceClient {
         List<PythonNormalizeFailure> failures
     ) {}
 
+    public record PythonOffCampusCheckRequest(
+        String job_id,
+        String company_name,
+        String title,
+        String apply_url,
+        String current_status,
+        String current_window
+    ) {}
+
+    public record PythonOffCampusCheckResult(
+        String job_id,
+        String program_status,
+        String tentative_window,
+        String agent_reasoning,
+        boolean used_gemini,
+        List<String> tool_calls
+    ) {}
+
     @SuppressWarnings("unchecked")
     public Map<String, Object> checkInternalHealth() {
         String targetUrl = pythonServiceUrl + "/internal/health";
@@ -156,6 +174,32 @@ public class PythonIntelligenceClient {
                 HttpMethod.POST,
                 entity,
                 PythonNormalizeBatchResponse.class
+        );
+        return response.getBody();
+    }
+
+    @SuppressWarnings("unchecked")
+    public Map<String, Object> getAiStatus() {
+        String targetUrl = pythonServiceUrl + "/internal/ai/status";
+        try {
+            HttpHeaders headers = new HttpHeaders();
+            headers.set("X-Internal-Secret", internalApiSecret);
+            ResponseEntity<Map> response = restTemplate.exchange(
+                    targetUrl, HttpMethod.GET, new HttpEntity<>(headers), Map.class
+            );
+            return response.getBody() != null ? response.getBody() : Map.of("gemini_configured", false);
+        } catch (Exception ex) {
+            return Map.of("gemini_configured", false, "error", ex.getMessage());
+        }
+    }
+
+    public PythonOffCampusCheckResult checkOffCampusProgram(PythonOffCampusCheckRequest payload) {
+        String targetUrl = pythonServiceUrl + "/internal/ai/check-offcampus";
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.set("X-Internal-Secret", internalApiSecret);
+        ResponseEntity<PythonOffCampusCheckResult> response = restTemplate.exchange(
+                targetUrl, HttpMethod.POST, new HttpEntity<>(payload, headers), PythonOffCampusCheckResult.class
         );
         return response.getBody();
     }

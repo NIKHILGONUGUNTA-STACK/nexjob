@@ -1,9 +1,11 @@
 package com.nexjob.job.controller;
 
+import com.nexjob.client.PythonIntelligenceClient;
 import com.nexjob.job.dto.CanonicalJobDto;
 import com.nexjob.job.dto.JobFacetsDto;
 import com.nexjob.job.dto.PagedJobsDto;
 import com.nexjob.job.service.JobNormalizationService;
+import com.nexjob.job.service.OffCampusMonitorService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,9 +17,16 @@ import java.util.UUID;
 public class JobCatalogueController {
 
     private final JobNormalizationService normalizationService;
+    private final OffCampusMonitorService offCampusMonitorService;
+    private final PythonIntelligenceClient pythonClient;
 
-    public JobCatalogueController(JobNormalizationService normalizationService) {
+    public JobCatalogueController(
+            JobNormalizationService normalizationService,
+            OffCampusMonitorService offCampusMonitorService,
+            PythonIntelligenceClient pythonClient) {
         this.normalizationService = normalizationService;
+        this.offCampusMonitorService = offCampusMonitorService;
+        this.pythonClient = pythonClient;
     }
 
     @GetMapping
@@ -55,5 +64,17 @@ public class JobCatalogueController {
     public ResponseEntity<Map<String, Object>> triggerNormalize() {
         int count = normalizationService.normalizePendingBatch();
         return ResponseEntity.ok(Map.of("normalizedCount", count));
+    }
+
+    @GetMapping("/ai-status")
+    public ResponseEntity<Map<String, Object>> getAiStatus() {
+        return ResponseEntity.ok(pythonClient.getAiStatus());
+    }
+
+    @PostMapping("/offcampus/refresh")
+    public ResponseEntity<Map<String, Object>> refreshOffCampus(
+            @RequestParam(defaultValue = "5") int limit) {
+        var results = offCampusMonitorService.refreshOffCampusPrograms(limit);
+        return ResponseEntity.ok(Map.of("checkedCount", results.size(), "results", results));
     }
 }

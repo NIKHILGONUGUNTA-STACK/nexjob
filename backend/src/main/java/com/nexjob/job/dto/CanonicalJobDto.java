@@ -23,6 +23,8 @@ public record CanonicalJobDto(
     String listingStatus,
     String enrichmentSource,
     String hiringTrack,
+    String programStatus,
+    String tentativeWindow,
     long sourceCount,
     Instant lastSeenAt
 ) {}

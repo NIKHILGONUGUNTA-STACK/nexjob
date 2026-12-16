@@ -17,6 +17,17 @@ from ingestion.normalizer import (
     NormalizedJobResult,
     normalize_job_record,
 )
+from ai.gemini_client import (
+    DEFAULT_MODEL,
+    GeminiJobEnrichment,
+    enrich_job_with_gemini,
+    is_gemini_configured,
+)
+from ai.offcampus_agent import (
+    OffCampusCheckRequest,
+    OffCampusCheckResult,
+    run_offcampus_monitor_agent,
+)
 
 load_dotenv()
 
@@ -160,6 +171,34 @@ async def normalize_batch(payload: NormalizeBatchRequest) -> NormalizeBatchRespo
                 error_message=str(exc),
             ))
     return NormalizeBatchResponse(normalized=normalized, failures=failures)
+
+
+class EnrichJobRequest(BaseModel):
+    title: str
+    company_name: str
+    description_clean: str
+
+
+@app.get("/internal/ai/status", tags=["AI"])
+async def ai_status() -> Dict[str, Any]:
+    """Check whether Gemini SDK & API key are active for agent orchestration."""
+    return {
+        "gemini_configured": is_gemini_configured(),
+        "model": DEFAULT_MODEL,
+        "agents": ["offcampus_monitor_agent", "job_structured_extractor"],
+    }
+
+
+@app.post("/internal/ai/enrich-job", response_model=Optional[GeminiJobEnrichment], tags=["AI"])
+async def enrich_job_endpoint(payload: EnrichJobRequest) -> Optional[GeminiJobEnrichment]:
+    """Run structured Gemini extraction on an untrusted job description."""
+    return enrich_job_with_gemini(payload.title, payload.company_name, payload.description_clean)
+
+
+@app.post("/internal/ai/check-offcampus", response_model=OffCampusCheckResult, tags=["AI"])
+async def check_offcampus_endpoint(payload: OffCampusCheckRequest) -> OffCampusCheckResult:
+    """Run the first-principles Gemini tool-calling agent to verify off-campus program status."""
+    return run_offcampus_monitor_agent(payload)
 
 
 if __name__ == "__main__":

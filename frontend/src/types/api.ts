@@ -163,6 +163,8 @@ export interface CanonicalJobListing {
   listingStatus: string;
   enrichmentSource: string;
   hiringTrack: string;
+  programStatus: string | null;
+  tentativeWindow: string | null;
   sourceCount: number;
   lastSeenAt: string;
 }

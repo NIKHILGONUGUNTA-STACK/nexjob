@@ -122,7 +122,29 @@ export function JobFeedCard({
                 {job.hiringTrack === "HACKATHON" ? "Hackathon" : "Off-Campus"}
               </Badge>
             )}
+            {job.programStatus === "LIVE" && (
+              <Badge
+                variant="outline"
+                className="bg-emerald-50 text-emerald-700 border-emerald-200 font-semibold text-[11px]"
+              >
+                ● Live
+              </Badge>
+            )}
+            {job.programStatus === "NOT_STARTED" && (
+              <Badge
+                variant="outline"
+                className="bg-[#F5F4F0] text-[#56524B] border-[#DAD6CD] font-medium text-[11px]"
+              >
+                Not Started
+              </Badge>
+            )}
           </div>
+
+          {job.tentativeWindow && (
+            <p className="text-[11px] font-medium text-[#56524B] bg-[#FAF8F4] border border-[#E2DFD7] rounded-lg px-2.5 py-1 inline-block">
+              {job.tentativeWindow}
+            </p>
+          )}
 
           {/* Skills Pills */}
           {job.skills && job.skills.length > 0 && (

@@ -82,6 +82,16 @@ export function JobDetailPanel({ job, saved = false, onBack, onToggleSave }: Job
               <Badge variant="outline" className="bg-[#FAF8F4] text-[#6F6B63] border-[#DAD6CD] text-[11px]">
                 {job.companyCategory.replace(/_/g, " ")}
               </Badge>
+              {job.programStatus === "LIVE" && (
+                <Badge variant="outline" className="bg-emerald-50 text-emerald-700 border-emerald-200 text-[11px] font-semibold">
+                  ● Live
+                </Badge>
+              )}
+              {job.programStatus === "NOT_STARTED" && (
+                <Badge variant="outline" className="bg-[#F5F4F0] text-[#56524B] border-[#DAD6CD] text-[11px]">
+                  Not Started · {job.tentativeWindow || "Check Official Portal"}
+                </Badge>
+              )}
             </div>
             <h2 className="text-2xl sm:text-3xl font-heading font-bold tracking-tight text-[#27241D]">
               {job.title}
