@@ -48,7 +48,7 @@ export function JobFeedCard({
   return (
     <Card
       onClick={() => onSelect?.(job)}
-      className={`cursor-pointer bg-white border-[#E2DFD7] rounded-2xl hover:border-primary/50 hover:shadow-[0_4px_14px_rgba(39,36,29,0.06)] transition-all flex ${
+      className={`cursor-pointer bg-white/90 backdrop-blur-sm border border-stone-300/70 rounded-2xl shadow-[0_2px_12px_rgba(28,25,23,0.04)] hover:border-stone-400/90 hover:bg-white hover:shadow-[0_10px_28px_rgba(28,25,23,0.08)] transition-all duration-200 flex ${
         layout === "list" ? "flex-col sm:flex-row sm:items-center justify-between" : "flex-col justify-between"
       }`}
     >
@@ -80,7 +80,7 @@ export function JobFeedCard({
               type="button"
               variant="ghost"
               size="icon"
-              className="h-8 w-8 shrink-0 rounded-lg text-[#6F6B63] hover:text-primary"
+              className="h-8 w-8 shrink-0 rounded-xl bg-stone-100/70 hover:bg-stone-200/80 backdrop-blur-sm border border-stone-200/80 text-stone-600 hover:text-stone-900"
               onClick={(e) => {
                 e.stopPropagation();
                 onToggleSave?.(job.id);
@@ -185,18 +185,18 @@ export function JobFeedCard({
       </div>
 
       <CardFooter
-        className={`pt-3 border-t border-[#EFEBE2] flex items-center justify-between gap-2 ${
-          layout === "list" ? "sm:border-t-0 sm:border-l sm:pl-5 sm:py-4 sm:flex-col sm:items-end" : ""
+        className={`pt-3 border-t border-stone-200/70 bg-stone-50/40 rounded-b-2xl flex items-center justify-between gap-2 ${
+          layout === "list" ? "sm:border-t-0 sm:border-l sm:rounded-b-none sm:rounded-r-2xl sm:pl-5 sm:py-4 sm:flex-col sm:items-end" : ""
         }`}
       >
-        <span className="text-[11px] text-[#89867E]">
+        <span className="text-[11px] text-stone-500">
           Updated {formatRelativeTime(job.lastSeenAt)}
         </span>
 
         <Button
           asChild
           size="sm"
-          className="h-8 rounded-xl px-3.5 text-xs font-medium"
+          className="h-8 rounded-xl px-4 text-xs font-medium bg-stone-900/85 hover:bg-stone-900 text-white backdrop-blur-md border border-stone-700/30 shadow-[0_2px_8px_rgba(28,25,23,0.12)] transition-all"
           onClick={(e) => e.stopPropagation()}
         >
           <a href={job.applyUrl} target="_blank" rel="noopener noreferrer">

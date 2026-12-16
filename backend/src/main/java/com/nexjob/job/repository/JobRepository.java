@@ -19,10 +19,10 @@ public interface JobRepository extends JpaRepository<Job, UUID> {
     List<Job> findByHiringTrackInAndListingStatus(List<String> hiringTracks, String listingStatus);
     long countByListingStatus(String listingStatus);
 
-    @Query(value = "SELECT count(*) FROM jobs WHERE listing_status = 'ACTIVE' AND location ~* '" + INDIA_REGEX + "'", nativeQuery = true)
+    @Query(value = "SELECT count(*) FROM jobs WHERE listing_status = 'ACTIVE' AND (hiring_track IS NULL OR hiring_track NOT IN ('OFF_CAMPUS', 'HACKATHON')) AND location ~* '" + INDIA_REGEX + "'", nativeQuery = true)
     long countActiveIndia();
 
-    @Query(value = "SELECT count(*) FROM jobs WHERE listing_status = 'ACTIVE' AND employment_type = :employmentType AND location ~* '" + INDIA_REGEX + "'", nativeQuery = true)
+    @Query(value = "SELECT count(*) FROM jobs WHERE listing_status = 'ACTIVE' AND (hiring_track IS NULL OR hiring_track NOT IN ('OFF_CAMPUS', 'HACKATHON')) AND employment_type = :employmentType AND location ~* '" + INDIA_REGEX + "'", nativeQuery = true)
     long countActiveIndiaByEmploymentType(@Param("employmentType") String employmentType);
 
     @Query(value = "SELECT count(*) FROM jobs WHERE listing_status = 'ACTIVE' AND hiring_track IN ('OFF_CAMPUS', 'HACKATHON')", nativeQuery = true)
@@ -38,7 +38,7 @@ public interface JobRepository extends JpaRepository<Job, UUID> {
                   AND (:workArrangement = 'REMOTE' OR j.location ~* '(india|pan-india|bengaluru|bangalore|hyderabad|pune|chennai|mumbai|gurugram|gurgaon|noida|delhi|ncr|kolkata|ahmedabad|kochi|thiruvananthapuram|coimbatore|jaipur|mysuru|chandigarh|indore|nagpur|vadodara|hosur|tenkasi|madurai|visakhapatnam|bhubaneswar)')
                   AND (:employmentType IS NULL OR j.employment_type = :employmentType)
                   AND (:workArrangement IS NULL OR j.work_arrangement = :workArrangement)
-                  AND (:hiringTrack IS NULL
+                  AND ((:hiringTrack IS NULL AND (j.hiring_track IS NULL OR j.hiring_track NOT IN ('OFF_CAMPUS', 'HACKATHON')))
                        OR (:hiringTrack = 'OFF_CAMPUS' AND j.hiring_track IN ('OFF_CAMPUS', 'HACKATHON'))
                        OR j.hiring_track = :hiringTrack)
                   AND (:companyName IS NULL OR j.company_name = :companyName)
@@ -56,7 +56,7 @@ public interface JobRepository extends JpaRepository<Job, UUID> {
               AND (:workArrangement = 'REMOTE' OR j.location ~* '(india|pan-india|bengaluru|bangalore|hyderabad|pune|chennai|mumbai|gurugram|gurgaon|noida|delhi|ncr|kolkata|ahmedabad|kochi|thiruvananthapuram|coimbatore|jaipur|mysuru|chandigarh|indore|nagpur|vadodara|hosur|tenkasi|madurai|visakhapatnam|bhubaneswar)')
               AND (:employmentType IS NULL OR j.employment_type = :employmentType)
               AND (:workArrangement IS NULL OR j.work_arrangement = :workArrangement)
-              AND (:hiringTrack IS NULL
+              AND ((:hiringTrack IS NULL AND (j.hiring_track IS NULL OR j.hiring_track NOT IN ('OFF_CAMPUS', 'HACKATHON')))
                    OR (:hiringTrack = 'OFF_CAMPUS' AND j.hiring_track IN ('OFF_CAMPUS', 'HACKATHON'))
                    OR j.hiring_track = :hiringTrack)
               AND (:companyName IS NULL OR j.company_name = :companyName)
@@ -85,7 +85,7 @@ public interface JobRepository extends JpaRepository<Job, UUID> {
               AND (:workArrangement = 'REMOTE' OR j.location ~* '(india|pan-india|bengaluru|bangalore|hyderabad|pune|chennai|mumbai|gurugram|gurgaon|noida|delhi|ncr|kolkata|ahmedabad|kochi|thiruvananthapuram|coimbatore|jaipur|mysuru|chandigarh|indore|nagpur|vadodara|hosur|tenkasi|madurai|visakhapatnam|bhubaneswar)')
               AND (:employmentType IS NULL OR j.employment_type = :employmentType)
               AND (:workArrangement IS NULL OR j.work_arrangement = :workArrangement)
-              AND (:hiringTrack IS NULL
+              AND ((:hiringTrack IS NULL AND (j.hiring_track IS NULL OR j.hiring_track NOT IN ('OFF_CAMPUS', 'HACKATHON')))
                    OR (:hiringTrack = 'OFF_CAMPUS' AND j.hiring_track IN ('OFF_CAMPUS', 'HACKATHON'))
                    OR j.hiring_track = :hiringTrack)
               AND (:companyName IS NULL OR j.company_name = :companyName)
@@ -101,7 +101,7 @@ public interface JobRepository extends JpaRepository<Job, UUID> {
               AND (:workArrangement = 'REMOTE' OR j.location ~* '(india|pan-india|bengaluru|bangalore|hyderabad|pune|chennai|mumbai|gurugram|gurgaon|noida|delhi|ncr|kolkata|ahmedabad|kochi|thiruvananthapuram|coimbatore|jaipur|mysuru|chandigarh|indore|nagpur|vadodara|hosur|tenkasi|madurai|visakhapatnam|bhubaneswar)')
               AND (:employmentType IS NULL OR j.employment_type = :employmentType)
               AND (:workArrangement IS NULL OR j.work_arrangement = :workArrangement)
-              AND (:hiringTrack IS NULL
+              AND ((:hiringTrack IS NULL AND (j.hiring_track IS NULL OR j.hiring_track NOT IN ('OFF_CAMPUS', 'HACKATHON')))
                    OR (:hiringTrack = 'OFF_CAMPUS' AND j.hiring_track IN ('OFF_CAMPUS', 'HACKATHON'))
                    OR j.hiring_track = :hiringTrack)
               AND (:companyName IS NULL OR j.company_name = :companyName)

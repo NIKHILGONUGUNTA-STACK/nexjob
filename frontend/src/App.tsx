@@ -136,16 +136,6 @@ function MarketplaceHomePage() {
 
       <section className="container max-w-6xl py-8">
         <div className="w-full space-y-5">
-            {selectedJob ? (
-              /* Full-Space Expanded Job Detail View */
-              <JobDetailPanel
-                job={selectedJob}
-                saved={savedIds.includes(selectedJob.id)}
-                onBack={() => setSelectedJob(null)}
-                onToggleSave={toggleSave}
-              />
-            ) : (
-              <>
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
                     <h2 className="text-base font-heading font-semibold text-[#27241D]">
@@ -246,7 +236,7 @@ function MarketplaceHomePage() {
                     <div
                       className={
                         layout === "grid"
-                          ? "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"
+                          ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
                           : "flex flex-col gap-3"
                       }
                     >
@@ -299,10 +289,15 @@ function MarketplaceHomePage() {
                     )}
                   </div>
                 )}
-              </>
-            )}
         </div>
       </section>
+
+      <JobDetailPanel
+        job={selectedJob}
+        saved={selectedJob ? savedIds.includes(selectedJob.id) : false}
+        onBack={() => setSelectedJob(null)}
+        onToggleSave={toggleSave}
+      />
     </main>
   );
 }

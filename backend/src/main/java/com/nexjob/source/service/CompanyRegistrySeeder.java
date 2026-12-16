@@ -196,6 +196,8 @@ public class CompanyRegistrySeeder implements CommandLineRunner {
             }
         }
 
+        registerExtraIndiaSources(existingBySlug, existingSourceKeys, newSources);
+
         if (!newSources.isEmpty()) {
             jobSourceRepository.saveAll(newSources);
         }
@@ -203,6 +205,91 @@ public class CompanyRegistrySeeder implements CommandLineRunner {
         if (!newCompanies.isEmpty() || !newSources.isEmpty()) {
             log.info("Registry sync complete: added {} companies and {} ATS job sources (catalog size: {}).",
                     newCompanies.size(), newSources.size(), seeds.size());
+        }
+    }
+
+    private void registerExtraIndiaSources(
+            Map<String, Company> existingBySlug,
+            Set<String> existingSourceKeys,
+            List<JobSource> newSources) {
+        record ExtraEndpointSource(
+                String companyName,
+                String companySlug,
+                String domain,
+                String category,
+                String sourceType,
+                String atsSlug,
+                String boardUrl,
+                String apiEndpoint
+        ) {}
+
+        List<ExtraEndpointSource> extras = List.of(
+                // Verified Workday CXS JSON boards with India roles
+                new ExtraEndpointSource("Salesforce", "salesforce", "salesforce.com", "GLOBAL_MNC", "ATS_WORKDAY", "External_Career_Site",
+                        "https://salesforce.wd12.myworkdayjobs.com/en-US/External_Career_Site",
+                        "https://salesforce.wd12.myworkdayjobs.com/wday/cxs/salesforce/External_Career_Site/jobs"),
+                new ExtraEndpointSource("Adobe", "adobe", "adobe.com", "GLOBAL_MNC", "ATS_WORKDAY", "external_experienced",
+                        "https://adobe.wd5.myworkdayjobs.com/en-US/external_experienced",
+                        "https://adobe.wd5.myworkdayjobs.com/wday/cxs/adobe/external_experienced/jobs"),
+                new ExtraEndpointSource("Target India", "target-india", "target.com", "OTHER_GCC", "ATS_WORKDAY", "targetcareers",
+                        "https://target.wd5.myworkdayjobs.com/en-US/targetcareers",
+                        "https://target.wd5.myworkdayjobs.com/wday/cxs/target/targetcareers/jobs"),
+                new ExtraEndpointSource("Mastercard", "mastercard", "mastercard.com", "GLOBAL_MNC", "ATS_WORKDAY", "CorporateCareers",
+                        "https://mastercard.wd1.myworkdayjobs.com/en-US/CorporateCareers",
+                        "https://mastercard.wd1.myworkdayjobs.com/wday/cxs/mastercard/CorporateCareers/jobs"),
+
+                // LinkedIn India Public Guest Job Board Feeds
+                new ExtraEndpointSource("LinkedIn India", "linkedin-india", "linkedin.com", "PRODUCT_BASED", "BOARD_LINKEDIN_GUEST", "Software Engineer",
+                        "https://www.linkedin.com/jobs/search?keywords=Software+Engineer&location=India", null),
+                new ExtraEndpointSource("LinkedIn India", "linkedin-india", "linkedin.com", "PRODUCT_BASED", "BOARD_LINKEDIN_GUEST", "Software Engineer Intern",
+                        "https://www.linkedin.com/jobs/search?keywords=Software+Engineer+Intern&location=India", null),
+                new ExtraEndpointSource("LinkedIn India", "linkedin-india", "linkedin.com", "PRODUCT_BASED", "BOARD_LINKEDIN_GUEST", "Java Spring Boot",
+                        "https://www.linkedin.com/jobs/search?keywords=Java+Spring+Boot&location=India", null),
+                new ExtraEndpointSource("LinkedIn India", "linkedin-india", "linkedin.com", "AI_ML", "BOARD_LINKEDIN_GUEST", "AI Engineer",
+                        "https://www.linkedin.com/jobs/search?keywords=AI+Engineer&location=India", null),
+
+                // Gemini Career-Page Agent for Indian Product Companies
+                new ExtraEndpointSource("Zerodha", "zerodha", "zerodha.com", "PRODUCT_BASED", "AGENT_CAREER_PAGE", "zerodha-careers",
+                        "https://zerodha.com/careers/", "https://zerodha.com/careers/"),
+                new ExtraEndpointSource("Razorpay", "razorpay", "razorpay.com", "PRODUCT_BASED", "AGENT_CAREER_PAGE", "razorpay-jobs",
+                        "https://razorpay.com/jobs/", "https://razorpay.com/jobs/")
+        );
+
+        for (ExtraEndpointSource item : extras) {
+            Company co = existingBySlug.get(item.companySlug());
+            if (co == null) {
+                co = new Company();
+                co.setName(item.companyName());
+                co.setSlug(item.companySlug());
+                co.setWebsiteUrl("https://" + item.domain());
+                co.setCareersUrl(item.boardUrl());
+                co.setLogoUrl("https://www.google.com/s2/favicons?domain=" + item.domain() + "&sz=128");
+                co.setIndustry(item.category());
+                co.setCategory(item.category());
+                co.setCompanyType("PRODUCT");
+                co.setCompanyStage("PUBLIC");
+                co.setPriority("P0");
+                co.setHeadquarters("India / Global");
+                co.setHiringCities("Bengaluru,Hyderabad,Pune,Chennai,Gurugram,Mumbai");
+                co.setHiringCountries("India");
+                co = companyRepository.save(co);
+                existingBySlug.put(item.companySlug(), co);
+            }
+            String key = item.sourceType() + ":" + item.atsSlug().toLowerCase();
+            if (!existingSourceKeys.contains(key)) {
+                JobSource source = new JobSource();
+                source.setCompany(co);
+                source.setName(item.companyName() + " (" + item.atsSlug() + ")");
+                source.setSourceType(item.sourceType());
+                source.setAtsProvider(item.sourceType().replace("ATS_", "").replace("BOARD_", "").replace("AGENT_", ""));
+                source.setAtsCompanySlug(item.atsSlug());
+                source.setBoardUrl(item.boardUrl());
+                source.setApiEndpoint(item.apiEndpoint());
+                source.setSyncIntervalMinutes(60);
+                source.setEnabled(true);
+                newSources.add(source);
+                existingSourceKeys.add(key);
+            }
         }
     }
 }

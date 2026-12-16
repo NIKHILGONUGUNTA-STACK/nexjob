@@ -1,12 +1,13 @@
 import { useState } from "react";
-import { ArrowLeft, Bookmark, ExternalLink, MapPin, Briefcase, Banknote, Clock } from "lucide-react";
+import { Bookmark, ExternalLink, MapPin, Briefcase, Banknote, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import type { CanonicalJobListing } from "@/types/api";
 
 interface JobDetailPanelProps {
-  job: CanonicalJobListing;
+  job: CanonicalJobListing | null;
   saved?: boolean;
   onBack: () => void;
   onToggleSave?: (jobId: string) => void;
@@ -14,6 +15,10 @@ interface JobDetailPanelProps {
 
 export function JobDetailPanel({ job, saved = false, onBack, onToggleSave }: JobDetailPanelProps) {
   const [logoError, setLogoError] = useState(false);
+
+  if (!job) {
+    return null;
+  }
 
   const initials = job.companyName
     .split(" ")
@@ -26,39 +31,40 @@ export function JobDetailPanel({ job, saved = false, onBack, onToggleSave }: Job
   const salaryText = job.salaryLabel?.trim() ? job.salaryLabel : "Not mentioned";
 
   return (
-    <div className="w-full rounded-2xl border border-[#E2DFD7] bg-white shadow-[0_1px_4px_rgba(39,36,29,0.04)] overflow-hidden">
-      {/* Top Action Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-b border-[#EFEBE2] bg-[#FAF8F4]/70">
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          onClick={onBack}
-          className="rounded-full text-[#3D3A33] hover:text-[#27241D] hover:bg-white -ml-2"
-        >
-          <ArrowLeft className="h-4 w-4 mr-1.5" />
-          Back to all jobs
-        </Button>
+    <Dialog open={!!job} onOpenChange={(open) => { if (!open) onBack(); }}>
+      <DialogContent className="max-w-3xl max-h-[86vh] overflow-y-auto p-0 bg-white/95 backdrop-blur-xl border border-stone-300/75 shadow-[0_24px_64px_rgba(28,25,23,0.14)] rounded-2xl">
+        <DialogTitle className="sr-only">{job.title} at {job.companyName}</DialogTitle>
+        {/* Top Action Bar */}
+        <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 px-6 py-4 pr-12 border-b border-stone-200/80 bg-stone-50/85 backdrop-blur-md">
+          <div className="flex items-center gap-2 text-xs font-medium text-stone-500">
+            <span className="truncate max-w-[260px]">{job.companyName}</span>
+            <span>·</span>
+            <span>{job.location || "India"}</span>
+          </div>
 
-        <div className="flex items-center gap-2.5">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={() => onToggleSave?.(job.id)}
-            className="rounded-xl bg-white border-[#DAD6CD] text-[#27241D]"
-          >
-            <Bookmark className={`h-4 w-4 mr-1.5 ${saved ? "fill-primary text-primary" : ""}`} />
-            {saved ? "Saved" : "Save"}
-          </Button>
-          <Button asChild size="sm" className="rounded-xl px-4 font-medium shadow-xs">
-            <a href={job.applyUrl} target="_blank" rel="noopener noreferrer">
-              Apply on Career Page
-              <ExternalLink className="h-3.5 w-3.5 ml-1.5" />
-            </a>
-          </Button>
+          <div className="flex items-center gap-2.5">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => onToggleSave?.(job.id)}
+              className="rounded-xl bg-white/75 hover:bg-white backdrop-blur-sm border-stone-300/80 text-stone-800"
+            >
+              <Bookmark className={`h-4 w-4 mr-1.5 ${saved ? "fill-primary text-primary" : ""}`} />
+              {saved ? "Saved" : "Save"}
+            </Button>
+            <Button
+              asChild
+              size="sm"
+              className="rounded-xl px-4 font-medium bg-stone-900/85 hover:bg-stone-900 text-white backdrop-blur-md border border-stone-700/30 shadow-sm"
+            >
+              <a href={job.applyUrl} target="_blank" rel="noopener noreferrer">
+                Apply on Career Page
+                <ExternalLink className="h-3.5 w-3.5 ml-1.5" />
+              </a>
+            </Button>
+          </div>
         </div>
-      </div>
 
       {/* Full Expanded Job Content */}
       <div className="p-6 sm:p-8 space-y-6">
@@ -167,7 +173,11 @@ export function JobDetailPanel({ job, saved = false, onBack, onToggleSave }: Job
               {new Date(job.lastSeenAt).toLocaleString()}
             </span>
           </div>
-          <Button asChild size="lg" className="rounded-xl px-6 font-medium">
+          <Button
+            asChild
+            size="lg"
+            className="rounded-xl px-6 font-medium bg-stone-900/85 hover:bg-stone-900 text-white backdrop-blur-md border border-stone-700/30 shadow-sm"
+          >
             <a href={job.applyUrl} target="_blank" rel="noopener noreferrer">
               Apply on {job.companyName} Careers
               <ExternalLink className="h-4 w-4 ml-2" />
@@ -175,7 +185,8 @@ export function JobDetailPanel({ job, saved = false, onBack, onToggleSave }: Job
           </Button>
         </div>
       </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 }
 
