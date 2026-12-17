@@ -46,21 +46,21 @@ export function Navbar() {
             : "container max-w-6xl pt-5 pb-3 border border-transparent rounded-none"
         }`}
       >
-        <div className="flex items-center gap-4 sm:gap-8">
-          <Link to="/" className="flex items-center gap-2">
+        <div className="flex items-center gap-2 sm:gap-8">
+          <Link to="/" className="flex items-center gap-2 shrink-0">
             <img
               src="/nexjob-brand-logo.png"
               alt="NexJob"
               className={`w-auto object-contain transition-all duration-300 ease-out ${
-                isScrolled ? "h-8 sm:h-9" : "h-11 sm:h-12"
+                isScrolled ? "h-7 sm:h-9" : "h-9 sm:h-12"
               }`}
             />
           </Link>
 
-            <nav className="flex items-center gap-1">
+            <nav className="flex items-center gap-0.5 sm:gap-1">
               <Link
                 to="/"
-                className={`px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors ${
+                className={`px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
                   location.pathname === "/"
                     ? "bg-white/90 text-[#27241D] shadow-xs"
                     : "text-[#56524B] hover:text-[#27241D] hover:bg-white/60"
@@ -70,7 +70,7 @@ export function Navbar() {
               </Link>
               <Link
                 to="/sources"
-                className={`px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors ${
+                className={`px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
                   location.pathname === "/sources"
                     ? "bg-white/90 text-[#27241D] shadow-xs"
                     : "text-[#56524B] hover:text-[#27241D] hover:bg-white/60"
@@ -81,7 +81,7 @@ export function Navbar() {
               {isAuthenticated && (
                 <Link
                   to="/profile"
-                  className={`px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors ${
+                  className={`px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
                     location.pathname === "/profile"
                       ? "bg-white/90 text-[#27241D] shadow-xs"
                       : "text-[#56524B] hover:text-[#27241D] hover:bg-white/60"
@@ -119,11 +119,11 @@ export function Navbar() {
                   variant="ghost"
                   size="sm"
                   asChild
-                  className="rounded-full text-[#3D3A33] hover:text-[#27241D] hover:bg-white/60"
+                  className="rounded-full px-2.5 sm:px-3 text-xs sm:text-sm text-[#3D3A33] hover:text-[#27241D] hover:bg-white/60"
                 >
                   <Link to="/login">Sign in</Link>
                 </Button>
-                <Button size="sm" asChild className="rounded-full shadow-sm px-4">
+                <Button size="sm" asChild className="hidden sm:inline-flex rounded-full shadow-sm px-4">
                   <Link to="/register">
                     Get started
                     <ArrowRight className="h-3.5 w-3.5 ml-1.5" />

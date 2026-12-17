@@ -304,6 +304,10 @@ public class CompanyRegistrySeeder implements CommandLineRunner {
                         "https://www.linkedin.com/jobs/search?keywords=Java+Spring+Boot&location=India", null),
                 new ExtraEndpointSource("LinkedIn India", "linkedin-india", "linkedin.com", "AI_ML", "BOARD_LINKEDIN_GUEST", "AI Engineer",
                         "https://www.linkedin.com/jobs/search?keywords=AI+Engineer&location=India", null),
+                new ExtraEndpointSource("LinkedIn India", "linkedin-india", "linkedin.com", "PRODUCT_BASED", "BOARD_LINKEDIN_GUEST", "Software Engineer Fresher",
+                        "https://www.linkedin.com/jobs/search?keywords=Software+Engineer+Fresher&location=India", null),
+                new ExtraEndpointSource("LinkedIn India", "linkedin-india", "linkedin.com", "IT_SERVICES", "BOARD_LINKEDIN_GUEST", "Graduate Engineer Trainee",
+                        "https://www.linkedin.com/jobs/search?keywords=Graduate+Engineer+Trainee&location=India", null),
 
                 // Gemini Career-Page Agent for Indian Product Companies
                 new ExtraEndpointSource("Zerodha", "zerodha", "zerodha.com", "PRODUCT_BASED", "AGENT_CAREER_PAGE", "zerodha-careers",

@@ -66,9 +66,6 @@ export function SourcesPage() {
     <div className="container max-w-6xl py-10 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-medium uppercase tracking-wider text-primary mb-1">
-            System A · Background Intelligence
-          </p>
           <h1 className="text-3xl font-heading font-bold tracking-tight text-[#27241D]">
             Company &amp; Job-Source Registry
           </h1>

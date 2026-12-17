@@ -191,8 +191,8 @@
     "priority": "P2",
     "headquarters": "San Francisco / Global",
     "hiringCities": "Remote,Global",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "reflexivity"
   },
   {
     "name": "Databricks",
@@ -217,8 +217,8 @@
     "priority": "P2",
     "headquarters": "San Francisco / Global",
     "hiringCities": "Remote,Global",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "coupang"
   },
   {
     "name": "Mercury",
@@ -295,8 +295,8 @@
     "priority": "P2",
     "headquarters": "San Francisco / Global",
     "hiringCities": "Remote,Global",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "sertis"
   },
   {
     "name": "Brain Co.",
@@ -308,8 +308,8 @@
     "priority": "P2",
     "headquarters": "San Francisco / Global",
     "hiringCities": "Remote,Global",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "brainco"
   },
   {
     "name": "Anyone AI",
@@ -321,8 +321,8 @@
     "priority": "P2",
     "headquarters": "San Francisco / Global",
     "hiringCities": "Remote,Global",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "anyone-ai"
   },
   {
     "name": "Guidewire Software Solutions",
@@ -490,8 +490,8 @@
     "priority": "P2",
     "headquarters": "San Francisco / Global",
     "hiringCities": "Remote,Global",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_LEVER",
+    "atsSlug": "zimperium"
   },
   {
     "name": "Speechify",
@@ -646,8 +646,8 @@
     "priority": "P2",
     "headquarters": "San Francisco / Global",
     "hiringCities": "Remote,Global",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "lucidmotors"
   },
   {
     "name": "Planet",
@@ -672,8 +672,8 @@
     "priority": "P2",
     "headquarters": "San Francisco / Global",
     "hiringCities": "Remote,Global",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "toast"
   },
   {
     "name": "Rubrik",
@@ -685,8 +685,8 @@
     "priority": "P2",
     "headquarters": "San Francisco / Global",
     "hiringCities": "Remote,Global",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "rubrik"
   },
   {
     "name": "Marrina Decisions",
@@ -737,8 +737,8 @@
     "priority": "P2",
     "headquarters": "San Francisco / Global",
     "hiringCities": "Remote,Global",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "enfos"
   },
   {
     "name": "MediaRadar",
@@ -893,8 +893,8 @@
     "priority": "P2",
     "headquarters": "San Francisco / Global",
     "hiringCities": "Remote,Global",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_SMARTRECRUITERS",
+    "atsSlug": "CERN"
   },
   {
     "name": "ServiceNow",
@@ -906,8 +906,8 @@
     "priority": "P2",
     "headquarters": "San Francisco / Global",
     "hiringCities": "Remote,Global",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_SMARTRECRUITERS",
+    "atsSlug": "ServiceNow"
   },
   {
     "name": "Bosch Group",
@@ -919,8 +919,8 @@
     "priority": "P2",
     "headquarters": "San Francisco / Global",
     "hiringCities": "Remote,Global",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_SMARTRECRUITERS",
+    "atsSlug": "BoschGroup"
   },
   {
     "name": "Liine",
@@ -1153,8 +1153,8 @@
     "priority": "P2",
     "headquarters": "San Francisco / Global",
     "hiringCities": "Remote,Global",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "monks"
   },
   {
     "name": "Compyl",
@@ -1296,8 +1296,8 @@
     "priority": "P2",
     "headquarters": "San Francisco / Global",
     "hiringCities": "Remote,Global",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "epic-games"
   },
   {
     "name": "Teneo",
@@ -1309,8 +1309,8 @@
     "priority": "P2",
     "headquarters": "San Francisco / Global",
     "hiringCities": "Remote,Global",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "teneo"
   },
   {
     "name": "Vibe",
@@ -1335,8 +1335,8 @@
     "priority": "P2",
     "headquarters": "San Francisco / Global",
     "hiringCities": "Remote,Global",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_SMARTRECRUITERS",
+    "atsSlug": "Vericast"
   },
   {
     "name": "Miltenyi Biotec",
@@ -1907,8 +1907,8 @@
     "priority": "P2",
     "headquarters": "San Francisco / Global",
     "hiringCities": "Remote,Global",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "upstart"
   },
   {
     "name": "ESO",
@@ -1920,8 +1920,8 @@
     "priority": "P2",
     "headquarters": "San Francisco / Global",
     "hiringCities": "Remote,Global",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "eso"
   },
   {
     "name": "BOLD",
@@ -1933,8 +1933,8 @@
     "priority": "P2",
     "headquarters": "San Francisco / Global",
     "hiringCities": "Remote,Global",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "bold"
   },
   {
     "name": "Keywords Studios",
@@ -1946,8 +1946,8 @@
     "priority": "P2",
     "headquarters": "San Francisco / Global",
     "hiringCities": "Remote,Global",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "keywords-studios"
   },
   {
     "name": "Claritas Rx",
@@ -1959,8 +1959,8 @@
     "priority": "P2",
     "headquarters": "San Francisco / Global",
     "hiringCities": "Remote,Global",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "claritasrx"
   },
   {
     "name": "Hex",
@@ -2466,8 +2466,8 @@
     "priority": "P0",
     "headquarters": "US / Global",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "paypal"
   },
   {
     "name": "Visa",
@@ -2596,8 +2596,8 @@
     "priority": "P0",
     "headquarters": "US / Global",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "snowflake"
   },
   {
     "name": "Splunk",
@@ -2622,8 +2622,8 @@
     "priority": "P0",
     "headquarters": "US / Global",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "dropbox"
   },
   {
     "name": "Box",
@@ -2687,8 +2687,8 @@
     "priority": "P0",
     "headquarters": "US / Global",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "block"
   },
   {
     "name": "Shopify",
@@ -2739,8 +2739,8 @@
     "priority": "P0",
     "headquarters": "US / Global",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "pinterest"
   },
   {
     "name": "Reddit",
@@ -2765,8 +2765,8 @@
     "priority": "P0",
     "headquarters": "US / Global",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_LEVER",
+    "atsSlug": "linkedin"
   },
   {
     "name": "eBay",
@@ -2817,8 +2817,8 @@
     "priority": "P0",
     "headquarters": "US / Global",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "expedia-group"
   },
   {
     "name": "Tripadvisor",
@@ -2830,8 +2830,8 @@
     "priority": "P0",
     "headquarters": "US / Global",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "tripadvisor"
   },
   {
     "name": "Lyft",
@@ -2843,8 +2843,8 @@
     "priority": "P0",
     "headquarters": "US / Global",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "lyft"
   },
   {
     "name": "Instacart",
@@ -2856,8 +2856,8 @@
     "priority": "P0",
     "headquarters": "US / Global",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "instacart"
   },
   {
     "name": "Roku",
@@ -2869,8 +2869,8 @@
     "priority": "P0",
     "headquarters": "US / Global",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "roku"
   },
   {
     "name": "Roblox",
@@ -2908,8 +2908,8 @@
     "priority": "P0",
     "headquarters": "US / Global",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_LEVER",
+    "atsSlug": "palantir"
   },
   {
     "name": "Autodesk",
@@ -2921,8 +2921,8 @@
     "priority": "P0",
     "headquarters": "US / Global",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "autodesk"
   },
   {
     "name": "ANSYS",
@@ -2999,8 +2999,8 @@
     "priority": "P0",
     "headquarters": "US / Global",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "esri"
   },
   {
     "name": "Motorola Solutions",
@@ -3077,8 +3077,8 @@
     "priority": "P0",
     "headquarters": "US / Global",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "purestorage"
   },
   {
     "name": "Arista Networks",
@@ -3090,8 +3090,8 @@
     "priority": "P0",
     "headquarters": "US / Global",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_SMARTRECRUITERS",
+    "atsSlug": "AristaNetworks"
   },
   {
     "name": "Juniper Networks",
@@ -3142,8 +3142,8 @@
     "priority": "P0",
     "headquarters": "US / Global",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_LEVER",
+    "atsSlug": "extremenetworks"
   },
   {
     "name": "Pegasystems",
@@ -3168,8 +3168,8 @@
     "priority": "P0",
     "headquarters": "US / Global",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "appian"
   },
   {
     "name": "Informatica",
@@ -3298,8 +3298,8 @@
     "priority": "P0",
     "headquarters": "US / Global",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "digitalocean"
   },
   {
     "name": "GoDaddy",
@@ -3324,8 +3324,8 @@
     "priority": "P0",
     "headquarters": "US / Global",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "verisign"
   },
   {
     "name": "Thomson Reuters",
@@ -3441,8 +3441,8 @@
     "priority": "P0",
     "headquarters": "US / Global",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "nasdaq"
   },
   {
     "name": "CME Group",
@@ -3532,8 +3532,8 @@
     "priority": "P0",
     "headquarters": "US / Global",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "adyen"
   },
   {
     "name": "Checkout.com",
@@ -3597,8 +3597,8 @@
     "priority": "P0",
     "headquarters": "US / Global",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_SMARTRECRUITERS",
+    "atsSlug": "Experian"
   },
   {
     "name": "Equifax",
@@ -3649,8 +3649,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Hyderabad,Noida,Pune,Chennai",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "arm"
   },
   {
     "name": "Broadcom",
@@ -3766,8 +3766,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Hyderabad,Noida,Pune,Chennai",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_SMARTRECRUITERS",
+    "atsSlug": "RenesasElectronics"
   },
   {
     "name": "Microchip Technology",
@@ -3818,8 +3818,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Hyderabad,Noida,Pune,Chennai",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "western-digital"
   },
   {
     "name": "Seagate Technology",
@@ -3857,8 +3857,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Hyderabad,Noida,Pune,Chennai",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "samsungsemiconductor"
   },
   {
     "name": "TSMC",
@@ -4026,8 +4026,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Hyderabad,Noida,Pune,Chennai",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "silicon"
   },
   {
     "name": "Skyworks Solutions",
@@ -4234,8 +4234,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Hyderabad,Noida,Pune,Chennai",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "tenstorrent"
   },
   {
     "name": "SiFive",
@@ -4325,8 +4325,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Hyderabad,Noida,Pune,Chennai",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "d-matrix"
   },
   {
     "name": "Etched",
@@ -4338,8 +4338,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Hyderabad,Noida,Pune,Chennai",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "etched"
   },
   {
     "name": "Axiado",
@@ -4793,8 +4793,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Hyderabad,Noida,Pune,Chennai",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "ecil"
   },
   {
     "name": "Hindustan Aeronautics",
@@ -4975,8 +4975,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Hyderabad,Noida,Pune,Chennai",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "acer"
   },
   {
     "name": "Lenovo",
@@ -5079,8 +5079,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Hyderabad,Noida,Pune,Chennai",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "flex"
   },
   {
     "name": "Celestica",
@@ -5118,8 +5118,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Hyderabad,Noida,Pune,Chennai",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_LEVER",
+    "atsSlug": "plexus"
   },
   {
     "name": "Schneider Electric",
@@ -5417,8 +5417,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Pune,Chennai,Vadodara,NCR",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "phoenixcontact"
   },
   {
     "name": "Beckhoff Automation",
@@ -5443,8 +5443,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Pune,Chennai,Vadodara,NCR",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_SMARTRECRUITERS",
+    "atsSlug": "DeltaElectronics"
   },
   {
     "name": "Hitachi Energy",
@@ -5586,8 +5586,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Pune,Chennai,Vadodara,NCR",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "thermax"
   },
   {
     "name": "Voltas",
@@ -5651,8 +5651,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Pune,Chennai,Vadodara,NCR",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "caterpillar"
   },
   {
     "name": "John Deere",
@@ -5833,8 +5833,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Pune,Chennai,Vadodara,NCR",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "cynlr"
   },
   {
     "name": "Genrobotics",
@@ -6080,8 +6080,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Pune,Chennai,Hyderabad",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_SMARTRECRUITERS",
+    "atsSlug": "Continental"
   },
   {
     "name": "Aptiv",
@@ -6418,8 +6418,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Pune,Chennai,Hyderabad",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_LEVER",
+    "atsSlug": "zoox"
   },
   {
     "name": "Aurora Innovation",
@@ -6600,8 +6600,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Pune,Chennai,Hyderabad",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_SMARTRECRUITERS",
+    "atsSlug": "MothersonGroup"
   },
   {
     "name": "Airbus",
@@ -6691,8 +6691,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Pune,Chennai,Hyderabad",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_SMARTRECRUITERS",
+    "atsSlug": "Thales"
   },
   {
     "name": "Lockheed Martin",
@@ -6730,8 +6730,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Pune,Chennai,Hyderabad",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "rtx"
   },
   {
     "name": "BAE Systems",
@@ -6782,8 +6782,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Pune,Chennai,Hyderabad",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "rocketlab"
   },
   {
     "name": "TCS",
@@ -6795,8 +6795,8 @@
     "priority": "P0",
     "headquarters": "India / Global",
     "hiringCities": "Bengaluru,Hyderabad,Chennai,Pune,NCR,Mumbai",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "tcs"
   },
   {
     "name": "Infosys",
@@ -6808,8 +6808,8 @@
     "priority": "P0",
     "headquarters": "India / Global",
     "hiringCities": "Bengaluru,Hyderabad,Chennai,Pune,NCR,Mumbai",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "infosys"
   },
   {
     "name": "Wipro",
@@ -7328,8 +7328,8 @@
     "priority": "P0",
     "headquarters": "India / Global",
     "hiringCities": "Bengaluru,Hyderabad,Chennai,Pune,NCR,Mumbai",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "nucleus"
   },
   {
     "name": "Subex",
@@ -7393,8 +7393,8 @@
     "priority": "P0",
     "headquarters": "India / Global",
     "hiringCities": "Bengaluru,Hyderabad,Chennai,Pune,NCR,Mumbai",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "affle"
   },
   {
     "name": "MapmyIndia",
@@ -7432,8 +7432,8 @@
     "priority": "P0",
     "headquarters": "India / Global",
     "hiringCities": "Bengaluru,Hyderabad,Chennai,Pune,NCR,Mumbai",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_SMARTRECRUITERS",
+    "atsSlug": "KelltonTech"
   },
   {
     "name": "Saksoft",
@@ -7549,8 +7549,8 @@
     "priority": "P0",
     "headquarters": "India / Global",
     "hiringCities": "Bengaluru,Hyderabad,Chennai,Pune,NCR,Mumbai",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "thoughtworks"
   },
   {
     "name": "Brillio",
@@ -7575,8 +7575,8 @@
     "priority": "P0",
     "headquarters": "India / Global",
     "hiringCities": "Bengaluru,Hyderabad,Chennai,Pune,NCR,Mumbai",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_SMARTRECRUITERS",
+    "atsSlug": "Endava"
   },
   {
     "name": "Luxoft",
@@ -7627,8 +7627,8 @@
     "priority": "P0",
     "headquarters": "India / Global",
     "hiringCities": "Bengaluru,Hyderabad,Chennai,Pune,NCR,Mumbai",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "turing"
   },
   {
     "name": "Andela",
@@ -7640,8 +7640,8 @@
     "priority": "P0",
     "headquarters": "India / Global",
     "hiringCities": "Bengaluru,Hyderabad,Chennai,Pune,NCR,Mumbai",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "andela"
   },
   {
     "name": "Alten",
@@ -7653,8 +7653,8 @@
     "priority": "P0",
     "headquarters": "India / Global",
     "hiringCities": "Bengaluru,Hyderabad,Chennai,Pune,NCR,Mumbai",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_SMARTRECRUITERS",
+    "atsSlug": "Alten"
   },
   {
     "name": "Akka Technologies",
@@ -7874,8 +7874,8 @@
     "priority": "P0",
     "headquarters": "India / Global",
     "hiringCities": "Bengaluru,Hyderabad,Chennai,Pune,NCR,Mumbai",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "appinventiv"
   },
   {
     "name": "Robosoft Technologies",
@@ -7913,8 +7913,8 @@
     "priority": "P0",
     "headquarters": "India / Global",
     "hiringCities": "Bengaluru,Hyderabad,Chennai,Pune,NCR,Mumbai",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "3pillar-global"
   },
   {
     "name": "Nitor Infotech",
@@ -7939,8 +7939,8 @@
     "priority": "P0",
     "headquarters": "India / Global",
     "hiringCities": "Bengaluru,Hyderabad,Chennai,Pune,NCR,Mumbai",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_SMARTRECRUITERS",
+    "atsSlug": "Synechron"
   },
   {
     "name": "Xoriant",
@@ -7965,8 +7965,8 @@
     "priority": "P0",
     "headquarters": "India / Global",
     "hiringCities": "Bengaluru,Hyderabad,Chennai,Pune,NCR,Mumbai",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "altimetrik"
   },
   {
     "name": "Encora",
@@ -8004,8 +8004,8 @@
     "priority": "P0",
     "headquarters": "India / Global",
     "hiringCities": "Bengaluru,Hyderabad,Chennai,Pune,NCR,Mumbai",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_SMARTRECRUITERS",
+    "atsSlug": "harbingerGroup"
   },
   {
     "name": "GS Lab",
@@ -8043,8 +8043,8 @@
     "priority": "P0",
     "headquarters": "India / Global",
     "hiringCities": "Bengaluru,Hyderabad,Chennai,Pune,NCR,Mumbai",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "aspire-systems"
   },
   {
     "name": "Photon",
@@ -8069,8 +8069,8 @@
     "priority": "P1",
     "headquarters": "Bengaluru / India",
     "hiringCities": "Bengaluru,Mumbai,Chennai,Gurugram,Hyderabad",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "zoho"
   },
   {
     "name": "Freshworks",
@@ -8121,8 +8121,8 @@
     "priority": "P1",
     "headquarters": "Bengaluru / India",
     "hiringCities": "Bengaluru,Mumbai,Chennai,Gurugram,Hyderabad",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "chargebee"
   },
   {
     "name": "Druva",
@@ -8134,8 +8134,8 @@
     "priority": "P1",
     "headquarters": "Bengaluru / India",
     "hiringCities": "Bengaluru,Mumbai,Chennai,Gurugram,Hyderabad",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "druva"
   },
   {
     "name": "Hasura",
@@ -8160,8 +8160,8 @@
     "priority": "P1",
     "headquarters": "Bengaluru / India",
     "hiringCities": "Bengaluru,Mumbai,Chennai,Gurugram,Hyderabad",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "razorpay"
   },
   {
     "name": "Pine Labs",
@@ -8173,8 +8173,8 @@
     "priority": "P1",
     "headquarters": "Bengaluru / India",
     "hiringCities": "Bengaluru,Mumbai,Chennai,Gurugram,Hyderabad",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "pine"
   },
   {
     "name": "CRED",
@@ -8199,8 +8199,8 @@
     "priority": "P1",
     "headquarters": "Bengaluru / India",
     "hiringCities": "Bengaluru,Mumbai,Chennai,Gurugram,Hyderabad",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "groww"
   },
   {
     "name": "Zerodha",
@@ -8225,8 +8225,8 @@
     "priority": "P1",
     "headquarters": "Bengaluru / India",
     "hiringCities": "Bengaluru,Mumbai,Chennai,Gurugram,Hyderabad",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "navi"
   },
   {
     "name": "Juspay",
@@ -8277,8 +8277,8 @@
     "priority": "P1",
     "headquarters": "Bengaluru / India",
     "hiringCities": "Bengaluru,Mumbai,Chennai,Gurugram,Hyderabad",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_LEVER",
+    "atsSlug": "meesho"
   },
   {
     "name": "Flipkart",
@@ -8316,8 +8316,8 @@
     "priority": "P1",
     "headquarters": "Bengaluru / India",
     "hiringCities": "Bengaluru,Mumbai,Chennai,Gurugram,Hyderabad",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_SMARTRECRUITERS",
+    "atsSlug": "Swiggy"
   },
   {
     "name": "Zomato",
@@ -8407,8 +8407,8 @@
     "priority": "P1",
     "headquarters": "Bengaluru / India",
     "hiringCities": "Bengaluru,Mumbai,Chennai,Gurugram,Hyderabad",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "acko"
   },
   {
     "name": "Policybazaar",
@@ -8459,8 +8459,8 @@
     "priority": "P1",
     "headquarters": "Bengaluru / India",
     "hiringCities": "Bengaluru,Mumbai,Chennai,Gurugram,Hyderabad",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "bharatpe"
   },
   {
     "name": "Upstox",
@@ -8472,8 +8472,8 @@
     "priority": "P1",
     "headquarters": "Bengaluru / India",
     "hiringCities": "Bengaluru,Mumbai,Chennai,Gurugram,Hyderabad",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_SMARTRECRUITERS",
+    "atsSlug": "Upstox"
   },
   {
     "name": "Angel One",
@@ -8602,8 +8602,8 @@
     "priority": "P1",
     "headquarters": "Bengaluru / India",
     "hiringCities": "Bengaluru,Mumbai,Chennai,Gurugram,Hyderabad",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_SMARTRECRUITERS",
+    "atsSlug": "Ixigo"
   },
   {
     "name": "EaseMyTrip",
@@ -8667,8 +8667,8 @@
     "priority": "P1",
     "headquarters": "Bengaluru / India",
     "hiringCities": "Bengaluru,Mumbai,Chennai,Gurugram,Hyderabad",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "naukri"
   },
   {
     "name": "IndiaMART",
@@ -8693,8 +8693,8 @@
     "priority": "P1",
     "headquarters": "Bengaluru / India",
     "hiringCities": "Bengaluru,Mumbai,Chennai,Gurugram,Hyderabad",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "justdial"
   },
   {
     "name": "Nazara Technologies",
@@ -8784,8 +8784,8 @@
     "priority": "P1",
     "headquarters": "Bengaluru / India",
     "hiringCities": "Bengaluru,Mumbai,Chennai,Gurugram,Hyderabad",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_LEVER",
+    "atsSlug": "pocketfm"
   },
   {
     "name": "Kuku FM",
@@ -8953,8 +8953,8 @@
     "priority": "P1",
     "headquarters": "Bengaluru / India",
     "hiringCities": "Bengaluru,Mumbai,Chennai,Gurugram,Hyderabad",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "noise"
   },
   {
     "name": "Honasa Consumer",
@@ -9018,8 +9018,8 @@
     "priority": "P1",
     "headquarters": "Bengaluru / India",
     "hiringCities": "Bengaluru,Mumbai,Chennai,Gurugram,Hyderabad",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "redbus"
   },
   {
     "name": "Rapido",
@@ -9252,8 +9252,8 @@
     "priority": "P1",
     "headquarters": "Bengaluru / India",
     "hiringCities": "Bengaluru,Mumbai,Chennai,Gurugram,Hyderabad",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "highradius"
   },
   {
     "name": "Zenoti",
@@ -9265,8 +9265,8 @@
     "priority": "P1",
     "headquarters": "Bengaluru / India",
     "hiringCities": "Bengaluru,Mumbai,Chennai,Gurugram,Hyderabad",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "zenoti"
   },
   {
     "name": "Sirion",
@@ -9304,8 +9304,8 @@
     "priority": "P1",
     "headquarters": "Bengaluru / India",
     "hiringCities": "Bengaluru,Mumbai,Chennai,Gurugram,Hyderabad",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_SMARTRECRUITERS",
+    "atsSlug": "Koreai"
   },
   {
     "name": "Zepto",
@@ -9356,8 +9356,8 @@
     "priority": "P2",
     "headquarters": "Bengaluru / NCR / Mumbai",
     "hiringCities": "Bengaluru,Gurugram,Mumbai,Hyderabad,Pune",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_SMARTRECRUITERS",
+    "atsSlug": "NoBroker"
   },
   {
     "name": "CarDekho",
@@ -9382,8 +9382,8 @@
     "priority": "P2",
     "headquarters": "Bengaluru / NCR / Mumbai",
     "hiringCities": "Bengaluru,Gurugram,Mumbai,Hyderabad,Pune",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_SMARTRECRUITERS",
+    "atsSlug": "Cars24"
   },
   {
     "name": "Porter",
@@ -9395,8 +9395,8 @@
     "priority": "P2",
     "headquarters": "Bengaluru / NCR / Mumbai",
     "hiringCities": "Bengaluru,Gurugram,Mumbai,Hyderabad,Pune",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_LEVER",
+    "atsSlug": "porter"
   },
   {
     "name": "OfBusiness",
@@ -9447,8 +9447,8 @@
     "priority": "P2",
     "headquarters": "Bengaluru / NCR / Mumbai",
     "hiringCities": "Bengaluru,Gurugram,Mumbai,Hyderabad,Pune",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_SMARTRECRUITERS",
+    "atsSlug": "Whatfix"
   },
   {
     "name": "CleverTap",
@@ -9460,8 +9460,8 @@
     "priority": "P2",
     "headquarters": "Bengaluru / NCR / Mumbai",
     "hiringCities": "Bengaluru,Gurugram,Mumbai,Hyderabad,Pune",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "clevertap"
   },
   {
     "name": "Dukaan",
@@ -9603,8 +9603,8 @@
     "priority": "P2",
     "headquarters": "Bengaluru / NCR / Mumbai",
     "hiringCities": "Bengaluru,Gurugram,Mumbai,Hyderabad,Pune",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_LEVER",
+    "atsSlug": "zeta"
   },
   {
     "name": "Setu",
@@ -9655,8 +9655,8 @@
     "priority": "P2",
     "headquarters": "Bengaluru / NCR / Mumbai",
     "hiringCities": "Bengaluru,Gurugram,Mumbai,Hyderabad,Pune",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_SMARTRECRUITERS",
+    "atsSlug": "Unacademy"
   },
   {
     "name": "Physics Wallah",
@@ -9694,8 +9694,8 @@
     "priority": "P2",
     "headquarters": "Bengaluru / NCR / Mumbai",
     "hiringCities": "Bengaluru,Gurugram,Mumbai,Hyderabad,Pune",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "tata-1mg"
   },
   {
     "name": "Practo",
@@ -9720,8 +9720,8 @@
     "priority": "P2",
     "headquarters": "Bengaluru / NCR / Mumbai",
     "hiringCities": "Bengaluru,Gurugram,Mumbai,Hyderabad,Pune",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_SMARTRECRUITERS",
+    "atsSlug": "RebelFoods"
   },
   {
     "name": "apna",
@@ -9746,8 +9746,8 @@
     "priority": "P2",
     "headquarters": "Bengaluru / NCR / Mumbai",
     "hiringCities": "Bengaluru,Gurugram,Mumbai,Hyderabad,Pune",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_LEVER",
+    "atsSlug": "mindtickle"
   },
   {
     "name": "Atlan",
@@ -9772,8 +9772,8 @@
     "priority": "P2",
     "headquarters": "Bengaluru / NCR / Mumbai",
     "hiringCities": "Bengaluru,Gurugram,Mumbai,Hyderabad,Pune",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_LEVER",
+    "atsSlug": "acceldata"
   },
   {
     "name": "Cashfree Payments",
@@ -10019,8 +10019,8 @@
     "priority": "P2",
     "headquarters": "Bengaluru / NCR / Mumbai",
     "hiringCities": "Bengaluru,Gurugram,Mumbai,Hyderabad,Pune",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "slice"
   },
   {
     "name": "Fi Money",
@@ -10084,8 +10084,8 @@
     "priority": "P2",
     "headquarters": "Bengaluru / NCR / Mumbai",
     "hiringCities": "Bengaluru,Gurugram,Mumbai,Hyderabad,Pune",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_SMARTRECRUITERS",
+    "atsSlug": "Lendingkart"
   },
   {
     "name": "KreditBee",
@@ -10097,8 +10097,8 @@
     "priority": "P2",
     "headquarters": "Bengaluru / NCR / Mumbai",
     "hiringCities": "Bengaluru,Gurugram,Mumbai,Hyderabad,Pune",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "kreditbee"
   },
   {
     "name": "MoneyView",
@@ -10175,8 +10175,8 @@
     "priority": "P2",
     "headquarters": "Bengaluru / NCR / Mumbai",
     "hiringCities": "Bengaluru,Gurugram,Mumbai,Hyderabad,Pune",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_SMARTRECRUITERS",
+    "atsSlug": "Turtlemint"
   },
   {
     "name": "Plum",
@@ -10201,8 +10201,8 @@
     "priority": "P2",
     "headquarters": "Bengaluru / NCR / Mumbai",
     "hiringCities": "Bengaluru,Gurugram,Mumbai,Hyderabad,Pune",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_SMARTRECRUITERS",
+    "atsSlug": "LoopHealth"
   },
   {
     "name": "Pristyn Care",
@@ -10240,8 +10240,8 @@
     "priority": "P2",
     "headquarters": "Bengaluru / NCR / Mumbai",
     "hiringCities": "Bengaluru,Gurugram,Mumbai,Hyderabad,Pune",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "scaler"
   },
   {
     "name": "Masai School",
@@ -10266,8 +10266,8 @@
     "priority": "P2",
     "headquarters": "Bengaluru / NCR / Mumbai",
     "hiringCities": "Bengaluru,Gurugram,Mumbai,Hyderabad,Pune",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_SMARTRECRUITERS",
+    "atsSlug": "NewtonSchool"
   },
   {
     "name": "Coding Ninjas",
@@ -10409,8 +10409,8 @@
     "priority": "P2",
     "headquarters": "Bengaluru / NCR / Mumbai",
     "hiringCities": "Bengaluru,Gurugram,Mumbai,Hyderabad,Pune",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "99acres"
   },
   {
     "name": "Housing.com",
@@ -10500,8 +10500,8 @@
     "priority": "P2",
     "headquarters": "Bengaluru / NCR / Mumbai",
     "hiringCities": "Bengaluru,Gurugram,Mumbai,Hyderabad,Pune",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_LEVER",
+    "atsSlug": "hevodata"
   },
   {
     "name": "Sprinklr",
@@ -10526,8 +10526,8 @@
     "priority": "P2",
     "headquarters": "Bengaluru / NCR / Mumbai",
     "hiringCities": "Bengaluru,Gurugram,Mumbai,Hyderabad,Pune",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "slintel"
   },
   {
     "name": "6sense",
@@ -10539,8 +10539,8 @@
     "priority": "P2",
     "headquarters": "Bengaluru / NCR / Mumbai",
     "hiringCities": "Bengaluru,Gurugram,Mumbai,Hyderabad,Pune",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "6sense"
   },
   {
     "name": "RocketLane",
@@ -10591,8 +10591,8 @@
     "priority": "P2",
     "headquarters": "Bengaluru / NCR / Mumbai",
     "hiringCities": "Bengaluru,Gurugram,Mumbai,Hyderabad,Pune",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "cloudsek"
   },
   {
     "name": "Safe Security",
@@ -10721,8 +10721,8 @@
     "priority": "P2",
     "headquarters": "Bengaluru / NCR / Mumbai",
     "hiringCities": "Bengaluru,Gurugram,Mumbai,Hyderabad,Pune",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_LEVER",
+    "atsSlug": "fampay"
   },
   {
     "name": "StockGro",
@@ -10838,8 +10838,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "togetherai"
   },
   {
     "name": "Groq",
@@ -10864,8 +10864,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "coreweave"
   },
   {
     "name": "Anyscale",
@@ -10877,8 +10877,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "anyscale"
   },
   {
     "name": "Weights & Biases",
@@ -10903,8 +10903,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "pinecone"
   },
   {
     "name": "LangChain",
@@ -11020,8 +11020,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "observeai"
   },
   {
     "name": "Haptik",
@@ -11085,8 +11085,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "inflectionai"
   },
   {
     "name": "Adept",
@@ -11111,8 +11111,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "runway"
   },
   {
     "name": "Midjourney",
@@ -11124,8 +11124,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "midjourney"
   },
   {
     "name": "Stability AI",
@@ -11150,8 +11150,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "suno"
   },
   {
     "name": "Udio",
@@ -11163,8 +11163,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "udio"
   },
   {
     "name": "Synthesia",
@@ -11176,8 +11176,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "synthesia"
   },
   {
     "name": "HeyGen",
@@ -11189,8 +11189,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "heygen"
   },
   {
     "name": "Luma AI",
@@ -11202,8 +11202,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "lumaai"
   },
   {
     "name": "Pika",
@@ -11215,8 +11215,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "pika"
   },
   {
     "name": "Ideogram",
@@ -11228,8 +11228,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "ideogram"
   },
   {
     "name": "Cursor",
@@ -11280,8 +11280,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "poolside"
   },
   {
     "name": "Magic",
@@ -11293,8 +11293,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "magic"
   },
   {
     "name": "Harvey",
@@ -11306,8 +11306,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "harvey"
   },
   {
     "name": "Writer",
@@ -11319,8 +11319,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "writer"
   },
   {
     "name": "Jasper",
@@ -11371,8 +11371,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "modal"
   },
   {
     "name": "Lambda",
@@ -11384,8 +11384,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "lambda"
   },
   {
     "name": "Crusoe",
@@ -11397,8 +11397,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "crusoe"
   },
   {
     "name": "Nebius",
@@ -11423,8 +11423,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "vastai"
   },
   {
     "name": "Weaviate",
@@ -11436,8 +11436,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "weaviate"
   },
   {
     "name": "Qdrant",
@@ -11488,8 +11488,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_LEVER",
+    "atsSlug": "zilliz"
   },
   {
     "name": "LlamaIndex",
@@ -11501,8 +11501,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "llamaindex"
   },
   {
     "name": "Unstructured",
@@ -11514,8 +11514,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "unstructured"
   },
   {
     "name": "Arize AI",
@@ -11527,8 +11527,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "arizeai"
   },
   {
     "name": "Galileo",
@@ -11540,8 +11540,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "galileo"
   },
   {
     "name": "Fiddler AI",
@@ -11553,8 +11553,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "fiddler-ai"
   },
   {
     "name": "Braintrust",
@@ -11566,8 +11566,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "braintrust"
   },
   {
     "name": "Langfuse",
@@ -11579,8 +11579,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "langfuse"
   },
   {
     "name": "Helicone",
@@ -11644,8 +11644,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "dataiku"
   },
   {
     "name": "DataRobot",
@@ -11696,8 +11696,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "dominodatalab"
   },
   {
     "name": "Snorkel AI",
@@ -11709,8 +11709,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "snorkelai"
   },
   {
     "name": "Labelbox",
@@ -11722,8 +11722,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "labelbox"
   },
   {
     "name": "Surge AI",
@@ -11735,8 +11735,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "surge-ai"
   },
   {
     "name": "Tolan",
@@ -11748,8 +11748,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "tolan"
   },
   {
     "name": "Abridge",
@@ -11761,8 +11761,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "abridge"
   },
   {
     "name": "Hippocratic AI",
@@ -11787,8 +11787,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "recursionpharmaceuticals"
   },
   {
     "name": "Insilico Medicine",
@@ -11813,8 +11813,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "isomorphiclabs"
   },
   {
     "name": "Figure AI",
@@ -11826,8 +11826,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "figureai"
   },
   {
     "name": "Physical Intelligence",
@@ -11839,8 +11839,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "physicalintelligence"
   },
   {
     "name": "1X Technologies",
@@ -11852,8 +11852,8 @@
     "priority": "P1",
     "headquarters": "San Francisco / Global",
     "hiringCities": "San Francisco,Bengaluru,London,Remote",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "1x"
   },
   {
     "name": "Skild AI",
@@ -12021,8 +12021,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "elastic"
   },
   {
     "name": "MongoDB",
@@ -12047,8 +12047,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "redis"
   },
   {
     "name": "Confluent",
@@ -12060,8 +12060,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "confluent"
   },
   {
     "name": "HashiCorp",
@@ -12112,8 +12112,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "docker"
   },
   {
     "name": "Grafana Labs",
@@ -12164,8 +12164,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "snyk"
   },
   {
     "name": "Palo Alto Networks",
@@ -12268,8 +12268,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "sentry"
   },
   {
     "name": "JFrog",
@@ -12346,8 +12346,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "wiz"
   },
   {
     "name": "CyberArk",
@@ -12450,8 +12450,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "darktrace"
   },
   {
     "name": "Trellix",
@@ -12476,8 +12476,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "sonicwall"
   },
   {
     "name": "Sophos",
@@ -12489,8 +12489,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "sophos"
   },
   {
     "name": "Trend Micro",
@@ -12580,8 +12580,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "newrelic"
   },
   {
     "name": "PagerDuty",
@@ -12606,8 +12606,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "sumologic"
   },
   {
     "name": "Chronosphere",
@@ -12632,8 +12632,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "honeycomb"
   },
   {
     "name": "ClickHouse",
@@ -12723,8 +12723,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "planetscale"
   },
   {
     "name": "Neon",
@@ -12736,8 +12736,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "neon"
   },
   {
     "name": "Turso",
@@ -12762,8 +12762,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "motherduck"
   },
   {
     "name": "Starburst",
@@ -12814,8 +12814,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "airbyte"
   },
   {
     "name": "Temporal",
@@ -12853,8 +12853,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "prefect"
   },
   {
     "name": "Retool",
@@ -12879,8 +12879,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "launchdarkly"
   },
   {
     "name": "Statsig",
@@ -12918,8 +12918,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "amplitude"
   },
   {
     "name": "Mixpanel",
@@ -12944,8 +12944,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "netlify"
   },
   {
     "name": "Render",
@@ -12957,8 +12957,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "render"
   },
   {
     "name": "Fly.io",
@@ -12983,8 +12983,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "railway"
   },
   {
     "name": "Tailscale",
@@ -12996,8 +12996,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "tailscale"
   },
   {
     "name": "Teleport",
@@ -13048,8 +13048,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "circleci"
   },
   {
     "name": "Buildkite",
@@ -13061,8 +13061,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "buildkite"
   },
   {
     "name": "Chainguard",
@@ -13074,8 +13074,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "chainguard"
   },
   {
     "name": "Semgrep",
@@ -13087,8 +13087,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "semgrep"
   },
   {
     "name": "Veeam",
@@ -13126,8 +13126,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "cohesity"
   },
   {
     "name": "Veritas",
@@ -13165,8 +13165,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "cloudbees"
   },
   {
     "name": "Sonatype",
@@ -13178,8 +13178,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_LEVER",
+    "atsSlug": "sonatype"
   },
   {
     "name": "Aqua Security",
@@ -13204,8 +13204,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_LEVER",
+    "atsSlug": "sysdig"
   },
   {
     "name": "Kong",
@@ -13217,8 +13217,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "kong"
   },
   {
     "name": "Solo.io",
@@ -13269,8 +13269,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "replit"
   },
   {
     "name": "Coder",
@@ -13282,8 +13282,8 @@
     "priority": "P1",
     "headquarters": "US / Global",
     "hiringCities": "Remote,Bengaluru,US,Europe",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "coder"
   },
   {
     "name": "Citi",
@@ -13867,8 +13867,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Chennai,Mumbai,NCR",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "janestreet"
   },
   {
     "name": "Citadel",
@@ -13945,8 +13945,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Chennai,Mumbai,NCR",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "optiver"
   },
   {
     "name": "IMC Trading",
@@ -13971,8 +13971,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Chennai,Mumbai,NCR",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "jumptrading"
   },
   {
     "name": "Hudson River Trading",
@@ -14140,8 +14140,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Chennai,Mumbai,NCR",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "gsk"
   },
   {
     "name": "Merck",
@@ -14205,8 +14205,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Chennai,Mumbai,NCR",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_SMARTRECRUITERS",
+    "atsSlug": "AbbVie"
   },
   {
     "name": "Amgen",
@@ -14426,8 +14426,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Chennai,Mumbai,NCR",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_LEVER",
+    "atsSlug": "veeva"
   },
   {
     "name": "Indegene",
@@ -14699,8 +14699,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Chennai,Mumbai,NCR",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "decathlon"
   },
   {
     "name": "H&M",
@@ -14725,8 +14725,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Chennai,Mumbai,NCR",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "inditex"
   },
   {
     "name": "Gap",
@@ -14816,8 +14816,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Chennai,Mumbai,NCR",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "unilever"
   },
   {
     "name": "Procter & Gamble",
@@ -14842,8 +14842,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Chennai,Mumbai,NCR",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "nestle"
   },
   {
     "name": "Mondelez",
@@ -14881,8 +14881,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Chennai,Mumbai,NCR",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_ASHBY",
+    "atsSlug": "titan"
   },
   {
     "name": "Asian Paints",
@@ -14894,8 +14894,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Chennai,Mumbai,NCR",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_WORKABLE",
+    "atsSlug": "asian-paints"
   },
   {
     "name": "Ericsson",
@@ -15115,8 +15115,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Chennai,Mumbai,NCR",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_SMARTRECRUITERS",
+    "atsSlug": "NielsenIQ"
   },
   {
     "name": "Nielsen",
@@ -15219,8 +15219,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Chennai,Mumbai,NCR",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_LEVER",
+    "atsSlug": "oliverwyman"
   },
   {
     "name": "Kearney",
@@ -15336,8 +15336,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Chennai,Mumbai,NCR",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "rockstargames"
   },
   {
     "name": "Zynga",
@@ -15414,8 +15414,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Chennai,Mumbai,NCR",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "nintendo"
   },
   {
     "name": "Krafton",
@@ -15427,8 +15427,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Chennai,Mumbai,NCR",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "krafton"
   },
   {
     "name": "Moonfrog Labs",
@@ -15479,8 +15479,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Chennai,Mumbai,NCR",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_GREENHOUSE",
+    "atsSlug": "disney"
   },
   {
     "name": "Comcast",
@@ -15791,8 +15791,8 @@
     "priority": "P1",
     "headquarters": "Global / India",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Chennai,Mumbai,NCR",
-    "atsType": null,
-    "atsSlug": null
+    "atsType": "ATS_SMARTRECRUITERS",
+    "atsSlug": "SaintGobain"
   },
   {
     "name": "Corning",
@@ -16012,7 +16012,7 @@
     "priority": "P1",
     "headquarters": "India / Global",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Chennai,Gurugram,Mumbai",
-    "atsType": "AGENT_CAREER_PAGE",
+    "atsType": "ATS_WORKABLE",
     "atsSlug": "emerson"
   },
   {
@@ -16025,7 +16025,7 @@
     "priority": "P1",
     "headquarters": "India / Global",
     "hiringCities": "Bengaluru,Hyderabad,Pune,Chennai,Gurugram,Mumbai",
-    "atsType": "AGENT_CAREER_PAGE",
+    "atsType": "ATS_WORKABLE",
     "atsSlug": "parker-hannifin"
   },
   {

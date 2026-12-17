@@ -72,11 +72,11 @@ export function JobSearchBand({
 
           {/* Row 1: Segmented Job-Type Toggle + Rounded-Full Search Bar */}
           <div className="flex flex-col md:flex-row items-stretch md:items-center gap-3">
-            <div className="inline-flex items-center rounded-full border border-[#DAD6CD] bg-white/80 p-1 shadow-xs self-start overflow-x-auto max-w-full">
+            <div className="inline-flex items-center rounded-full border border-[#DAD6CD] bg-white/80 p-1 shadow-xs self-start max-w-full">
               <button
                 type="button"
                 onClick={() => onJobTypeChange("ALL")}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all whitespace-nowrap ${
+                className={`hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all whitespace-nowrap ${
                   jobType === "ALL"
                     ? "bg-[#27241D] text-white shadow-xs"
                     : "text-[#56524B] hover:text-[#27241D]"
@@ -97,15 +97,16 @@ export function JobSearchBand({
               <button
                 type="button"
                 onClick={() => onJobTypeChange("INTERNSHIP")}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all whitespace-nowrap ${
+                className={`inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all whitespace-nowrap ${
                   jobType === "INTERNSHIP"
                     ? "bg-[#27241D] text-white shadow-xs"
                     : "text-[#56524B] hover:text-[#27241D]"
                 }`}
               >
-                <span>Internships</span>
+                <span className="sm:hidden">Intern</span>
+                <span className="hidden sm:inline">Internships</span>
                 <span
-                  className={`px-1.5 py-0.5 rounded-full text-[11px] font-mono ${
+                  className={`px-1.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono ${
                     jobType === "INTERNSHIP"
                       ? "bg-white/20 text-white"
                       : "bg-[#EFECE6] text-[#56524B]"
@@ -118,15 +119,16 @@ export function JobSearchBand({
               <button
                 type="button"
                 onClick={() => onJobTypeChange("FULL_TIME")}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all whitespace-nowrap relative ${
+                className={`inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all whitespace-nowrap relative ${
                   jobType === "FULL_TIME"
                     ? "bg-[#27241D] text-white shadow-xs"
                     : "text-[#56524B] hover:text-[#27241D]"
                 }`}
               >
-                <span>Full-time</span>
+                <span className="sm:hidden">FTE</span>
+                <span className="hidden sm:inline">Full-time</span>
                 <span
-                  className={`px-1.5 py-0.5 rounded-full text-[11px] font-mono ${
+                  className={`px-1.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono ${
                     jobType === "FULL_TIME"
                       ? "bg-white/20 text-white"
                       : "bg-[#EFECE6] text-[#56524B]"
@@ -140,7 +142,7 @@ export function JobSearchBand({
               <button
                 type="button"
                 onClick={() => onJobTypeChange("OFF_CAMPUS")}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all whitespace-nowrap ${
+                className={`inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all whitespace-nowrap ${
                   jobType === "OFF_CAMPUS"
                     ? "bg-[#27241D] text-white shadow-xs"
                     : "text-[#56524B] hover:text-[#27241D]"
@@ -148,7 +150,7 @@ export function JobSearchBand({
               >
                 <span>Off-Campus</span>
                 <span
-                  className={`px-1.5 py-0.5 rounded-full text-[11px] font-mono ${
+                  className={`px-1.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono ${
                     jobType === "OFF_CAMPUS"
                       ? "bg-white/20 text-white"
                       : "bg-[#EFECE6] text-[#56524B]"
@@ -170,8 +172,8 @@ export function JobSearchBand({
             </div>
           </div>
 
-          {/* Row 2: Clean Pill Dropdown Filters Directly Below Search Bar */}
-          <div className="flex flex-wrap items-center gap-2.5">
+          {/* Row 2: Clean Pill Dropdown Filters Directly Below Search Bar (Desktop/Tablet) */}
+          <div className="hidden sm:flex flex-wrap items-center gap-2.5">
             <Select value={company} onValueChange={onCompanyChange}>
               <SelectTrigger className="w-auto min-w-[140px] h-9 rounded-full bg-white/95 border-[#DAD6CD] px-3.5 text-xs sm:text-sm font-medium text-[#27241D] shadow-xs">
                 <span className="text-[#89867E] mr-1.5 font-normal">Company</span>
