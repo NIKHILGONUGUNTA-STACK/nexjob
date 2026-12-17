@@ -25,77 +25,89 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E2DFD7] bg-white/95 backdrop-blur-md">
-      <div className="container flex h-16 max-w-6xl items-center justify-between">
-        <div className="flex items-center gap-8">
-          <Link to="/" className="flex items-center gap-2">
-            <img src="/nexjob-brand-logo.png" alt="NexJob" className="h-10 sm:h-11 w-auto object-contain" />
-          </Link>
+    <header className="bg-gradient-to-b from-[#D8E8FF] via-[#EDF2FF] to-[#FAF8F4] border-b border-[#E2DFD7]/80">
+      <div className="container max-w-6xl pt-5 pb-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-4 sm:gap-8">
+            <Link to="/" className="flex items-center gap-2">
+              <img src="/nexjob-brand-logo.png" alt="NexJob" className="h-11 sm:h-12 w-auto object-contain" />
+            </Link>
 
-          <nav className="hidden md:flex items-center gap-1">
-            <Link
-              to="/"
-              className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
-                location.pathname === "/"
-                  ? "bg-[#EFEBE2]/80 text-[#27241D]"
-                  : "text-[#6F6B63] hover:text-[#27241D] hover:bg-[#FAF8F4]"
-              }`}
-            >
-              Find Jobs
-            </Link>
-            <Link
-              to="/sources"
-              className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
-                location.pathname === "/sources"
-                  ? "bg-[#EFEBE2]/80 text-[#27241D]"
-                  : "text-[#6F6B63] hover:text-[#27241D] hover:bg-[#FAF8F4]"
-              }`}
-            >
-              Sources
-            </Link>
-            {isAuthenticated && (
+            <nav className="flex items-center gap-1">
               <Link
-                to="/profile"
-                className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
-                  location.pathname === "/profile"
-                    ? "bg-[#EFEBE2]/80 text-[#27241D]"
-                    : "text-[#6F6B63] hover:text-[#27241D] hover:bg-[#FAF8F4]"
+                to="/"
+                className={`px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors ${
+                  location.pathname === "/"
+                    ? "bg-white/90 text-[#27241D] shadow-xs"
+                    : "text-[#56524B] hover:text-[#27241D] hover:bg-white/60"
                 }`}
               >
-                Career Profile
+                Find Jobs
               </Link>
-            )}
-          </nav>
-        </div>
-
-        <div className="flex items-center gap-2.5">
-          {isAuthenticated && user ? (
-            <>
-              <Badge
-                variant="secondary"
-                className="hidden sm:inline-flex gap-1.5 py-1.5 px-3 bg-[#FAF8F4] text-[#27241D] border border-[#DAD6CD] font-medium"
+              <Link
+                to="/sources"
+                className={`px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors ${
+                  location.pathname === "/sources"
+                    ? "bg-white/90 text-[#27241D] shadow-xs"
+                    : "text-[#56524B] hover:text-[#27241D] hover:bg-white/60"
+                }`}
               >
-                <User className="h-3.5 w-3.5 text-primary" />
-                {user.firstName} {user.lastName}
-              </Badge>
-              <Button variant="outline" size="sm" onClick={handleLogout} className="bg-white border-[#DAD6CD] text-[#27241D]">
-                <LogOut className="h-4 w-4 mr-1.5" />
-                Sign out
-              </Button>
-            </>
-          ) : (
-            <>
-              <Button variant="ghost" size="sm" asChild className="text-[#6F6B63] hover:text-[#27241D]">
-                <Link to="/login">Sign in</Link>
-              </Button>
-              <Button size="sm" asChild className="shadow-sm">
-                <Link to="/register">
-                  Get started
-                  <ArrowRight className="h-3.5 w-3.5 ml-1.5" />
+                Sources
+              </Link>
+              {isAuthenticated && (
+                <Link
+                  to="/profile"
+                  className={`px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors ${
+                    location.pathname === "/profile"
+                      ? "bg-white/90 text-[#27241D] shadow-xs"
+                      : "text-[#56524B] hover:text-[#27241D] hover:bg-white/60"
+                  }`}
+                >
+                  Profile
                 </Link>
-              </Button>
-            </>
-          )}
+              )}
+            </nav>
+          </div>
+
+          <div className="flex items-center gap-2">
+            {isAuthenticated && user ? (
+              <>
+                <Badge
+                  variant="secondary"
+                  className="hidden sm:inline-flex gap-1.5 py-1.5 px-3 rounded-full bg-white/90 text-[#27241D] border border-[#DAD6CD] font-medium"
+                >
+                  <User className="h-3.5 w-3.5 text-primary" />
+                  {user.firstName} {user.lastName}
+                </Badge>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handleLogout}
+                  className="rounded-full bg-white/90 border-[#DAD6CD] text-[#27241D] hover:bg-white"
+                >
+                  <LogOut className="h-3.5 w-3.5 sm:mr-1.5" />
+                  <span className="hidden sm:inline">Sign out</span>
+                </Button>
+              </>
+            ) : (
+              <>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  asChild
+                  className="rounded-full text-[#3D3A33] hover:text-[#27241D] hover:bg-white/60"
+                >
+                  <Link to="/login">Sign in</Link>
+                </Button>
+                <Button size="sm" asChild className="rounded-full shadow-sm px-4">
+                  <Link to="/register">
+                    Get started
+                    <ArrowRight className="h-3.5 w-3.5 ml-1.5" />
+                  </Link>
+                </Button>
+              </>
+            )}
+          </div>
         </div>
       </div>
     </header>
