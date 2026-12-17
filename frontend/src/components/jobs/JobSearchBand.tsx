@@ -1,8 +1,6 @@
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Search, User, LogOut, ArrowRight, RotateCcw } from "lucide-react";
+import { Search, RotateCcw } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import {
   Select,
   SelectContent,
@@ -10,8 +8,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { useAuthStore } from "@/stores/auth-store";
-import { apiFetch } from "@/lib/api-client";
 
 interface JobSearchBandProps {
   query: string;
@@ -56,10 +52,6 @@ export function JobSearchBand({
   onSortChange,
   onResetFilters,
 }: JobSearchBandProps) {
-  const { isAuthenticated, user, refreshToken, clearAuth } = useAuthStore();
-  const navigate = useNavigate();
-  const routeLocation = useLocation();
-
   const hasActiveFilter =
     query.trim() !== "" ||
     jobType !== "ALL" ||
@@ -68,106 +60,9 @@ export function JobSearchBand({
     mode !== "ALL" ||
     sortBy !== "newest";
 
-  const handleLogout = async () => {
-    try {
-      await apiFetch("/auth/logout", {
-        method: "POST",
-        body: JSON.stringify({ refreshToken }),
-      });
-    } catch {
-      // Clear local session even if server logout fails
-    } finally {
-      clearAuth();
-      navigate("/login");
-    }
-  };
-
   return (
     <header className="bg-gradient-to-b from-[#D8E8FF] via-[#EDF2FF] to-[#FAF8F4] border-b border-[#E2DFD7]/80">
-      <div className="container max-w-6xl pt-5 pb-7 space-y-6">
-        {/* Integrated Top Navigation */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-4 sm:gap-8">
-            <Link to="/" className="flex items-center gap-2">
-              <img src="/nexjob-brand-logo.png" alt="NexJob" className="h-11 sm:h-12 w-auto object-contain" />
-            </Link>
-
-            <nav className="flex items-center gap-1">
-              <Link
-                to="/"
-                className={`px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors ${
-                  routeLocation.pathname === "/"
-                    ? "bg-white/90 text-[#27241D] shadow-xs"
-                    : "text-[#56524B] hover:text-[#27241D] hover:bg-white/60"
-                }`}
-              >
-                Find Jobs
-              </Link>
-              <Link
-                to="/sources"
-                className={`px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors ${
-                  routeLocation.pathname === "/sources"
-                    ? "bg-white/90 text-[#27241D] shadow-xs"
-                    : "text-[#56524B] hover:text-[#27241D] hover:bg-white/60"
-                }`}
-              >
-                Sources
-              </Link>
-              {isAuthenticated && (
-                <Link
-                  to="/profile"
-                  className={`px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors ${
-                    routeLocation.pathname === "/profile"
-                      ? "bg-white/90 text-[#27241D] shadow-xs"
-                      : "text-[#56524B] hover:text-[#27241D] hover:bg-white/60"
-                  }`}
-                >
-                  Profile
-                </Link>
-              )}
-            </nav>
-          </div>
-
-          <div className="flex items-center gap-2">
-            {isAuthenticated && user ? (
-              <>
-                <Badge
-                  variant="secondary"
-                  className="hidden sm:inline-flex gap-1.5 py-1.5 px-3 rounded-full bg-white/90 text-[#27241D] border border-[#DAD6CD] font-medium"
-                >
-                  <User className="h-3.5 w-3.5 text-primary" />
-                  {user.firstName} {user.lastName}
-                </Badge>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={handleLogout}
-                  className="rounded-full bg-white/90 border-[#DAD6CD] text-[#27241D] hover:bg-white"
-                >
-                  <LogOut className="h-3.5 w-3.5 sm:mr-1.5" />
-                  <span className="hidden sm:inline">Sign out</span>
-                </Button>
-              </>
-            ) : (
-              <>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  asChild
-                  className="rounded-full text-[#3D3A33] hover:text-[#27241D] hover:bg-white/60"
-                >
-                  <Link to="/login">Sign in</Link>
-                </Button>
-                <Button size="sm" asChild className="rounded-full shadow-sm px-4">
-                  <Link to="/register">
-                    Get started
-                    <ArrowRight className="h-3.5 w-3.5 ml-1.5" />
-                  </Link>
-                </Button>
-              </>
-            )}
-          </div>
-        </div>
+      <div className="container max-w-6xl pt-[88px] pb-7 space-y-5">
 
         {/* Hero Title */}
         <div className="space-y-4">

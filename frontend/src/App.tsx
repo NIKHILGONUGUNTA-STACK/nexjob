@@ -98,6 +98,7 @@ function MarketplaceHomePage() {
 
   return (
     <main className="flex-1">
+      <Navbar />
       <JobSearchBand
         query={query}
         jobType={jobType}
@@ -340,10 +341,16 @@ function MarketplaceHomePage() {
 
 function StandardLayout() {
   return (
-    <>
+    <div className="relative flex-1">
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-[250px] bg-gradient-to-b from-[#D8E8FF] via-[#EDF2FF] to-[#FAF8F4] border-b border-[#E2DFD7]/80"
+        aria-hidden="true"
+      />
       <Navbar />
-      <Outlet />
-    </>
+      <div className="relative z-10 pt-[76px]">
+        <Outlet />
+      </div>
+    </div>
   );
 }
 

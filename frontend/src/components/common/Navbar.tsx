@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { LogOut, User, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -9,6 +10,14 @@ export function Navbar() {
   const { isAuthenticated, user, refreshToken, clearAuth } = useAuthStore();
   const navigate = useNavigate();
   const location = useLocation();
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const handleLogout = async () => {
     try {
@@ -25,13 +34,28 @@ export function Navbar() {
   };
 
   return (
-    <header className="bg-gradient-to-b from-[#D8E8FF] via-[#EDF2FF] to-[#FAF8F4] border-b border-[#E2DFD7]/80">
-      <div className="container max-w-6xl pt-5 pb-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-4 sm:gap-8">
-            <Link to="/" className="flex items-center gap-2">
-              <img src="/nexjob-brand-logo.png" alt="NexJob" className="h-11 sm:h-12 w-auto object-contain" />
-            </Link>
+    <header
+      className={`fixed inset-x-0 z-40 transition-all duration-300 ease-out ${
+        isScrolled ? "top-3 px-4 sm:px-6" : "top-0 px-0"
+      }`}
+    >
+      <div
+        className={`mx-auto flex flex-wrap items-center justify-between gap-3 transition-all duration-300 ease-out ${
+          isScrolled
+            ? "max-w-5xl rounded-full bg-transparent backdrop-blur-md backdrop-saturate-150 border border-white/55 shadow-[0_8px_32px_rgba(28,25,23,0.08),inset_0_1px_1px_rgba(255,255,255,0.8)] px-4 sm:px-5 py-2"
+            : "container max-w-6xl pt-5 pb-3 border border-transparent rounded-none"
+        }`}
+      >
+        <div className="flex items-center gap-4 sm:gap-8">
+          <Link to="/" className="flex items-center gap-2">
+            <img
+              src="/nexjob-brand-logo.png"
+              alt="NexJob"
+              className={`w-auto object-contain transition-all duration-300 ease-out ${
+                isScrolled ? "h-8 sm:h-9" : "h-11 sm:h-12"
+              }`}
+            />
+          </Link>
 
             <nav className="flex items-center gap-1">
               <Link
@@ -109,7 +133,6 @@ export function Navbar() {
             )}
           </div>
         </div>
-      </div>
     </header>
   );
 }
