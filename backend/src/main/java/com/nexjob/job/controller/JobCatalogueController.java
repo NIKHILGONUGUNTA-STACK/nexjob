@@ -4,6 +4,7 @@ import com.nexjob.client.PythonIntelligenceClient;
 import com.nexjob.job.dto.CanonicalJobDto;
 import com.nexjob.job.dto.JobFacetsDto;
 import com.nexjob.job.dto.PagedJobsDto;
+import com.nexjob.job.service.JobExpirationMonitorService;
 import com.nexjob.job.service.JobNormalizationService;
 import com.nexjob.job.service.OffCampusMonitorService;
 import org.springframework.http.ResponseEntity;
@@ -18,14 +19,17 @@ public class JobCatalogueController {
 
     private final JobNormalizationService normalizationService;
     private final OffCampusMonitorService offCampusMonitorService;
+    private final JobExpirationMonitorService expirationMonitorService;
     private final PythonIntelligenceClient pythonClient;
 
     public JobCatalogueController(
             JobNormalizationService normalizationService,
             OffCampusMonitorService offCampusMonitorService,
+            JobExpirationMonitorService expirationMonitorService,
             PythonIntelligenceClient pythonClient) {
         this.normalizationService = normalizationService;
         this.offCampusMonitorService = offCampusMonitorService;
+        this.expirationMonitorService = expirationMonitorService;
         this.pythonClient = pythonClient;
     }
 
@@ -76,5 +80,11 @@ public class JobCatalogueController {
             @RequestParam(defaultValue = "5") int limit) {
         var results = offCampusMonitorService.refreshOffCampusPrograms(limit);
         return ResponseEntity.ok(Map.of("checkedCount", results.size(), "results", results));
+    }
+
+    @PostMapping("/verify-links")
+    public ResponseEntity<Map<String, Object>> verifyActiveJobLinks(
+            @RequestParam(defaultValue = "35") int limit) {
+        return ResponseEntity.ok(expirationMonitorService.verifyActiveLinks(limit));
     }
 }

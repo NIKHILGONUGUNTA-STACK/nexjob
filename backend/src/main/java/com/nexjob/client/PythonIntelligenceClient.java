@@ -203,4 +203,27 @@ public class PythonIntelligenceClient {
         );
         return response.getBody();
     }
+
+    public record PythonVerifyLinkItem(String job_id, String apply_url) {}
+    public record PythonVerifyLinkResult(String job_id, boolean is_live, String reason) {}
+    public record PythonVerifyLinksBatchRequest(List<PythonVerifyLinkItem> items) {}
+    public record PythonVerifyLinksBatchResponse(List<PythonVerifyLinkResult> results) {}
+
+    public List<PythonVerifyLinkResult> verifyLinksBatch(List<PythonVerifyLinkItem> items) {
+        if (items == null || items.isEmpty()) {
+            return List.of();
+        }
+        String targetUrl = pythonServiceUrl + "/internal/ai/verify-links-batch";
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.set("X-Internal-Secret", internalApiSecret);
+        ResponseEntity<PythonVerifyLinksBatchResponse> response = restTemplate.exchange(
+                targetUrl, HttpMethod.POST,
+                new HttpEntity<>(new PythonVerifyLinksBatchRequest(items), headers),
+                PythonVerifyLinksBatchResponse.class
+        );
+        return response.getBody() != null && response.getBody().results() != null
+                ? response.getBody().results()
+                : List.of();
+    }
 }

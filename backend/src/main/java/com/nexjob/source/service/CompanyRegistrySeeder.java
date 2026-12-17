@@ -18,6 +18,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.UUID;
 import java.util.Map;
 import java.util.Set;
 
@@ -197,14 +199,69 @@ public class CompanyRegistrySeeder implements CommandLineRunner {
         }
 
         registerExtraIndiaSources(existingBySlug, existingSourceKeys, newSources);
+        provisionCareerSourcesForRemainingCompanies(existingBySlug, existingSourceKeys, newSources);
 
         if (!newSources.isEmpty()) {
             jobSourceRepository.saveAll(newSources);
         }
 
         if (!newCompanies.isEmpty() || !newSources.isEmpty()) {
-            log.info("Registry sync complete: added {} companies and {} ATS job sources (catalog size: {}).",
+            log.info("Registry sync complete: added {} companies and {} ATS/career job sources (catalog size: {}).",
                     newCompanies.size(), newSources.size(), seeds.size());
+        }
+    }
+
+    /**
+     * Ensure every registered company across all sectors (IT, Product, Startups, Automotive,
+     * Semiconductors, Banking, Healthcare, Hardware, etc.) has at least one active JobSource
+     * so background agents rotate through their career pages.
+     */
+    private void provisionCareerSourcesForRemainingCompanies(
+            Map<String, Company> existingBySlug,
+            Set<String> existingSourceKeys,
+            List<JobSource> newSources) {
+        Set<UUID> companyIdsWithSource = new HashSet<>();
+        for (JobSource js : jobSourceRepository.findAll()) {
+            if (js.getCompany() != null) {
+                companyIdsWithSource.add(js.getCompany().getId());
+            }
+        }
+        for (JobSource js : newSources) {
+            if (js.getCompany() != null) {
+                companyIdsWithSource.add(js.getCompany().getId());
+            }
+        }
+
+        for (Company co : existingBySlug.values()) {
+            if (companyIdsWithSource.contains(co.getId())) {
+                continue;
+            }
+            String careerUrl = (co.getCareersUrl() != null && !co.getCareersUrl().isBlank())
+                    ? co.getCareersUrl().trim()
+                    : (co.getWebsiteUrl() != null ? co.getWebsiteUrl().trim() : null);
+            if (careerUrl == null || careerUrl.isBlank()) {
+                continue;
+            }
+            String slug = co.getSlug() != null ? co.getSlug()
+                    : co.getName().toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "-");
+            String key = "AGENT_CAREER_PAGE:" + slug.toLowerCase(Locale.ROOT);
+            if (existingSourceKeys.contains(key)) {
+                continue;
+            }
+
+            JobSource source = new JobSource();
+            source.setCompany(co);
+            source.setName(co.getName() + " Careers");
+            source.setSourceType("AGENT_CAREER_PAGE");
+            source.setAtsProvider("CAREER_AGENT");
+            source.setAtsCompanySlug(slug);
+            source.setBoardUrl(careerUrl);
+            source.setApiEndpoint(careerUrl);
+            source.setSyncIntervalMinutes(60);
+            source.setEnabled(true);
+            newSources.add(source);
+            existingSourceKeys.add(key);
+            companyIdsWithSource.add(co.getId());
         }
     }
 
@@ -270,7 +327,25 @@ public class CompanyRegistrySeeder implements CommandLineRunner {
                 new ExtraEndpointSource("Unstop Internships", "unstop", "unstop.com", "AI_ML", "BOARD_UNSTOP", "ai",
                         "https://unstop.com/internships", null),
                 new ExtraEndpointSource("Unstop Internships", "unstop", "unstop.com", "AI_ML", "BOARD_UNSTOP", "data",
-                        "https://unstop.com/internships", null)
+                        "https://unstop.com/internships", null),
+
+                // Hyderabad Startups Map (240+ live roles across Hyderabad startups)
+                new ExtraEndpointSource("Hyderabad Startups Map", "hyderabad-startups-map", "hyderabadstartupsmap.lol", "STARTUP", "BOARD_HYDERABAD_STARTUPS", "hyderabad-startups",
+                        "https://hyderabadstartupsmap.lol/jobs", "https://hyderabadstartupsmap.lol/api/jobs"),
+
+                // Bengaluru & Chennai Startups (Verified ATS + Gemini Career-Page Agent)
+                new ExtraEndpointSource("CRED", "cred", "cred.club", "STARTUP", "ATS_LEVER", "cred",
+                        "https://jobs.lever.co/cred", "https://api.lever.co/v0/postings/cred?mode=json"),
+                new ExtraEndpointSource("Atlan", "atlan", "atlan.com", "STARTUP", "ATS_ASHBY", "atlan",
+                        "https://jobs.ashbyhq.com/atlan", "https://api.ashbyhq.com/posting-api/job-board/atlan"),
+                new ExtraEndpointSource("Freshworks", "freshworks", "freshworks.com", "PRODUCT_BASED", "ATS_SMARTRECRUITERS", "Freshworks",
+                        "https://careers.smartrecruiters.com/Freshworks", "https://api.smartrecruiters.com/v1/companies/Freshworks/postings?limit=100"),
+                new ExtraEndpointSource("Postman", "postman", "postman.com", "PRODUCT_BASED", "AGENT_CAREER_PAGE", "postman-careers",
+                        "https://www.postman.com/company/careers/open-positions/", "https://www.postman.com/company/careers/open-positions/"),
+                new ExtraEndpointSource("Chargebee", "chargebee", "chargebee.com", "PRODUCT_BASED", "AGENT_CAREER_PAGE", "chargebee-careers",
+                        "https://www.chargebee.com/company/careers/", "https://www.chargebee.com/company/careers/"),
+                new ExtraEndpointSource("Zoho", "zoho", "zoho.com", "PRODUCT_BASED", "AGENT_CAREER_PAGE", "zoho-careers",
+                        "https://www.zoho.com/careers/", "https://www.zoho.com/careers/")
         );
 
         for (ExtraEndpointSource item : extras) {

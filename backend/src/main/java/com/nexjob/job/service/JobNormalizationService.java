@@ -292,13 +292,16 @@ public class JobNormalizationService {
         int safePage = Math.max(0, page);
         int safeSize = Math.min(Math.max(1, size), 50);
 
+        String cleanQ = blankToNull(q);
+        String semanticPattern = buildSemanticPattern(cleanQ);
         Page<Job> result;
         if ("company".equals(sortBy) || "title".equals(sortBy)) {
             Sort sort = "company".equals(sortBy)
                     ? Sort.by(Sort.Order.asc("company_name"), Sort.Order.desc("last_seen_at"))
                     : Sort.by(Sort.Order.asc("title"), Sort.Order.desc("last_seen_at"));
             result = jobRepository.searchActiveJobs(
-                    blankToNull(q),
+                    cleanQ,
+                    semanticPattern,
                     blankToNull(employmentType),
                     blankToNull(workArrangement),
                     blankToNull(hiringTrack),
@@ -307,7 +310,8 @@ public class JobNormalizationService {
                     PageRequest.of(safePage, safeSize, sort));
         } else {
             result = jobRepository.searchActiveJobsDiverse(
-                    blankToNull(q),
+                    cleanQ,
+                    semanticPattern,
                     blankToNull(employmentType),
                     blankToNull(workArrangement),
                     blankToNull(hiringTrack),
@@ -363,6 +367,47 @@ public class JobNormalizationService {
 
     private static String blankToNull(String val) {
         return (val == null || val.isBlank() || "ALL".equalsIgnoreCase(val.trim())) ? null : val.trim();
+    }
+
+    private static final Map<String, List<String>> SEMANTIC_SYNONYMS = Map.ofEntries(
+            Map.entry("sde", List.of("software engineer", "software developer", "swe", "application developer")),
+            Map.entry("swe", List.of("software engineer", "software developer", "sde")),
+            Map.entry("backend", List.of("back-end", "server", "java", "spring boot", "node\\.js", "golang", "microservices", "api")),
+            Map.entry("frontend", List.of("front-end", "react", "typescript", "javascript", "ui engineer", "next\\.js")),
+            Map.entry("fullstack", List.of("full stack", "full-stack", "react", "node", "spring")),
+            Map.entry("ai", List.of("artificial intelligence", "machine learning", "llm", "genai", "rag", "deep learning")),
+            Map.entry("ml", List.of("machine learning", "ai", "data science", "pytorch", "tensorflow", "nlp")),
+            Map.entry("genai", List.of("generative ai", "llm", "rag", "ai engineer", "agentic")),
+            Map.entry("devops", List.of("sre", "site reliability", "kubernetes", "docker", "terraform", "ci/cd", "cloud")),
+            Map.entry("cloud", List.of("aws", "azure", "gcp", "kubernetes", "devops", "infrastructure")),
+            Map.entry("data", List.of("data engineer", "data analyst", "data science", "sql", "spark", "etl")),
+            Map.entry("qa", List.of("quality assurance", "sdet", "test automation", "testing", "selenium")),
+            Map.entry("mobile", List.of("android", "ios", "react native", "flutter", "kotlin", "swift")),
+            Map.entry("embedded", List.of("firmware", "vlsi", "semiconductor", "rtos", "c\\+\\+", "hardware")),
+            Map.entry("blr", List.of("bengaluru", "bangalore")),
+            Map.entry("bangalore", List.of("bengaluru", "blr")),
+            Map.entry("bengaluru", List.of("bangalore", "blr")),
+            Map.entry("hyd", List.of("hyderabad", "madhapur", "gachibowli", "hitech city")),
+            Map.entry("hyderabad", List.of("hyd", "madhapur", "gachibowli")),
+            Map.entry("ncr", List.of("delhi", "gurugram", "gurgaon", "noida")),
+            Map.entry("fresher", List.of("0-1", "entry level", "graduate", "new grad", "trainee", "associate"))
+    );
+
+    private static String buildSemanticPattern(String cleanQ) {
+        if (cleanQ == null) return null;
+        String lower = cleanQ.toLowerCase(Locale.ROOT);
+        Set<String> terms = new LinkedHashSet<>();
+        for (String token : lower.split("\\s+")) {
+            String safeToken = token.replaceAll("[^a-z0-9+#.-]", "");
+            if (safeToken.length() < 2) continue;
+            terms.add(safeToken.replaceAll("([.+*?^$()\\[\\]{}|\\\\])", "\\\\$1"));
+            List<String> syns = SEMANTIC_SYNONYMS.get(safeToken);
+            if (syns != null) {
+                terms.addAll(syns);
+            }
+        }
+        if (terms.isEmpty()) return null;
+        return "(" + String.join("|", terms) + ")";
     }
 
     private CanonicalJobDto toDtoWithBatch(Job job, List<String> skills, List<String> reqs) {

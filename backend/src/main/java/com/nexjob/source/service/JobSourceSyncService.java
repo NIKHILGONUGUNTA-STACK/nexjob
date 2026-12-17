@@ -60,13 +60,26 @@ public class JobSourceSyncService {
     public void scheduledSourceSync() {
         List<JobSource> enabledSources = jobSourceRepository.findByEnabledTrue();
         Instant now = Instant.now();
-        List<JobSource> dueSources = enabledSources.stream()
+        List<JobSource> fastDue = enabledSources.stream()
+                .filter(s -> !"AGENT_CAREER_PAGE".equals(s.getSourceType()))
                 .filter(s -> s.getLastSyncedAt() == null
                         || s.getLastSyncedAt().plus(s.getSyncIntervalMinutes(), ChronoUnit.MINUTES).isBefore(now))
                 .toList();
 
-        log.info("Running scheduled 60-min ingestion check: {}/{} enabled sources due.",
-                dueSources.size(), enabledSources.size());
+        List<JobSource> agentDue = enabledSources.stream()
+                .filter(s -> "AGENT_CAREER_PAGE".equals(s.getSourceType()))
+                .filter(s -> s.getLastSyncedAt() == null
+                        || s.getLastSyncedAt().plus(s.getSyncIntervalMinutes(), ChronoUnit.MINUTES).isBefore(now))
+                .sorted(Comparator.comparing(JobSource::getLastSyncedAt, Comparator.nullsFirst(Comparator.naturalOrder())))
+                .limit(35)
+                .toList();
+
+        List<JobSource> dueSources = new ArrayList<>(fastDue.size() + agentDue.size());
+        dueSources.addAll(fastDue);
+        dueSources.addAll(agentDue);
+
+        log.info("Running scheduled 30-60 min ingestion check: {} fast + {} career-agent sources due (out of {} enabled).",
+                fastDue.size(), agentDue.size(), enabledSources.size());
         if (dueSources.isEmpty()) {
             return;
         }

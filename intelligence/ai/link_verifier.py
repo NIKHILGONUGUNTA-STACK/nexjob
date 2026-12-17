@@ -37,29 +37,35 @@ BROWSER_HEADERS = {
 }
 
 
-async def verify_apply_url(client: httpx.AsyncClient, url: str) -> bool:
-    """Return True if the application URL appears live and valid for the role."""
+async def verify_apply_url_detailed(client: httpx.AsyncClient, url: str) -> tuple[bool, str]:
+    """Return (is_live, reason) for an application URL."""
     if not url or not url.startswith(("http://", "https://")):
-        return False
+        return False, "invalid_scheme"
 
     parsed = urlparse(url)
     host = parsed.netloc.lower()
     if not host:
-        return False
+        return False, "missing_host"
 
     try:
         resp = await client.get(url, headers=BROWSER_HEADERS, timeout=8.0, follow_redirects=True)
         if resp.status_code in (404, 410):
-            return False
+            return False, f"http_{resp.status_code}"
         if resp.status_code in (403, 429):
-            # Many Workday/enterprise portals block automated bots with 403/429
-            return any(d in host for d in TRUSTED_ATS_DOMAINS) or len(parsed.path.strip("/")) > 3
+            is_trusted = any(d in host for d in TRUSTED_ATS_DOMAINS) or len(parsed.path.strip("/")) > 3
+            return is_trusted, f"http_{resp.status_code}_{'trusted' if is_trusted else 'blocked'}"
         if resp.status_code >= 500:
-            return False
+            return False, f"http_{resp.status_code}"
         snippet = resp.text[:8000]
         if CLOSED_JOB_RE.search(snippet):
-            return False
-        return True
-    except Exception:
-        # Network blip on a trusted ATS should not drop a valid listing
-        return any(d in host for d in TRUSTED_ATS_DOMAINS)
+            return False, "closed_or_expired_text"
+        return True, f"http_{resp.status_code}_ok"
+    except Exception as exc:
+        is_trusted = any(d in host for d in TRUSTED_ATS_DOMAINS)
+        return is_trusted, f"network_err_{type(exc).__name__}"
+
+
+async def verify_apply_url(client: httpx.AsyncClient, url: str) -> bool:
+    """Return True if the application URL appears live and valid for the role."""
+    is_live, _ = await verify_apply_url_detailed(client, url)
+    return is_live

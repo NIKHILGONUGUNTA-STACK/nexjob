@@ -28,15 +28,16 @@ public class OffCampusMonitorService {
     }
 
     /**
-     * Runs once every 24 hours to verify Off-Campus & Hackathon portals via the Gemini tool-calling agent.
+     * Runs every 60 minutes to verify Off-Campus & Hackathon portals via the Gemini tool-calling agent
+     * (with live web search fallback).
      */
-    @Scheduled(fixedDelay = 86400000, initialDelay = 90000)
+    @Scheduled(fixedDelay = 3600000, initialDelay = 60000)
     public void scheduledOffCampusCheck() {
         Map<String, Object> aiStatus = pythonClient.getAiStatus();
         if (!Boolean.TRUE.equals(aiStatus.get("gemini_configured"))) {
             return;
         }
-        refreshOffCampusPrograms(10);
+        refreshOffCampusPrograms(15);
     }
 
     public List<PythonOffCampusCheckResult> refreshOffCampusPrograms(int limit) {

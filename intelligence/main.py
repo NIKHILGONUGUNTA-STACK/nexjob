@@ -201,6 +201,41 @@ async def check_offcampus_endpoint(payload: OffCampusCheckRequest) -> OffCampusC
     return run_offcampus_monitor_agent(payload)
 
 
+class VerifyLinkItem(BaseModel):
+    job_id: str
+    apply_url: str
+
+
+class VerifyLinksBatchRequest(BaseModel):
+    items: List[VerifyLinkItem]
+
+
+class VerifyLinkResult(BaseModel):
+    job_id: str
+    is_live: bool
+    reason: str
+
+
+@app.post("/internal/ai/verify-links-batch", tags=["AI"])
+async def verify_links_batch_endpoint(payload: VerifyLinksBatchRequest) -> Dict[str, Any]:
+    """Verify a batch of active job apply URLs and flag expired/404 postings."""
+    import asyncio
+    import httpx
+    from ai.link_verifier import verify_apply_url_detailed
+
+    sem = asyncio.Semaphore(8)
+
+    async def check_one(client: httpx.AsyncClient, item: VerifyLinkItem) -> VerifyLinkResult:
+        async with sem:
+            is_live, reason = await verify_apply_url_detailed(client, item.apply_url)
+            return VerifyLinkResult(job_id=item.job_id, is_live=is_live, reason=reason)
+
+    async with httpx.AsyncClient(timeout=10.0, follow_redirects=True) as client:
+        results = await asyncio.gather(*(check_one(client, it) for it in payload.items[:50]))
+
+    return {"results": [r.model_dump() for r in results]}
+
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)
