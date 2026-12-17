@@ -345,7 +345,27 @@ public class CompanyRegistrySeeder implements CommandLineRunner {
                 new ExtraEndpointSource("Chargebee", "chargebee", "chargebee.com", "PRODUCT_BASED", "AGENT_CAREER_PAGE", "chargebee-careers",
                         "https://www.chargebee.com/company/careers/", "https://www.chargebee.com/company/careers/"),
                 new ExtraEndpointSource("Zoho", "zoho", "zoho.com", "PRODUCT_BASED", "AGENT_CAREER_PAGE", "zoho-careers",
-                        "https://www.zoho.com/careers/", "https://www.zoho.com/careers/")
+                        "https://www.zoho.com/careers/", "https://www.zoho.com/careers/"),
+
+                // Verified Core-Engineering Workday Boards (Semiconductor, EDA, Aerospace, Power)
+                new ExtraEndpointSource("Marvell", "marvell", "marvell.com", "OTHER_GCC", "ATS_WORKDAY", "MarvellCareers",
+                        "https://marvell.wd1.myworkdayjobs.com/en-US/MarvellCareers",
+                        "https://marvell.wd1.myworkdayjobs.com/wday/cxs/marvell/MarvellCareers/jobs"),
+                new ExtraEndpointSource("Broadcom", "broadcom", "broadcom.com", "OTHER_GCC", "ATS_WORKDAY", "External_Career",
+                        "https://broadcom.wd1.myworkdayjobs.com/en-US/External_Career",
+                        "https://broadcom.wd1.myworkdayjobs.com/wday/cxs/broadcom/External_Career/jobs"),
+                new ExtraEndpointSource("GE Vernova", "ge-vernova", "gevernova.com", "OTHER_GCC", "ATS_WORKDAY", "Vernova_ExternalSite",
+                        "https://gevernova.wd5.myworkdayjobs.com/en-US/Vernova_ExternalSite",
+                        "https://gevernova.wd5.myworkdayjobs.com/wday/cxs/gevernova/Vernova_ExternalSite/jobs"),
+                new ExtraEndpointSource("Airbus", "airbus", "airbus.com", "OTHER_GCC", "ATS_WORKDAY", "Airbus",
+                        "https://ag.wd3.myworkdayjobs.com/en-US/Airbus",
+                        "https://ag.wd3.myworkdayjobs.com/wday/cxs/ag/Airbus/jobs"),
+                new ExtraEndpointSource("Boeing", "boeing", "boeing.com", "OTHER_GCC", "ATS_WORKDAY", "EXTERNAL_CAREERS",
+                        "https://boeing.wd1.myworkdayjobs.com/en-US/EXTERNAL_CAREERS",
+                        "https://boeing.wd1.myworkdayjobs.com/wday/cxs/boeing/EXTERNAL_CAREERS/jobs"),
+                new ExtraEndpointSource("Cadence Design Systems", "cadence-design-systems", "cadence.com", "OTHER_GCC", "ATS_WORKDAY", "External_Careers",
+                        "https://cadence.wd1.myworkdayjobs.com/en-US/External_Careers",
+                        "https://cadence.wd1.myworkdayjobs.com/wday/cxs/cadence/External_Careers/jobs")
         );
 
         for (ExtraEndpointSource item : extras) {

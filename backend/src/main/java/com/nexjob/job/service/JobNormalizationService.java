@@ -290,7 +290,7 @@ public class JobNormalizationService {
             int page,
             int size) {
         int safePage = Math.max(0, page);
-        int safeSize = Math.min(Math.max(1, size), 50);
+        int safeSize = Math.min(Math.max(1, size), 1000);
 
         String cleanQ = blankToNull(q);
         String semanticPattern = buildSemanticPattern(cleanQ);

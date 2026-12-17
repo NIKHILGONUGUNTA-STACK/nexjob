@@ -270,7 +270,7 @@ export function JobSearchBand({
                 value={query}
                 onChange={(e) => onQueryChange(e.target.value)}
                 placeholder="company, role, skill, city..."
-                className="pl-11 pr-4 h-11 rounded-full bg-white/95 border-[#DAD6CD] text-sm text-[#27241D] placeholder:text-[#89867E] shadow-xs focus-visible:ring-primary/30"
+                className="pl-11 pr-4 h-11 rounded-full bg-white/95 border-[#DAD6CD] text-sm text-[#27241D] placeholder:text-[#89867E] shadow-xs focus-visible:ring-1 focus-visible:ring-stone-400 focus-visible:border-stone-600"
               />
             </div>
           </div>

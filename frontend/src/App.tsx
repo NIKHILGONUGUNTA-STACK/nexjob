@@ -4,6 +4,13 @@ import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-quer
 import { LayoutGrid, List, Database, SearchX, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Navbar } from "@/components/common/Navbar";
 import { AuthGuard } from "@/components/common/AuthGuard";
 import { EmptyState } from "@/components/common/EmptyState";
@@ -28,6 +35,7 @@ function MarketplaceHomePage() {
   const [mode, setMode] = useState("ALL");
   const [sortBy, setSortBy] = useState("newest");
   const [page, setPage] = useState(0);
+  const [pageSize, setPageSize] = useState<number>(100);
   const [layout, setLayout] = useState<"grid" | "list">("grid");
   const [savedIds, setSavedIds] = useState<string[]>([]);
   const [selectedJob, setSelectedJob] = useState<CanonicalJobListing | null>(null);
@@ -47,7 +55,7 @@ function MarketplaceHomePage() {
   });
 
   const { data: pagedJobs, isLoading, isError, error, refetch } = useQuery({
-    queryKey: ["canonical-jobs", debouncedQuery, jobType, company, city, mode, sortBy, page],
+    queryKey: ["canonical-jobs", debouncedQuery, jobType, company, city, mode, sortBy, page, pageSize],
     queryFn: () => {
       const params = new URLSearchParams();
       if (debouncedQuery.trim()) params.set("q", debouncedQuery.trim());
@@ -61,7 +69,7 @@ function MarketplaceHomePage() {
       if (mode !== "ALL") params.set("workArrangement", mode);
       params.set("sortBy", sortBy);
       params.set("page", String(page));
-      params.set("size", "24");
+      params.set("size", String(pageSize));
       return apiFetch<PagedJobsResponse>(`/jobs?${params.toString()}`);
     },
   });
@@ -137,12 +145,17 @@ function MarketplaceHomePage() {
       <section className="container max-w-6xl py-8">
         <div className="w-full space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex flex-wrap items-center gap-2.5">
                     <h2 className="text-base font-heading font-semibold text-[#27241D]">
                       {isLoading
                         ? "Loading Central Job Catalogue..."
                         : `${totalElements} ${totalElements === 1 ? "Job" : "Jobs"} Found`}
                     </h2>
+                    {!isLoading && totalElements > 0 && (
+                      <span className="text-xs font-mono text-stone-500">
+                        (Showing {page * pageSize + 1}–{Math.min((page + 1) * pageSize, totalElements)} of {totalElements})
+                      </span>
+                    )}
                     <Badge
                       variant="outline"
                       className="rounded-full bg-white text-[#6F6B63] border-[#DAD6CD] text-[11px] font-medium"
@@ -151,7 +164,29 @@ function MarketplaceHomePage() {
                     </Badge>
                   </div>
 
-                  <div className="flex items-center gap-1 rounded-xl border border-[#DAD6CD] bg-white p-0.5">
+                  <div className="flex items-center gap-2.5">
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-xs text-stone-500 hidden sm:inline">Per page</span>
+                      <Select
+                        value={String(pageSize)}
+                        onValueChange={(val) => {
+                          setPageSize(Number(val));
+                          setPage(0);
+                        }}
+                      >
+                        <SelectTrigger className="h-8 w-[108px] rounded-xl bg-white/90 border-stone-300/80 text-xs font-medium text-stone-800">
+                          <SelectValue placeholder="100 / page" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="100">100 / page</SelectItem>
+                          <SelectItem value="250">250 / page</SelectItem>
+                          <SelectItem value="500">500 / page</SelectItem>
+                          <SelectItem value="1000">1000 / page</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    <div className="flex items-center gap-1 rounded-xl border border-[#DAD6CD] bg-white p-0.5">
                     <Button
                       type="button"
                       variant={layout === "grid" ? "secondary" : "ghost"}
@@ -172,6 +207,7 @@ function MarketplaceHomePage() {
                     >
                       <List className="h-3.5 w-3.5" />
                     </Button>
+                    </div>
                   </div>
                 </div>
 
@@ -179,11 +215,11 @@ function MarketplaceHomePage() {
                   <div
                     className={
                       layout === "grid"
-                        ? "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"
+                        ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
                         : "flex flex-col gap-3"
                     }
                   >
-                    {Array.from({ length: 6 }).map((_, idx) => (
+                    {Array.from({ length: 3 }).map((_, idx) => (
                       <JobCardSkeleton key={idx} />
                     ))}
                   </div>
@@ -214,7 +250,7 @@ function MarketplaceHomePage() {
                         </Button>
                       }
                     />
-                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                       {Array.from({ length: 3 }).map((_, idx) => (
                         <JobCardSkeleton key={idx} />
                       ))}
