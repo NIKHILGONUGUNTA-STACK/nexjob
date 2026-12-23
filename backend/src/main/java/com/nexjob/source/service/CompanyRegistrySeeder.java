@@ -337,6 +337,16 @@ public class CompanyRegistrySeeder implements CommandLineRunner {
                 new ExtraEndpointSource("Hyderabad Startups Map", "hyderabad-startups-map", "hyderabadstartupsmap.lol", "STARTUP", "BOARD_HYDERABAD_STARTUPS", "hyderabad-startups",
                         "https://hyderabadstartupsmap.lol/jobs", "https://hyderabadstartupsmap.lol/api/jobs"),
 
+                // Jobiruka India Job Board (Direct Company Career Apply Links)
+                new ExtraEndpointSource("Jobiruka India", "jobiruka-india", "jobiruka.com", "PRODUCT_BASED", "BOARD_JOBIRUKA", "jobiruka-latest",
+                        "https://jobiruka.com/jobs", "https://jobiruka.com/jobs"),
+                new ExtraEndpointSource("Jobiruka India", "jobiruka-india", "jobiruka.com", "PRODUCT_BASED", "BOARD_JOBIRUKA", "jobiruka-software",
+                        "https://jobiruka.com/jobs?q=software", "https://jobiruka.com/jobs?q=software"),
+                new ExtraEndpointSource("Jobiruka India", "jobiruka-india", "jobiruka.com", "PRODUCT_BASED", "BOARD_JOBIRUKA", "jobiruka-intern",
+                        "https://jobiruka.com/jobs?q=intern", "https://jobiruka.com/jobs?q=intern"),
+                new ExtraEndpointSource("Jobiruka India", "jobiruka-india", "jobiruka.com", "PRODUCT_BASED", "BOARD_JOBIRUKA", "jobiruka-fresher",
+                        "https://jobiruka.com/jobs?q=fresher", "https://jobiruka.com/jobs?q=fresher"),
+
                 // Bengaluru & Chennai Startups (Verified ATS + Gemini Career-Page Agent)
                 new ExtraEndpointSource("CRED", "cred", "cred.club", "STARTUP", "ATS_LEVER", "cred",
                         "https://jobs.lever.co/cred", "https://api.lever.co/v0/postings/cred?mode=json"),

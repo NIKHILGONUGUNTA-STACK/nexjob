@@ -1064,6 +1064,114 @@ class HyderabadStartupsConnector(BaseConnector):
         return results
 
 
+class JobirukaConnector(BaseConnector):
+    """Fetches India tech jobs and direct company apply URLs from Jobiruka.com JSON-LD."""
+
+    async def fetch_jobs(
+        self,
+        slug: str,
+        api_endpoint: Optional[str] = None,
+        board_url: Optional[str] = None,
+    ) -> List[HarvestedJob]:
+        import asyncio
+        import html as html_lib
+        import re
+        from ai.link_verifier import verify_apply_url
+
+        list_url = api_endpoint or board_url or "https://jobiruka.com/jobs"
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml",
+        }
+        rate_limiter.wait_if_needed("jobiruka.com")
+
+        async with httpx.AsyncClient(timeout=15.0, headers=headers, follow_redirects=True) as client:
+            resp = await client.get(list_url)
+            resp.raise_for_status()
+            job_paths = list(dict.fromkeys(re.findall(r'href="(/jobs/[a-z0-9-]+)"', resp.text)))
+            # Exclude category/city filter paths if any
+            job_paths = [p for p in job_paths if len(p) > 15][:25]
+            if not job_paths:
+                return []
+
+            sem = asyncio.Semaphore(5)
+
+            async def fetch_detail(path: str) -> Optional[HarvestedJob]:
+                async with sem:
+                    try:
+                        d_resp = await client.get(f"https://jobiruka.com{path}")
+                        if d_resp.status_code != 200:
+                            return None
+                        html_text = d_resp.text
+                        ld_matches = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html_text, flags=re.DOTALL)
+                        posting = None
+                        for raw_ld in ld_matches:
+                            try:
+                                parsed_ld = json.loads(raw_ld)
+                                items = parsed_ld if isinstance(parsed_ld, list) else [parsed_ld]
+                                for obj in items:
+                                    if isinstance(obj, dict) and obj.get("@type") == "JobPosting":
+                                        posting = obj
+                                        break
+                            except Exception:
+                                continue
+                            if posting:
+                                break
+                        if not posting:
+                            return None
+
+                        title = (posting.get("title") or "").strip()
+                        org = posting.get("hiringOrganization") or {}
+                        company = (org.get("name") or "").strip() if isinstance(org, dict) else ""
+                        clean_desc = strip_html(posting.get("description") or f"{title} at {company}")
+
+                        # Extract direct company career URL from detail page
+                        ext_candidates = re.findall(r'href="(https?://[^"]+)"', html_text)
+                        apply_url = ""
+                        for cand in ext_candidates:
+                            if "jobiruka.com" in cand or any(bad in cand for bad in ("google.com/s2", "twitter.com", "linkedin.com/company", "instagram.com", "schema.org", "w3.org", "fonts.")):
+                                continue
+                            if any(k in cand.lower() for k in ("career", "job", "apply", "greenhouse", "lever", "ashby", "workday", "smartrecruiters", "icims")):
+                                apply_url = html_lib.unescape(cand)
+                                break
+                        if not apply_url:
+                            apply_url = f"https://jobiruka.com{path}"
+
+                        if not title or not await verify_apply_url(client, apply_url):
+                            return None
+
+                        loc_obj = posting.get("jobLocation") or {}
+                        if isinstance(loc_obj, list) and loc_obj:
+                            loc_obj = loc_obj[0]
+                        addr = (loc_obj.get("address") or {}) if isinstance(loc_obj, dict) else {}
+                        loc_parts = [addr.get("addressLocality"), addr.get("addressRegion"), addr.get("addressCountry")]
+                        location_name = (", ".join(str(p) for p in loc_parts if p) or "India")[:240]
+
+                        emp_raw = str(posting.get("employmentType") or "")
+                        emp_type = infer_employment_type(title, f"{emp_raw} {clean_desc}")
+                        full_title = (f"{title} — {company}" if company else title)[:240]
+
+                        return HarvestedJob(
+                            external_job_id=path.rsplit("/", 1)[-1][:200],
+                            external_url=apply_url,
+                            title=full_title,
+                            location=location_name,
+                            work_arrangement=infer_work_arrangement(location_name, title, clean_desc),
+                            employment_type=emp_type,
+                            experience_label=extract_experience_label(clean_desc),
+                            salary_label=extract_salary_label(clean_desc),
+                            skills=extract_skills(f"{title}\n{clean_desc}"),
+                            description_raw=clean_desc,
+                            raw_payload_json=json.dumps({"path": path, "company": company, "applyUrl": apply_url}, ensure_ascii=False),
+                            content_hash=compute_sha256(f"{full_title}|{location_name}|{apply_url}"),
+                        )
+                    except Exception:
+                        return None
+
+            fetched = await asyncio.gather(*(fetch_detail(p) for p in job_paths))
+            return [item for item in fetched if item is not None]
+
+
 CONNECTOR_REGISTRY: Dict[str, BaseConnector] = {
     "ATS_GREENHOUSE": GreenhouseConnector(),
     "ATS_LEVER": LeverConnector(),
@@ -1078,5 +1186,6 @@ CONNECTOR_REGISTRY: Dict[str, BaseConnector] = {
     "BOARD_CAREERSAT_TECH": CareersAtTechConnector(),
     "BOARD_UNSTOP": UnstopInternshipsConnector(),
     "BOARD_HYDERABAD_STARTUPS": HyderabadStartupsConnector(),
+    "BOARD_JOBIRUKA": JobirukaConnector(),
     "AGENT_CAREER_PAGE": CareerPageAgentConnector(),
 }
