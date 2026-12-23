@@ -6,6 +6,9 @@ import com.nexjob.client.PythonIntelligenceClient.PythonSyncRequest;
 import com.nexjob.client.PythonIntelligenceClient.PythonSyncResponse;
 import com.nexjob.common.exception.ConflictException;
 import com.nexjob.common.exception.ResourceNotFoundException;
+import com.nexjob.job.entity.Job;
+import com.nexjob.job.repository.JobRepository;
+import com.nexjob.job.repository.JobSourceMappingRepository;
 import com.nexjob.source.dto.*;
 import com.nexjob.source.entity.Company;
 import com.nexjob.source.entity.JobSource;
@@ -35,6 +38,8 @@ public class JobSourceSyncService {
     private final CompanyRepository companyRepository;
     private final JobSourceRepository jobSourceRepository;
     private final RawJobRecordRepository rawJobRecordRepository;
+    private final JobSourceMappingRepository jobSourceMappingRepository;
+    private final JobRepository jobRepository;
     private final PythonIntelligenceClient pythonClient;
     private final ObjectProvider<JobSourceSyncService> selfProvider;
     private final ExecutorService syncExecutor = Executors.newFixedThreadPool(6);
@@ -43,11 +48,15 @@ public class JobSourceSyncService {
             CompanyRepository companyRepository,
             JobSourceRepository jobSourceRepository,
             RawJobRecordRepository rawJobRecordRepository,
+            JobSourceMappingRepository jobSourceMappingRepository,
+            JobRepository jobRepository,
             PythonIntelligenceClient pythonClient,
             ObjectProvider<JobSourceSyncService> selfProvider) {
         this.companyRepository = companyRepository;
         this.jobSourceRepository = jobSourceRepository;
         this.rawJobRecordRepository = rawJobRecordRepository;
+        this.jobSourceMappingRepository = jobSourceMappingRepository;
+        this.jobRepository = jobRepository;
         this.pythonClient = pythonClient;
         this.selfProvider = selfProvider;
     }
@@ -159,6 +168,18 @@ public class JobSourceSyncService {
                     activeRecord.setActiveAtSource(false);
                     activeRecord.setProcessingStatus("EXPIRED");
                     rawJobRecordRepository.save(activeRecord);
+                    jobSourceMappingRepository.findByRawJobRecordId(activeRecord.getId()).ifPresent(mapping -> {
+                        if (mapping.isActive()) {
+                            mapping.setActive(false);
+                            jobSourceMappingRepository.save(mapping);
+                        }
+                        Job canonical = mapping.getJob();
+                        if (canonical != null && "ACTIVE".equals(canonical.getListingStatus())
+                                && jobSourceMappingRepository.countByJobIdAndActiveTrue(canonical.getId()) == 0) {
+                            canonical.setListingStatus("EXPIRED");
+                            jobRepository.save(canonical);
+                        }
+                    });
                     expired++;
                 }
             }

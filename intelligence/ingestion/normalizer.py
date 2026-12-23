@@ -144,7 +144,7 @@ def extract_requirements(clean_desc: str, experience_label: str, skills: List[st
     return reqs
 
 
-def normalize_job_record(item: RawNormalizeItem) -> NormalizedJobResult:
+def normalize_job_record(item: RawNormalizeItem, allow_ai: bool = False) -> NormalizedJobResult:
     clean_title = sanitize_untrusted(item.title)
     if not clean_title:
         raise ValueError("Job title is empty after sanitization")
@@ -165,10 +165,31 @@ def normalize_job_record(item: RawNormalizeItem) -> NormalizedJobResult:
     if not skills and clean_desc:
         skills = extract_skills(f"{clean_title}\n{clean_desc}")
 
+    enrichment_src = "DETERMINISTIC"
+    extra_reqs: List[NormalizedRequirement] = []
+    if allow_ai and len(clean_desc) >= 80 and (exp_label == "Not mentioned" or not skills):
+        try:
+            from ai.gemini_client import enrich_job_with_gemini
+            ai_data = enrich_job_with_gemini(clean_title, item.company_name, clean_desc)
+            if ai_data:
+                if exp_label == "Not mentioned" and ai_data.experience_label and ai_data.experience_label != "Not mentioned":
+                    exp_label = ai_data.experience_label[:240]
+                if sal_label == "Not mentioned" and ai_data.salary_label and ai_data.salary_label != "Not mentioned":
+                    sal_label = ai_data.salary_label[:240]
+                if ai_data.skills:
+                    merged = list(dict.fromkeys(skills + [s.strip() for s in ai_data.skills if s.strip()]))
+                    skills = merged[:20]
+                for req_txt in (ai_data.eligibility_requirements or [])[:5]:
+                    if req_txt and req_txt.strip():
+                        extra_reqs.append(NormalizedRequirement(requirement_type="ELIGIBILITY", requirement_text=req_txt.strip()[:240]))
+                enrichment_src = "GEMINI_FLASH_LITE"
+        except Exception:
+            pass
+
     work_arr = infer_work_arrangement(item.location or "", clean_title, clean_desc)
     emp_type = infer_employment_type(clean_title, clean_desc, exp_label)
     seniority = infer_seniority(clean_title, exp_label)
-    requirements = extract_requirements(clean_desc, exp_label, skills)
+    requirements = extract_requirements(clean_desc, exp_label, skills) + extra_reqs
 
     return NormalizedJobResult(
         raw_job_record_id=item.raw_job_record_id,
@@ -183,5 +204,5 @@ def normalize_job_record(item: RawNormalizeItem) -> NormalizedJobResult:
         description_clean=clean_desc[:12000],
         skills=skills[:20],
         requirements=requirements,
-        enrichment_source="DETERMINISTIC",
+        enrichment_source=enrichment_src,
     )

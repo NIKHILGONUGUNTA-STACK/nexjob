@@ -162,9 +162,13 @@ async def normalize_batch(payload: NormalizeBatchRequest) -> NormalizeBatchRespo
     """Normalize and extract structured metadata from raw harvested job records."""
     normalized: List[NormalizedJobResult] = []
     failures: List[NormalizeFailure] = []
+    ai_budget = 5
     for item in payload.items:
         try:
-            normalized.append(normalize_job_record(item))
+            res = normalize_job_record(item, allow_ai=(ai_budget > 0))
+            if res.enrichment_source == "GEMINI_FLASH_LITE":
+                ai_budget -= 1
+            normalized.append(res)
         except Exception as exc:
             failures.append(NormalizeFailure(
                 raw_job_record_id=item.raw_job_record_id,
@@ -223,7 +227,7 @@ async def verify_links_batch_endpoint(payload: VerifyLinksBatchRequest) -> Dict[
     import httpx
     from ai.link_verifier import verify_apply_url_detailed
 
-    sem = asyncio.Semaphore(8)
+    sem = asyncio.Semaphore(12)
 
     async def check_one(client: httpx.AsyncClient, item: VerifyLinkItem) -> VerifyLinkResult:
         async with sem:
@@ -231,7 +235,7 @@ async def verify_links_batch_endpoint(payload: VerifyLinksBatchRequest) -> Dict[
             return VerifyLinkResult(job_id=item.job_id, is_live=is_live, reason=reason)
 
     async with httpx.AsyncClient(timeout=10.0, follow_redirects=True) as client:
-        results = await asyncio.gather(*(check_one(client, it) for it in payload.items[:50]))
+        results = await asyncio.gather(*(check_one(client, it) for it in payload.items[:100]))
 
     return {"results": [r.model_dump() for r in results]}
 

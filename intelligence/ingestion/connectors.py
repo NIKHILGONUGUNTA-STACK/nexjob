@@ -445,21 +445,23 @@ class WorkdayConnector(BaseConnector):
         if not api_endpoint:
             return []
 
+        import asyncio
         from urllib.parse import urlparse
         parsed = urlparse(api_endpoint)
         base_origin = f"{parsed.scheme}://{parsed.netloc}"
-        # api_endpoint looks like https://adobe.wd5.myworkdayjobs.com/wday/cxs/adobe/external_experienced/jobs
         cxs_prefix = api_endpoint.rsplit("/jobs", 1)[0]
         public_board_base = board_url.rstrip("/") if board_url else base_origin
 
         headers = {
-            **DEFAULT_HEADERS,
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
             "Accept": "application/json",
             "Content-Type": "application/json",
+            "Origin": base_origin,
+            "Referer": public_board_base,
         }
         rate_limiter.wait_if_needed(parsed.netloc)
 
-        async with httpx.AsyncClient(timeout=20.0, headers=headers, follow_redirects=True) as client:
+        async with httpx.AsyncClient(timeout=15.0, headers=headers, follow_redirects=True) as client:
             resp = await client.post(
                 api_endpoint,
                 json={"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": "India"},
@@ -467,51 +469,55 @@ class WorkdayConnector(BaseConnector):
             resp.raise_for_status()
             payload = resp.json()
 
-            results: List[HarvestedJob] = []
-            for item in (payload.get("jobPostings") or [])[:20]:
+            postings = (payload.get("jobPostings") or [])[:20]
+            if not postings:
+                return []
+
+            sem = asyncio.Semaphore(5)
+
+            async def fetch_detail(item: Dict) -> Optional[HarvestedJob]:
                 title = (item.get("title") or "").strip()
                 ext_path = (item.get("externalPath") or "").strip()
                 location_name = (item.get("locationsText") or "India").strip()
                 if not title or not ext_path:
-                    continue
+                    return None
 
                 ext_id = ext_path.strip("/").split("_")[-1][:200] or compute_sha256(ext_path)[:40]
                 ext_url = f"{public_board_base}{ext_path}"
                 clean_desc = f"{title} — {location_name}"
 
-                # Fetch full detail JSON for exact description and externalUrl
-                try:
-                    rate_limiter.wait_if_needed(parsed.netloc)
-                    detail_resp = await client.get(f"{cxs_prefix}{ext_path}")
-                    if detail_resp.status_code == 200:
-                        detail_json = detail_resp.json()
-                        info = detail_json.get("jobPostingInfo") or {}
-                        if info.get("externalUrl"):
-                            ext_url = info["externalUrl"].strip()
-                        if info.get("jobDescription"):
-                            clean_desc = strip_html(info["jobDescription"])
-                        if info.get("location"):
-                            location_name = info["location"].strip()
-                except Exception:
-                    pass
+                async with sem:
+                    try:
+                        detail_resp = await client.get(f"{cxs_prefix}{ext_path}", timeout=10.0)
+                        if detail_resp.status_code == 200:
+                            detail_json = detail_resp.json()
+                            info = detail_json.get("jobPostingInfo") or {}
+                            if info.get("externalUrl"):
+                                ext_url = info["externalUrl"].strip()
+                            if info.get("jobDescription"):
+                                clean_desc = strip_html(info["jobDescription"])
+                            if info.get("location"):
+                                location_name = info["location"].strip()
+                    except Exception:
+                        pass
 
-                results.append(
-                    HarvestedJob(
-                        external_job_id=ext_id,
-                        external_url=ext_url,
-                        title=title,
-                        location=location_name,
-                        work_arrangement=infer_work_arrangement(location_name, title, clean_desc),
-                        employment_type=infer_employment_type(title, clean_desc),
-                        experience_label=extract_experience_label(clean_desc),
-                        salary_label=extract_salary_label(clean_desc),
-                        skills=extract_skills(f"{title}\n{clean_desc}"),
-                        description_raw=clean_desc,
-                        raw_payload_json=json.dumps(item, ensure_ascii=False),
-                        content_hash=compute_sha256(f"{title}|{location_name}|{clean_desc[:500]}"),
-                    )
+                return HarvestedJob(
+                    external_job_id=ext_id,
+                    external_url=ext_url,
+                    title=title[:240],
+                    location=location_name[:240],
+                    work_arrangement=infer_work_arrangement(location_name, title, clean_desc),
+                    employment_type=infer_employment_type(title, clean_desc),
+                    experience_label=extract_experience_label(clean_desc)[:240],
+                    salary_label=extract_salary_label(clean_desc)[:240],
+                    skills=extract_skills(f"{title}\n{clean_desc}"),
+                    description_raw=clean_desc,
+                    raw_payload_json=json.dumps(item, ensure_ascii=False),
+                    content_hash=compute_sha256(f"{title}|{location_name}|{clean_desc[:500]}"),
                 )
-        return results
+
+            fetched = await asyncio.gather(*(fetch_detail(it) for it in postings))
+            return [r for r in fetched if r is not None]
 
 
 class LinkedInGuestConnector(BaseConnector):

@@ -35,7 +35,7 @@ public class JobExpirationMonitorService {
     @Scheduled(fixedDelay = 1800000, initialDelay = 90000)
     public void scheduledLinkVerification() {
         try {
-            Map<String, Object> summary = verifyActiveLinks(35);
+            Map<String, Object> summary = verifyActiveLinks(80);
             log.info("Autonomous link verifier sweep: checked={}, expired={}",
                     summary.get("checkedCount"), summary.get("expiredCount"));
         } catch (Exception ex) {
@@ -45,7 +45,7 @@ public class JobExpirationMonitorService {
 
     @Transactional
     public Map<String, Object> verifyActiveLinks(int limit) {
-        int safeLimit = Math.max(1, Math.min(limit, 50));
+        int safeLimit = Math.max(1, Math.min(limit, 100));
         List<Job> candidates = jobRepository.findOldestActiveIndiaJobsForVerification(PageRequest.of(0, safeLimit));
         if (candidates.isEmpty()) {
             return Map.of("checkedCount", 0, "expiredCount", 0, "expiredJobs", List.of());
